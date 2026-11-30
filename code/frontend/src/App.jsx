@@ -1,29 +1,31 @@
-import { Route, Routes } from 'react-router-dom';
-import ProtectedRoute from './auth/ProtectedRoute.jsx';
-import AppShell from './components/AppShell.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import RegisterPage from './pages/RegisterPage.jsx';
-import DashboardPage from './pages/DashboardPage.jsx';
-import ProductListPage from './pages/ProductListPage.jsx';
-import ProductFormPage from './pages/ProductFormPage.jsx';
-import ProductDetailPage from './pages/ProductDetailPage.jsx';
-import RequestListPage from './pages/RequestListPage.jsx';
-import NewRequestPage from './pages/NewRequestPage.jsx';
-import RequestDetailPage from './pages/RequestDetailPage.jsx';
-import TechnicianSchedulePage from './pages/TechnicianSchedulePage.jsx';
-import UserManagementPage from './pages/UserManagementPage.jsx';
-import NotFoundPage from './pages/NotFoundPage.jsx';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './auth/ProtectedRoute';
+import AppShell from './components/AppShell';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import DashboardPage from './pages/DashboardPage';
+import ProductListPage from './pages/ProductListPage';
+import ProductFormPage from './pages/ProductFormPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import RequestListPage from './pages/RequestListPage';
+import NewRequestPage from './pages/NewRequestPage';
+import RequestDetailPage from './pages/RequestDetailPage';
+import TechnicianSchedulePage from './pages/TechnicianSchedulePage';
+import UserManagementPage from './pages/UserManagementPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/requests" element={<RequestListPage />} />
           <Route path="/requests/:id" element={<RequestDetailPage />} />
+
           <Route element={<ProtectedRoute roles={['CUSTOMER', 'ADMIN']} />}>
             <Route path="/products" element={<ProductListPage />} />
             <Route path="/products/:id" element={<ProductDetailPage />} />
@@ -41,7 +43,8 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
-      <Route path="*" element={<NotFoundPage />} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
