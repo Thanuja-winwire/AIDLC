@@ -1,0 +1,141 @@
+name: aidlc-verify
+
+on:
+  push:
+    branches: ['aidlc/warranty-service-management']
+    paths: ['artifacts/verify/.aidlc-run-verify']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: code/backend/pom.xml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare output folders
+        run: |
+          mkdir -p artifacts/verify/coverage/backend artifacts/verify/coverage/frontend
+
+      # Gate: backend compile + package (tests run in the next step)
+      - name: Backend build gate (compile)
+        working-directory: code/backend
+        run: mvn -B -q clean test-compile
+
+      - name: Backend tests with coverage (JaCoCo)
+        working-directory: code/backend
+        run: |
+          mvn -B org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.12:report
+
+      - name: Collect backend results
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          root = ET.Element("testsuites")
+          for f in sorted(glob.glob("code/backend/target/surefire-reports/TEST-*.xml")):
+              for s in ET.parse(f).getroot().iter("testsuite"):
+                  root.append(s)
+          ET.ElementTree(root).write("artifacts/verify/test-results.xml", encoding="utf-8", xml_declaration=True)
+          EOF
+          if [ -d code/backend/target/site/jacoco ]; then
+            cp -r code/backend/target/site/jacoco/. artifacts/verify/coverage/backend/
+            mkdir -p artifacts/verify/coverage/backend/html
+            cp code/backend/target/site/jacoco/index.html artifacts/verify/coverage/backend/html/index.html || true
+          fi
+
+      - name: Frontend install
+        working-directory: code/frontend
+        run: |
+          npm install
+          npm install --no-save @vitest/coverage-v8@^2.0.5
+
+      - name: Frontend build gate (vite build)
+        working-directory: code/frontend
+        run: npm run build
+
+      - name: Frontend tests with coverage (Vitest)
+        working-directory: code/frontend
+        run: |
+          npx vitest run --coverage \
+            --coverage.provider=v8 \
+            --coverage.reportsDirectory=${{ github.workspace }}/artifacts/verify/coverage/frontend \
+            --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov \
+            --coverage.include='src/**' \
+            --reporter=default --reporter=junit \
+            --outputFile.junit=${{ github.workspace }}/artifacts/verify/test-results-frontend.xml
+
+      - name: SonarQube - create project (if missing)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_5D25E }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_5D25E }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_5D25E }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_5D25E }}
+        run: |
+          code=$(curl -sS -o "${{ runner.temp }}/sonar-create.json" -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $SONAR_TOKEN" \
+            --data-urlencode "organization=$SONAR_ORG" \
+            --data-urlencode "project=$SONAR_PROJECT_KEY" \
+            --data-urlencode "name=$SONAR_PROJECT_KEY" \
+            --data-urlencode "visibility=private" \
+            "$SONAR_HOST_URL/api/projects/create")
+          echo "api/projects/create -> HTTP $code"; cat "${{ runner.temp }}/sonar-create.json"; echo
+
+      - name: SonarQube - scan (frontend JavaScript only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: code/frontend
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_5D25E }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_5D25E }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_5D25E }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_5D25E }}
+          SONAR_BRANCH_MODE: ${{ vars.AIDLC_SONAR_BRANCH_MODE_5D25E }}
+        run: |
+          MAIN=$(python3 "${{ github.workspace }}/artifacts/verify/sonar/sonar-export.py" --scan-branch || true)
+          npx --yes @sonar/scan@5.0.2 \
+            -Dsonar.host.url="$SONAR_HOST_URL" \
+            -Dsonar.organization="$SONAR_ORG" \
+            -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+            -Dsonar.sources=src \
+            -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.test.*,**/*.spec.*" \
+            -Dsonar.test.inclusions="**/*.test.*,**/*.spec.*" \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/frontend/lcov.info \
+            ${MAIN:+-Dsonar.branch.name="$MAIN"}
+
+      - name: SonarQube - export results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_5D25E }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_5D25E }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_5D25E }}
+        run: |
+          python3 artifacts/verify/sonar/sonar-export.py \
+            --report-task "${{ github.workspace }}" \
+            --out artifacts/verify/sonar/sonar-issues.json
+
+      - name: Commit coverage artifacts back to branch
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          git config user.email "aidlc-ci@pipeline"
+          git config user.name "AIDLC CI"
+          git add artifacts/verify/
+          git commit -m "ci: publish verify artifacts [skip ci]" || echo "Nothing to commit"
+          git push origin "HEAD:${{ github.ref_name }}"
