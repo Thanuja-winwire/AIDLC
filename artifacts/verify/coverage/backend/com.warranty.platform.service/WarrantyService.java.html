@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WarrantyService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.service</a> &gt; <span class="el_source">WarrantyService.java</span></div><h1>WarrantyService.java</h1><pre class="source lang-java linenums">package com.warranty.platform.service;
+
+import com.warranty.platform.domain.WarrantyState;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import org.springframework.stereotype.Service;
+
+/** Pure warranty calculations (BR-W1 to BR-W7). */
+@Service
+public class WarrantyService {
+
+    private final Clock clock;
+
+<span class="fc" id="L15">    public WarrantyService(Clock clock) {</span>
+<span class="fc" id="L16">        this.clock = clock;</span>
+<span class="fc" id="L17">    }</span>
+
+    /** purchaseDate plus calendar months; java.time clamps to the last day of shorter months. */
+    public LocalDate computeExpiry(LocalDate purchaseDate, int warrantyMonths) {
+<span class="fc" id="L21">        return purchaseDate.plusMonths(warrantyMonths);</span>
+    }
+
+    public LocalDate today() {
+<span class="fc" id="L25">        return LocalDate.now(clock);</span>
+    }
+
+    public WarrantyState stateOf(LocalDate expiry) {
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        return !today().isAfter(expiry) ? WarrantyState.ACTIVE : WarrantyState.EXPIRED;</span>
+    }
+
+    public long daysRemaining(LocalDate expiry) {
+<span class="fc" id="L33">        return Math.max(0, ChronoUnit.DAYS.between(today(), expiry));</span>
+    }
+
+    public boolean isInWarranty(LocalDate purchaseDate, LocalDate expiry, LocalDate at) {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        return !at.isBefore(purchaseDate) &amp;&amp; !at.isAfter(expiry);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

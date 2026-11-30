@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AccessPolicy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.service</a> &gt; <span class="el_source">AccessPolicy.java</span></div><h1>AccessPolicy.java</h1><pre class="source lang-java linenums">package com.warranty.platform.service;
+
+import com.warranty.platform.domain.Product;
+import com.warranty.platform.domain.ServiceRequest;
+import com.warranty.platform.exception.ApiException;
+import com.warranty.platform.repository.ProductRepository;
+import com.warranty.platform.repository.ServiceRequestRepository;
+import com.warranty.platform.security.CurrentUser;
+import org.springframework.stereotype.Component;
+
+/** Ownership and visibility checks (BR-A1, BR-A2): records outside the caller's scope look like 404. */
+@Component
+public class AccessPolicy {
+
+    private final ProductRepository products;
+    private final ServiceRequestRepository requests;
+
+<span class="fc" id="L18">    public AccessPolicy(ProductRepository products, ServiceRequestRepository requests) {</span>
+<span class="fc" id="L19">        this.products = products;</span>
+<span class="fc" id="L20">        this.requests = requests;</span>
+<span class="fc" id="L21">    }</span>
+
+    public Product requireProduct(Long id) {
+<span class="pc" id="L24">        Product p = products.findById(id).orElseThrow(() -&gt; ApiException.notFound(&quot;Product not found&quot;));</span>
+<span class="fc" id="L25">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="pc bpc" id="L26" title="2 of 6 branches missed.">        if (me.isAdmin() || (me.isCustomer() &amp;&amp; p.getOwner().getId().equals(me.id()))) {</span>
+<span class="fc" id="L27">            return p;</span>
+        }
+<span class="fc" id="L29">        throw ApiException.notFound(&quot;Product not found&quot;);</span>
+    }
+
+    public ServiceRequest requireRequest(Long id) {
+<span class="pc" id="L33">        ServiceRequest r = requests.findById(id).orElseThrow(() -&gt; ApiException.notFound(&quot;Service request not found&quot;));</span>
+<span class="fc" id="L34">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        boolean visible = me.isAdmin()</span>
+<span class="pc bpc" id="L36" title="3 of 4 branches missed.">                || (me.isCustomer() &amp;&amp; r.getCustomer().getId().equals(me.id()))</span>
+<span class="pc bpc" id="L37" title="3 of 6 branches missed.">                || (me.isTechnician() &amp;&amp; r.getTechnician() != null &amp;&amp; r.getTechnician().getId().equals(me.id()));</span>
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (!visible) {</span>
+<span class="nc" id="L39">            throw ApiException.notFound(&quot;Service request not found&quot;);</span>
+        }
+<span class="fc" id="L41">        return r;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

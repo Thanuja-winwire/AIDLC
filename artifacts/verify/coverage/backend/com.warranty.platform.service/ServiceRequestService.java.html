@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ServiceRequestService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.service</a> &gt; <span class="el_source">ServiceRequestService.java</span></div><h1>ServiceRequestService.java</h1><pre class="source lang-java linenums">package com.warranty.platform.service;
+
+import com.warranty.platform.domain.Priority;
+import com.warranty.platform.domain.Product;
+import com.warranty.platform.domain.RequestStatus;
+import com.warranty.platform.domain.Role;
+import com.warranty.platform.domain.ServiceRequest;
+import com.warranty.platform.domain.StatusHistory;
+import com.warranty.platform.domain.User;
+import com.warranty.platform.dto.RequestDtos.CreateRequest;
+import com.warranty.platform.dto.RequestDtos.PageResponse;
+import com.warranty.platform.dto.RequestDtos.ServiceRequestResponse;
+import com.warranty.platform.exception.ApiException;
+import com.warranty.platform.repository.ServiceRequestRepository;
+import com.warranty.platform.repository.StatusHistoryRepository;
+import com.warranty.platform.repository.UserRepository;
+import com.warranty.platform.security.CurrentUser;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Request lifecycle (BR-S1 to BR-S10). Every status change writes a StatusHistory row in the same transaction. */
+@Service
+public class ServiceRequestService {
+
+<span class="fc" id="L37">    private static final Set&lt;RequestStatus&gt; FINAL = Set.of(RequestStatus.COMPLETED, RequestStatus.CANCELLED);</span>
+<span class="fc" id="L38">    private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd HH:mm 'UTC'&quot;).withZone(ZoneOffset.UTC);</span>
+
+    private final ServiceRequestRepository requests;
+    private final StatusHistoryRepository history;
+    private final UserRepository users;
+    private final WarrantyService warranty;
+    private final AccessPolicy access;
+    private final Clock clock;
+
+    public ServiceRequestService(ServiceRequestRepository requests, StatusHistoryRepository history, UserRepository users,
+<span class="fc" id="L48">                                 WarrantyService warranty, AccessPolicy access, Clock clock) {</span>
+<span class="fc" id="L49">        this.requests = requests;</span>
+<span class="fc" id="L50">        this.history = history;</span>
+<span class="fc" id="L51">        this.users = users;</span>
+<span class="fc" id="L52">        this.warranty = warranty;</span>
+<span class="fc" id="L53">        this.access = access;</span>
+<span class="fc" id="L54">        this.clock = clock;</span>
+<span class="fc" id="L55">    }</span>
+
+    @Transactional
+    public ServiceRequestResponse create(CreateRequest req) {
+<span class="fc" id="L59">        Product product = access.requireProduct(req.productId());</span>
+<span class="fc" id="L60">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (!product.getOwner().getId().equals(me.id())) {</span>
+<span class="nc" id="L62">            throw ApiException.notFound(&quot;Product not found&quot;);</span>
+        }
+<span class="fc" id="L64">        ServiceRequest r = new ServiceRequest();</span>
+<span class="fc" id="L65">        r.setProduct(product);</span>
+<span class="fc" id="L66">        r.setCustomer(product.getOwner());</span>
+<span class="fc" id="L67">        r.setIssueDescription(req.issueDescription().trim());</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">        r.setPriority(req.priority() == null ? Priority.MEDIUM : req.priority());</span>
+<span class="fc" id="L69">        r.setStatus(RequestStatus.SUBMITTED);</span>
+<span class="fc" id="L70">        r.setInWarranty(warranty.isInWarranty(product.getPurchaseDate(), product.getWarrantyExpiry(), warranty.today()));</span>
+<span class="fc" id="L71">        r = requests.save(r);</span>
+<span class="fc" id="L72">        record(r, null, RequestStatus.SUBMITTED, &quot;Request submitted&quot;);</span>
+<span class="fc" id="L73">        return toResponse(r);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse&lt;ServiceRequestResponse&gt; list(RequestStatus status, Long technicianId, LocalDate from, LocalDate to,
+                                                     int page, int size) {
+<span class="fc" id="L79">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="pc bpc" id="L80" title="4 of 8 branches missed.">        if (!me.isAdmin() &amp;&amp; (technicianId != null || from != null || to != null)) {</span>
+<span class="nc" id="L81">            throw ApiException.forbidden(&quot;These filters are only available to administrators&quot;);</span>
+        }
+<span class="fc" id="L83">        Specification&lt;ServiceRequest&gt; spec = (root, q, cb) -&gt; cb.conjunction();</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">        if (me.isCustomer()) {</span>
+<span class="nc" id="L85">            spec = spec.and((root, q, cb) -&gt; cb.equal(root.get(&quot;customer&quot;).get(&quot;id&quot;), me.id()));</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">        } else if (me.isTechnician()) {</span>
+<span class="fc" id="L87">            spec = spec.and((root, q, cb) -&gt; cb.equal(root.get(&quot;technician&quot;).get(&quot;id&quot;), me.id()));</span>
+        }
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">        if (status != null) {</span>
+<span class="nc" id="L90">            spec = spec.and((root, q, cb) -&gt; cb.equal(root.get(&quot;status&quot;), status));</span>
+        }
+<span class="pc bpc" id="L92" title="1 of 2 branches missed.">        if (technicianId != null) {</span>
+<span class="nc" id="L93">            spec = spec.and((root, q, cb) -&gt; cb.equal(root.get(&quot;technician&quot;).get(&quot;id&quot;), technicianId));</span>
+        }
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        if (from != null) {</span>
+<span class="nc" id="L96">            Instant start = from.atStartOfDay(ZoneOffset.UTC).toInstant();</span>
+<span class="nc" id="L97">            spec = spec.and((root, q, cb) -&gt; cb.greaterThanOrEqualTo(root.get(&quot;createdAt&quot;), start));</span>
+        }
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">        if (to != null) {</span>
+<span class="nc" id="L100">            Instant endExclusive = to.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();</span>
+<span class="nc" id="L101">            spec = spec.and((root, q, cb) -&gt; cb.lessThan(root.get(&quot;createdAt&quot;), endExclusive));</span>
+        }
+<span class="fc" id="L103">        int safeSize = Math.min(Math.max(size, 1), 100);</span>
+<span class="fc" id="L104">        Page&lt;ServiceRequest&gt; result = requests.findAll(spec,</span>
+<span class="fc" id="L105">                PageRequest.of(Math.max(page, 0), safeSize, Sort.by(Sort.Direction.DESC, &quot;createdAt&quot;, &quot;id&quot;)));</span>
+<span class="fc" id="L106">        return new PageResponse&lt;&gt;(result.getContent().stream().map(this::toResponse).toList(),</span>
+<span class="fc" id="L107">                result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());</span>
+    }
+
+    @Transactional(readOnly = true)
+    public ServiceRequestResponse get(Long id) {
+<span class="nc" id="L112">        return toResponse(access.requireRequest(id));</span>
+    }
+
+    @Transactional
+    public ServiceRequestResponse assign(Long id, Long technicianId) {
+<span class="fc" id="L117">        ServiceRequest r = access.requireRequest(id);</span>
+<span class="pc bpc" id="L118" title="3 of 4 branches missed.">        if (r.getStatus() != RequestStatus.SUBMITTED &amp;&amp; r.getStatus() != RequestStatus.ASSIGNED</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">                &amp;&amp; r.getStatus() != RequestStatus.SCHEDULED) {</span>
+<span class="nc" id="L120">            throw invalid(r.getStatus(), RequestStatus.ASSIGNED);</span>
+        }
+<span class="pc" id="L122">        User tech = users.findById(technicianId).orElseThrow(() -&gt; ApiException.notFound(&quot;Technician not found&quot;));</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">        if (tech.getRole() != Role.TECHNICIAN) {</span>
+<span class="nc" id="L124">            throw ApiException.fieldError(&quot;technicianId&quot;, &quot;Selected user is not a technician&quot;);</span>
+        }
+<span class="fc" id="L126">        RequestStatus from = r.getStatus();</span>
+<span class="fc" id="L127">        r.setTechnician(tech);</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">        r.setStatus(from == RequestStatus.SUBMITTED ? RequestStatus.ASSIGNED : from);</span>
+<span class="fc" id="L129">        r = requests.save(r);</span>
+<span class="pc bpc" id="L130" title="1 of 2 branches missed.">        record(r, from, r.getStatus(), (from == RequestStatus.SUBMITTED ? &quot;Assigned to &quot; : &quot;Reassigned to &quot;) + tech.getName());</span>
+<span class="fc" id="L131">        return toResponse(r);</span>
+    }
+
+    @Transactional
+    public ServiceRequestResponse schedule(Long id, Instant scheduledAt) {
+<span class="fc" id="L136">        ServiceRequest r = access.requireRequest(id);</span>
+<span class="pc bpc" id="L137" title="1 of 4 branches missed.">        if (r.getStatus() != RequestStatus.ASSIGNED &amp;&amp; r.getStatus() != RequestStatus.SCHEDULED) {</span>
+<span class="fc" id="L138">            throw invalid(r.getStatus(), RequestStatus.SCHEDULED);</span>
+        }
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">        if (r.getTechnician() == null) {</span>
+<span class="nc" id="L141">            throw ApiException.conflict(&quot;TECHNICIAN_NOT_ASSIGNED&quot;, &quot;Assign a technician before scheduling&quot;);</span>
+        }
+<span class="pc bpc" id="L143" title="1 of 4 branches missed.">        if (!scheduledAt.isAfter(Instant.now(clock)) || scheduledAt.isBefore(r.getCreatedAt())) {</span>
+<span class="fc" id="L144">            throw ApiException.fieldError(&quot;scheduledAt&quot;, &quot;Repair date must be in the future&quot;);</span>
+        }
+<span class="fc" id="L146">        RequestStatus from = r.getStatus();</span>
+<span class="fc" id="L147">        r.setScheduledAt(scheduledAt);</span>
+<span class="fc" id="L148">        r.setStatus(RequestStatus.SCHEDULED);</span>
+<span class="fc" id="L149">        r = requests.save(r);</span>
+<span class="fc" id="L150">        record(r, from, RequestStatus.SCHEDULED,</span>
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">                (from == RequestStatus.SCHEDULED ? &quot;Rescheduled to &quot; : &quot;Scheduled for &quot;) + WHEN.format(scheduledAt));</span>
+<span class="fc" id="L152">        return toResponse(r);</span>
+    }
+
+    @Transactional
+    public ServiceRequestResponse start(Long id) {
+<span class="fc" id="L157">        ServiceRequest r = access.requireRequest(id);</span>
+<span class="fc" id="L158">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="pc bpc" id="L159" title="3 of 6 branches missed.">        if (!me.isTechnician() || r.getTechnician() == null || !r.getTechnician().getId().equals(me.id())) {</span>
+<span class="nc" id="L160">            throw ApiException.forbidden(&quot;Only the assigned technician can start this job&quot;);</span>
+        }
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">        if (r.getStatus() != RequestStatus.SCHEDULED) {</span>
+<span class="nc" id="L163">            throw invalid(r.getStatus(), RequestStatus.IN_PROGRESS);</span>
+        }
+<span class="fc" id="L165">        r.setStatus(RequestStatus.IN_PROGRESS);</span>
+<span class="fc" id="L166">        r = requests.save(r);</span>
+<span class="fc" id="L167">        record(r, RequestStatus.SCHEDULED, RequestStatus.IN_PROGRESS, &quot;Work started&quot;);</span>
+<span class="fc" id="L168">        return toResponse(r);</span>
+    }
+
+    @Transactional
+    public ServiceRequestResponse complete(Long id, String summary) {
+<span class="fc" id="L173">        ServiceRequest r = access.requireRequest(id);</span>
+<span class="fc" id="L174">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="pc bpc" id="L175" title="3 of 6 branches missed.">        if (me.isCustomer() || (me.isTechnician() &amp;&amp; !r.getTechnician().getId().equals(me.id()))) {</span>
+<span class="nc" id="L176">            throw ApiException.forbidden(&quot;You cannot complete this request&quot;);</span>
+        }
+<span class="pc bpc" id="L178" title="1 of 2 branches missed.">        if (r.getStatus() != RequestStatus.IN_PROGRESS) {</span>
+<span class="nc" id="L179">            throw invalid(r.getStatus(), RequestStatus.COMPLETED);</span>
+        }
+<span class="fc" id="L181">        r.setStatus(RequestStatus.COMPLETED);</span>
+<span class="fc" id="L182">        r.setCompletedAt(Instant.now(clock));</span>
+<span class="pc bpc" id="L183" title="2 of 4 branches missed.">        r.setCompletionSummary(summary == null || summary.isBlank() ? null : summary.trim());</span>
+<span class="fc" id="L184">        r = requests.save(r);</span>
+<span class="fc" id="L185">        record(r, RequestStatus.IN_PROGRESS, RequestStatus.COMPLETED, &quot;Repair completed&quot;);</span>
+<span class="fc" id="L186">        return toResponse(r);</span>
+    }
+
+    @Transactional
+    public ServiceRequestResponse cancel(Long id) {
+<span class="nc" id="L191">        ServiceRequest r = access.requireRequest(id);</span>
+<span class="nc" id="L192">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">        if (me.isTechnician()) {</span>
+<span class="nc" id="L194">            throw ApiException.forbidden(&quot;Technicians cannot cancel requests&quot;);</span>
+        }
+<span class="nc bnc" id="L196" title="All 4 branches missed.">        if (r.getStatus() != RequestStatus.SUBMITTED &amp;&amp; r.getStatus() != RequestStatus.ASSIGNED</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">                &amp;&amp; r.getStatus() != RequestStatus.SCHEDULED) {</span>
+<span class="nc" id="L198">            throw invalid(r.getStatus(), RequestStatus.CANCELLED);</span>
+        }
+<span class="nc" id="L200">        RequestStatus from = r.getStatus();</span>
+<span class="nc" id="L201">        r.setStatus(RequestStatus.CANCELLED);</span>
+<span class="nc" id="L202">        r = requests.save(r);</span>
+<span class="nc" id="L203">        record(r, from, RequestStatus.CANCELLED, &quot;Request cancelled&quot;);</span>
+<span class="nc" id="L204">        return toResponse(r);</span>
+    }
+
+    static boolean isFinal(RequestStatus s) {
+<span class="fc" id="L208">        return FINAL.contains(s);</span>
+    }
+
+    private void record(ServiceRequest r, RequestStatus from, RequestStatus to, String detail) {
+<span class="fc" id="L212">        StatusHistory h = new StatusHistory();</span>
+<span class="fc" id="L213">        h.setRequest(r);</span>
+<span class="fc" id="L214">        h.setFromStatus(from);</span>
+<span class="fc" id="L215">        h.setToStatus(to);</span>
+<span class="fc" id="L216">        h.setChangedBy(users.getReferenceById(CurrentUser.id()));</span>
+<span class="fc" id="L217">        h.setDetail(detail);</span>
+<span class="fc" id="L218">        history.save(h);</span>
+<span class="fc" id="L219">    }</span>
+
+    private ApiException invalid(RequestStatus from, RequestStatus to) {
+<span class="fc" id="L222">        return ApiException.conflict(&quot;INVALID_TRANSITION&quot;, &quot;Cannot move a request from &quot; + from + &quot; to &quot; + to);</span>
+    }
+
+    ServiceRequestResponse toResponse(ServiceRequest r) {
+<span class="fc" id="L226">        User t = r.getTechnician();</span>
+<span class="fc" id="L227">        return new ServiceRequestResponse(</span>
+<span class="fc" id="L228">                r.getId(), r.getProduct().getId(), r.getProduct().getName(), r.getProduct().getSerialNumber(),</span>
+<span class="fc" id="L229">                r.getCustomer().getId(), r.getCustomer().getName(), r.getIssueDescription(), r.getPriority(),</span>
+<span class="fc bfc" id="L230" title="All 4 branches covered.">                r.getStatus(), r.isInWarranty(), t == null ? null : t.getId(), t == null ? null : t.getName(),</span>
+<span class="fc" id="L231">                r.getScheduledAt(), r.getCompletionSummary(), r.getCreatedAt(), r.getUpdatedAt(), r.getCompletedAt());</span>
+    }
+
+    List&lt;ServiceRequest&gt; unused() {
+<span class="nc" id="L235">        return new ArrayList&lt;&gt;();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

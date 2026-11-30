@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Product.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.domain</a> &gt; <span class="el_source">Product.java</span></div><h1>Product.java</h1><pre class="source lang-java linenums">package com.warranty.platform.domain;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = &quot;products&quot;, uniqueConstraints = @UniqueConstraint(name = &quot;uk_product_owner_serial&quot;, columnNames = {&quot;owner_id&quot;, &quot;serial_key&quot;}))
+@Getter
+@Setter
+@NoArgsConstructor
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;owner_id&quot;, nullable = false)
+    private User owner;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 100)
+    private String model;
+
+    @Column(nullable = false, length = 100)
+    private String serialNumber;
+
+    /** Trimmed, lower-cased serial used for the per-owner uniqueness constraint. */
+    @Column(name = &quot;serial_key&quot;, nullable = false, length = 100)
+    private String serialKey;
+
+    @Column(nullable = false)
+    private LocalDate purchaseDate;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal purchasePrice;
+
+    @Column(length = 150)
+    private String retailer;
+
+    @Column(nullable = false)
+    private int warrantyMonths;
+
+    @Column(nullable = false)
+    private LocalDate warrantyExpiry;
+
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
+
+    @PrePersist
+    void onCreate() {
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        if (createdAt == null) {</span>
+<span class="fc" id="L60">            createdAt = Instant.now();</span>
+        }
+<span class="fc" id="L62">    }</span>
+
+    public void setSerialNumber(String serial) {
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        String trimmed = serial == null ? null : serial.trim();</span>
+<span class="fc" id="L66">        this.serialNumber = trimmed;</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">        this.serialKey = trimmed == null ? null : trimmed.toLowerCase();</span>
+<span class="fc" id="L68">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

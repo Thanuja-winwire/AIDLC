@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package com.warranty.platform.exception;
+
+import jakarta.validation.ConstraintViolationException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+@RestControllerAdvice
+<span class="fc" id="L19">public class GlobalExceptionHandler {</span>
+
+<span class="fc" id="L21">    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);</span>
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleApi(ApiException ex) {
+<span class="fc" id="L25">        return ResponseEntity.status(ex.getStatus())</span>
+<span class="fc" id="L26">                .body(ErrorResponse.of(ex.getStatus().value(), ex.getCode(), ex.getMessage(), ex.getFieldErrors()));</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleValidation(MethodArgumentNotValidException ex) {
+<span class="nc" id="L31">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L32">        ex.getBindingResult().getFieldErrors().forEach(fe -&gt; errors.putIfAbsent(fe.getField(), fe.getDefaultMessage()));</span>
+<span class="nc" id="L33">        return badRequest(&quot;VALIDATION_ERROR&quot;, &quot;Validation failed&quot;, errors);</span>
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleConstraint(ConstraintViolationException ex) {
+<span class="nc" id="L38">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L39">        ex.getConstraintViolations().forEach(v -&gt; errors.putIfAbsent(v.getPropertyPath().toString(), v.getMessage()));</span>
+<span class="nc" id="L40">        return badRequest(&quot;VALIDATION_ERROR&quot;, &quot;Validation failed&quot;, errors);</span>
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity&lt;ErrorResponse&gt; handleUnreadable(Exception ex) {
+<span class="nc" id="L45">        return badRequest(&quot;MALFORMED_REQUEST&quot;, &quot;Request body or parameter is malformed&quot;, null);</span>
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleDenied(AccessDeniedException ex) {
+<span class="fc" id="L50">        return ResponseEntity.status(HttpStatus.FORBIDDEN)</span>
+<span class="fc" id="L51">                .body(ErrorResponse.of(403, &quot;FORBIDDEN&quot;, &quot;You do not have permission to perform this action&quot;));</span>
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleIntegrity(DataIntegrityViolationException ex) {
+<span class="nc" id="L56">        log.warn(&quot;Data integrity violation&quot;, ex);</span>
+<span class="nc" id="L57">        return ResponseEntity.status(HttpStatus.CONFLICT)</span>
+<span class="nc" id="L58">                .body(ErrorResponse.of(409, &quot;CONFLICT&quot;, &quot;The operation conflicts with existing data&quot;));</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleOther(Exception ex) {
+<span class="nc" id="L63">        log.error(&quot;Unhandled error&quot;, ex);</span>
+<span class="nc" id="L64">        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)</span>
+<span class="nc" id="L65">                .body(ErrorResponse.of(500, &quot;INTERNAL_ERROR&quot;, &quot;An unexpected error occurred&quot;));</span>
+    }
+
+    private ResponseEntity&lt;ErrorResponse&gt; badRequest(String code, String message, Map&lt;String, String&gt; fields) {
+<span class="nc" id="L69">        return ResponseEntity.badRequest().body(ErrorResponse.of(400, code, message, fields));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

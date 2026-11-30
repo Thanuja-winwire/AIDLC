@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.service</a> &gt; <span class="el_source">ProductService.java</span></div><h1>ProductService.java</h1><pre class="source lang-java linenums">package com.warranty.platform.service;
+
+import com.warranty.platform.domain.Product;
+import com.warranty.platform.domain.User;
+import com.warranty.platform.dto.ProductDtos.ProductRequest;
+import com.warranty.platform.dto.ProductDtos.ProductResponse;
+import com.warranty.platform.exception.ApiException;
+import com.warranty.platform.repository.ProductRepository;
+import com.warranty.platform.repository.ServiceRequestRepository;
+import com.warranty.platform.repository.UserRepository;
+import com.warranty.platform.security.CurrentUser;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ProductService {
+
+    private final ProductRepository products;
+    private final UserRepository users;
+    private final ServiceRequestRepository requests;
+    private final WarrantyService warranty;
+    private final AccessPolicy access;
+
+    public ProductService(ProductRepository products, UserRepository users, ServiceRequestRepository requests,
+<span class="fc" id="L26">                          WarrantyService warranty, AccessPolicy access) {</span>
+<span class="fc" id="L27">        this.products = products;</span>
+<span class="fc" id="L28">        this.users = users;</span>
+<span class="fc" id="L29">        this.requests = requests;</span>
+<span class="fc" id="L30">        this.warranty = warranty;</span>
+<span class="fc" id="L31">        this.access = access;</span>
+<span class="fc" id="L32">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;ProductResponse&gt; list() {
+<span class="nc" id="L36">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="nc bnc" id="L37" title="All 2 branches missed.">        List&lt;Product&gt; found = me.isAdmin()</span>
+<span class="nc" id="L38">                ? products.findAllByOrderByCreatedAtDesc()</span>
+<span class="nc" id="L39">                : products.findByOwnerIdOrderByCreatedAtDesc(me.id());</span>
+<span class="nc" id="L40">        return found.stream().map(this::toResponse).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public ProductResponse get(Long id) {
+<span class="nc" id="L45">        return toResponse(access.requireProduct(id));</span>
+    }
+
+    @Transactional
+    public ProductResponse create(ProductRequest req) {
+<span class="fc" id="L50">        CurrentUser.Principal me = CurrentUser.get();</span>
+<span class="fc" id="L51">        User owner = users.getReferenceById(me.id());</span>
+<span class="fc" id="L52">        Product p = new Product();</span>
+<span class="fc" id="L53">        p.setOwner(owner);</span>
+<span class="fc" id="L54">        p.setSerialNumber(req.serialNumber());</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (products.existsByOwnerIdAndSerialKey(me.id(), p.getSerialKey())) {</span>
+<span class="fc" id="L56">            throw duplicateSerial();</span>
+        }
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (req.warrantyMonths() == null) {</span>
+<span class="nc" id="L59">            throw ApiException.fieldError(&quot;warrantyMonths&quot;, &quot;Warranty period is required&quot;);</span>
+        }
+<span class="fc" id="L61">        apply(p, req);</span>
+<span class="fc" id="L62">        p.setWarrantyMonths(req.warrantyMonths());</span>
+<span class="fc" id="L63">        p.setWarrantyExpiry(warranty.computeExpiry(p.getPurchaseDate(), p.getWarrantyMonths()));</span>
+<span class="fc" id="L64">        return toResponse(products.save(p));</span>
+    }
+
+    @Transactional
+    public ProductResponse update(Long id, ProductRequest req) {
+<span class="nc" id="L69">        Product p = access.requireProduct(id);</span>
+<span class="nc" id="L70">        p.setSerialNumber(req.serialNumber());</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        if (products.existsByOwnerIdAndSerialKeyAndIdNot(p.getOwner().getId(), p.getSerialKey(), p.getId())) {</span>
+<span class="nc" id="L72">            throw duplicateSerial();</span>
+        }
+<span class="nc" id="L74">        apply(p, req);</span>
+        // warrantyMonths is intentionally ignored here (BR-P4); expiry follows a changed purchase date.
+<span class="nc" id="L76">        p.setWarrantyExpiry(warranty.computeExpiry(p.getPurchaseDate(), p.getWarrantyMonths()));</span>
+<span class="nc" id="L77">        return toResponse(products.save(p));</span>
+    }
+
+    @Transactional
+    public ProductResponse updateWarranty(Long id, int warrantyMonths) {
+<span class="nc" id="L82">        Product p = products.findById(id).orElseThrow(() -&gt; ApiException.notFound(&quot;Product not found&quot;));</span>
+<span class="nc" id="L83">        p.setWarrantyMonths(warrantyMonths);</span>
+<span class="nc" id="L84">        p.setWarrantyExpiry(warranty.computeExpiry(p.getPurchaseDate(), warrantyMonths));</span>
+<span class="nc" id="L85">        return toResponse(products.save(p));</span>
+    }
+
+    @Transactional
+    public void delete(Long id) {
+<span class="fc" id="L90">        Product p = access.requireProduct(id);</span>
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        if (requests.existsByProductId(p.getId())) {</span>
+<span class="fc" id="L92">            throw ApiException.conflict(&quot;HAS_SERVICE_REQUESTS&quot;, &quot;This product has service requests and cannot be deleted&quot;);</span>
+        }
+<span class="nc" id="L94">        products.delete(p);</span>
+<span class="nc" id="L95">    }</span>
+
+    private void apply(Product p, ProductRequest req) {
+<span class="fc" id="L98">        p.setName(req.name().trim());</span>
+<span class="fc" id="L99">        p.setModel(req.model().trim());</span>
+<span class="fc" id="L100">        p.setPurchaseDate(req.purchaseDate());</span>
+<span class="fc" id="L101">        p.setPurchasePrice(req.purchasePrice());</span>
+<span class="pc bpc" id="L102" title="3 of 4 branches missed.">        p.setRetailer(req.retailer() == null || req.retailer().isBlank() ? null : req.retailer().trim());</span>
+<span class="fc" id="L103">    }</span>
+
+    private ApiException duplicateSerial() {
+<span class="fc" id="L106">        return new ApiException(org.springframework.http.HttpStatus.CONFLICT, &quot;DUPLICATE_SERIAL&quot;,</span>
+                &quot;You already registered a product with this serial number&quot;,
+<span class="fc" id="L108">                java.util.Map.of(&quot;serialNumber&quot;, &quot;Already registered&quot;));</span>
+    }
+
+    ProductResponse toResponse(Product p) {
+<span class="fc" id="L112">        return new ProductResponse(</span>
+<span class="fc" id="L113">                p.getId(), p.getOwner().getId(), p.getOwner().getName(), p.getName(), p.getModel(),</span>
+<span class="fc" id="L114">                p.getSerialNumber(), p.getPurchaseDate(), p.getPurchasePrice(), p.getRetailer(),</span>
+<span class="fc" id="L115">                p.getWarrantyMonths(), p.getWarrantyExpiry(),</span>
+<span class="fc" id="L116">                warranty.stateOf(p.getWarrantyExpiry()), warranty.daysRemaining(p.getWarrantyExpiry()),</span>
+<span class="fc" id="L117">                p.getCreatedAt());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

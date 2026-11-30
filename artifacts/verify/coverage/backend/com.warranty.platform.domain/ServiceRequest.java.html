@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ServiceRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.domain</a> &gt; <span class="el_source">ServiceRequest.java</span></div><h1>ServiceRequest.java</h1><pre class="source lang-java linenums">package com.warranty.platform.domain;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = &quot;service_requests&quot;)
+@Getter
+@Setter
+@NoArgsConstructor
+public class ServiceRequest {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;product_id&quot;, nullable = false)
+    private Product product;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;customer_id&quot;, nullable = false)
+    private User customer;
+
+    @Column(nullable = false, length = 2000)
+    private String issueDescription;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Priority priority = Priority.MEDIUM;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private RequestStatus status = RequestStatus.SUBMITTED;
+
+    /** Fixed at submission, never recalculated. */
+    @Column(nullable = false)
+    private boolean inWarranty;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;technician_id&quot;)
+    private User technician;
+
+    private Instant scheduledAt;
+
+    @Column(length = 2000)
+    private String completionSummary;
+
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
+
+    @Column(nullable = false)
+    private Instant updatedAt;
+
+    private Instant completedAt;
+
+    @PrePersist
+    void onCreate() {
+<span class="fc" id="L62">        Instant now = Instant.now();</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        if (createdAt == null) {</span>
+<span class="fc" id="L64">            createdAt = now;</span>
+        }
+<span class="fc" id="L66">        updatedAt = now;</span>
+<span class="fc" id="L67">    }</span>
+
+    @PreUpdate
+    void onUpdate() {
+<span class="fc" id="L71">        updatedAt = Instant.now();</span>
+<span class="fc" id="L72">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

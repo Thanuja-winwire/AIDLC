@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ServiceRequestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.controller</a> &gt; <span class="el_source">ServiceRequestController.java</span></div><h1>ServiceRequestController.java</h1><pre class="source lang-java linenums">package com.warranty.platform.controller;
+
+import com.warranty.platform.domain.RequestStatus;
+import com.warranty.platform.dto.RequestDtos.AssignRequest;
+import com.warranty.platform.dto.RequestDtos.CompleteRequest;
+import com.warranty.platform.dto.RequestDtos.CreateRequest;
+import com.warranty.platform.dto.RequestDtos.PageResponse;
+import com.warranty.platform.dto.RequestDtos.ScheduleRequest;
+import com.warranty.platform.dto.RequestDtos.ServiceRequestResponse;
+import com.warranty.platform.service.ServiceRequestService;
+import jakarta.validation.Valid;
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/service-requests&quot;)
+public class ServiceRequestController {
+
+    private final ServiceRequestService service;
+
+<span class="fc" id="L31">    public ServiceRequestController(ServiceRequestService service) {</span>
+<span class="fc" id="L32">        this.service = service;</span>
+<span class="fc" id="L33">    }</span>
+
+    @PostMapping
+    @PreAuthorize(&quot;hasRole('CUSTOMER')&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    public ServiceRequestResponse create(@Valid @RequestBody CreateRequest req) {
+<span class="fc" id="L39">        return service.create(req);</span>
+    }
+
+    @GetMapping
+    public PageResponse&lt;ServiceRequestResponse&gt; list(
+            @RequestParam(required = false) RequestStatus status,
+            @RequestParam(required = false) Long technicianId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(defaultValue = &quot;0&quot;) int page,
+            @RequestParam(defaultValue = &quot;20&quot;) int size) {
+<span class="fc" id="L50">        return service.list(status, technicianId, from, to, page, size);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ServiceRequestResponse get(@PathVariable Long id) {
+<span class="nc" id="L55">        return service.get(id);</span>
+    }
+
+    @PostMapping(&quot;/{id}/assign&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    public ServiceRequestResponse assign(@PathVariable Long id, @Valid @RequestBody AssignRequest req) {
+<span class="fc" id="L61">        return service.assign(id, req.technicianId());</span>
+    }
+
+    @PostMapping(&quot;/{id}/schedule&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    public ServiceRequestResponse schedule(@PathVariable Long id, @Valid @RequestBody ScheduleRequest req) {
+<span class="fc" id="L67">        return service.schedule(id, req.scheduledAt());</span>
+    }
+
+    @PostMapping(&quot;/{id}/start&quot;)
+    @PreAuthorize(&quot;hasRole('TECHNICIAN')&quot;)
+    public ServiceRequestResponse start(@PathVariable Long id) {
+<span class="fc" id="L73">        return service.start(id);</span>
+    }
+
+    @PostMapping(&quot;/{id}/complete&quot;)
+    @PreAuthorize(&quot;hasAnyRole('TECHNICIAN','ADMIN')&quot;)
+    public ServiceRequestResponse complete(@PathVariable Long id, @Valid @RequestBody(required = false) CompleteRequest req) {
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">        return service.complete(id, req == null ? null : req.completionSummary());</span>
+    }
+
+    @PostMapping(&quot;/{id}/cancel&quot;)
+    @PreAuthorize(&quot;hasAnyRole('CUSTOMER','ADMIN')&quot;)
+    public ServiceRequestResponse cancel(@PathVariable Long id) {
+<span class="nc" id="L85">        return service.cancel(id);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

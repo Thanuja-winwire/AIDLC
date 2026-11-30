@@ -1,0 +1,4 @@
+{
+  "status": "ERROR",
+  "error": "Analysis did not complete: FAILED This analysis will make your organization 'thanuja-ai-dlc' reach the maximum allowed lines limit of 50000. Current LOC usage is: 48622. LOC count in this analysis: 2483. Language distribution: css=35,js=2448\nPlease contact the administrator of the organization to resolve this issue."
+}

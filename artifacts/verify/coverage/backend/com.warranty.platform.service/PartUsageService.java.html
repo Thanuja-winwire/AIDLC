@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PartUsageService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">warranty-service-platform</a> &gt; <a href="index.source.html" class="el_package">com.warranty.platform.service</a> &gt; <span class="el_source">PartUsageService.java</span></div><h1>PartUsageService.java</h1><pre class="source lang-java linenums">package com.warranty.platform.service;
+
+import com.warranty.platform.domain.PartUsage;
+import com.warranty.platform.domain.ServiceRequest;
+import com.warranty.platform.dto.PartNoteDtos.PartRequest;
+import com.warranty.platform.dto.PartNoteDtos.PartResponse;
+import com.warranty.platform.exception.ApiException;
+import com.warranty.platform.repository.PartUsageRepository;
+import com.warranty.platform.repository.UserRepository;
+import com.warranty.platform.security.CurrentUser;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class PartUsageService {
+
+    private final PartUsageRepository parts;
+    private final UserRepository users;
+    private final AccessPolicy access;
+
+<span class="fc" id="L22">    public PartUsageService(PartUsageRepository parts, UserRepository users, AccessPolicy access) {</span>
+<span class="fc" id="L23">        this.parts = parts;</span>
+<span class="fc" id="L24">        this.users = users;</span>
+<span class="fc" id="L25">        this.access = access;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;PartResponse&gt; list(Long requestId) {
+<span class="nc" id="L30">        ServiceRequest r = access.requireRequest(requestId);</span>
+<span class="nc" id="L31">        return parts.findByRequestIdOrderByAddedAtAscIdAsc(r.getId()).stream().map(PartUsageService::toResponse).toList();</span>
+    }
+
+    @Transactional
+    public PartResponse add(Long requestId, PartRequest req) {
+<span class="fc" id="L36">        ServiceRequest r = requireWritable(requestId);</span>
+<span class="fc" id="L37">        PartUsage p = new PartUsage();</span>
+<span class="fc" id="L38">        p.setRequest(r);</span>
+<span class="fc" id="L39">        p.setPartName(req.partName().trim());</span>
+<span class="pc bpc" id="L40" title="2 of 4 branches missed.">        p.setPartNumber(req.partNumber() == null || req.partNumber().isBlank() ? null : req.partNumber().trim());</span>
+<span class="fc" id="L41">        p.setQuantity(req.quantity());</span>
+<span class="fc" id="L42">        p.setUnitCost(req.unitCost());</span>
+<span class="fc" id="L43">        p.setAddedBy(users.getReferenceById(CurrentUser.id()));</span>
+<span class="fc" id="L44">        return toResponse(parts.save(p));</span>
+    }
+
+    @Transactional
+    public void remove(Long requestId, Long partId) {
+<span class="nc" id="L49">        ServiceRequest r = access.requireRequest(requestId);</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        if (!CurrentUser.get().isAdmin()) {</span>
+<span class="nc" id="L51">            throw ApiException.forbidden(&quot;Only administrators can remove parts&quot;);</span>
+        }
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        if (ServiceRequestService.isFinal(r.getStatus())) {</span>
+<span class="nc" id="L54">            throw ApiException.conflict(&quot;REQUEST_LOCKED&quot;, &quot;This request is closed and can no longer be changed&quot;);</span>
+        }
+<span class="nc" id="L56">        PartUsage p = parts.findById(partId)</span>
+<span class="nc" id="L57">                .filter(found -&gt; found.getRequest().getId().equals(r.getId()))</span>
+<span class="nc" id="L58">                .orElseThrow(() -&gt; ApiException.notFound(&quot;Part not found&quot;));</span>
+<span class="nc" id="L59">        parts.delete(p);</span>
+<span class="nc" id="L60">    }</span>
+
+    /** Shared by parts and notes: staff only, technician assigned, request not final (BR-R1, BR-R2). */
+    static ServiceRequest requireWritable(AccessPolicy access, Long requestId) {
+<span class="fc" id="L64">        ServiceRequest r = access.requireRequest(requestId);</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (CurrentUser.get().isCustomer()) {</span>
+<span class="nc" id="L66">            throw ApiException.forbidden(&quot;Customers cannot modify repair records&quot;);</span>
+        }
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (ServiceRequestService.isFinal(r.getStatus())) {</span>
+<span class="fc" id="L69">            throw ApiException.conflict(&quot;REQUEST_LOCKED&quot;, &quot;This request is closed and can no longer be changed&quot;);</span>
+        }
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (r.getTechnician() == null) {</span>
+<span class="nc" id="L72">            throw ApiException.conflict(&quot;TECHNICIAN_NOT_ASSIGNED&quot;, &quot;Assign a technician first&quot;);</span>
+        }
+<span class="fc" id="L74">        return r;</span>
+    }
+
+    private ServiceRequest requireWritable(Long requestId) {
+<span class="fc" id="L78">        return requireWritable(access, requestId);</span>
+    }
+
+    static PartResponse toResponse(PartUsage p) {
+<span class="fc" id="L82">        return new PartResponse(p.getId(), p.getRequest().getId(), p.getPartName(), p.getPartNumber(), p.getQuantity(),</span>
+<span class="fc" id="L83">                p.getUnitCost(), p.getAddedBy().getId(), p.getAddedBy().getName(), p.getAddedAt());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
