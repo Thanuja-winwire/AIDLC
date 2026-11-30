@@ -3,12 +3,12 @@
 Scope: single unit `warranty-service-platform` (Spring Boot backend, React frontend, PostgreSQL). Inputs: specs.md, stories.md, unit-of-work.md.
 
 ## Plan Checklist
-- [ ] Generate components.md (component definitions and responsibilities)
-- [ ] Generate component-methods.md (method signatures)
-- [ ] Generate services.md (service definitions and orchestration)
-- [ ] Generate component-dependency.md (dependencies and communication)
-- [ ] Generate app-architecture.md (consolidated view)
-- [ ] Validate design completeness and consistency
+- [x] Generate components.md (component definitions and responsibilities)
+- [x] Generate component-methods.md (method signatures)
+- [x] Generate services.md (service definitions and orchestration)
+- [x] Generate component-dependency.md (dependencies and communication)
+- [x] Generate app-architecture.md (consolidated view)
+- [x] Validate design completeness and consistency
 
 ## Questions
 
