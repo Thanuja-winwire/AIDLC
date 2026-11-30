@@ -1,105 +1,119 @@
-import { useState } from 'react';
-import { api } from '../api/client.js';
-import { REQUEST_KEYS, useApiMutation, useTechnicians } from '../hooks/useApi.js';
-import { toIsoFromLocal } from '../lib/format.js';
-import { Button, ErrorBanner, Field, Modal, useToast } from './ui.jsx';
+import { useEffect, useState } from 'react';
+import { Button, ErrorBanner, Field, Modal, Select, Textarea, Input } from './ui';
+import { isFutureLocalInput, localInputToIso } from '../lib/format';
+import { useTechnicians } from '../hooks/useApi';
 
-export function AssignModal({ request, onClose }) {
-  const { data: techs = [], isLoading } = useTechnicians();
-  const [technicianId, setTechnicianId] = useState(request.technicianId || '');
-  const toast = useToast();
-  const m = useApiMutation((body) => api.post(`/service-requests/${request.id}/assign`, body), REQUEST_KEYS);
+export function AssignTechnicianModal({ open, onClose, onSubmit, loading, error, currentId }) {
+  const { data: technicians, isLoading } = useTechnicians(open);
+  const [technicianId, setTechnicianId] = useState('');
 
-  const submit = () =>
-    m.mutate(
-      { technicianId: Number(technicianId) },
-      { onSuccess: () => { toast('Technician assigned'); onClose(); } },
-    );
+  useEffect(() => {
+    if (open) setTechnicianId(currentId ? String(currentId) : '');
+  }, [open, currentId]);
 
   return (
     <Modal
+      open={open}
+      onClose={onClose}
       title="Assign technician"
-      onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button onClick={submit} loading={m.isPending} disabled={!technicianId}>Assign</Button>
-        </>
-      }
-    >
-      <ErrorBanner error={m.error} />
-      <Field label="Technician" error={m.error?.fieldErrors?.technicianId}>
-        <select className="input" value={technicianId} onChange={(e) => setTechnicianId(e.target.value)} disabled={isLoading}>
-          <option value="">Select a technician</option>
-          {techs.map((t) => (
-            <option key={t.id} value={t.id}>{t.name} ({t.email})</option>
-          ))}
-        </select>
-      </Field>
-      {!isLoading && techs.length === 0 && <p className="text-sm text-slate-500">No technicians exist yet. Create one in Users.</p>}
-    </Modal>
-  );
-}
-
-export function ScheduleModal({ request, onClose }) {
-  const [when, setWhen] = useState('');
-  const [clientError, setClientError] = useState('');
-  const toast = useToast();
-  const m = useApiMutation((body) => api.post(`/service-requests/${request.id}/schedule`, body), REQUEST_KEYS);
-
-  const submit = () => {
-    if (!when || new Date(when) <= new Date()) {
-      setClientError('Repair date must be in the future');
-      return;
-    }
-    setClientError('');
-    m.mutate({ scheduledAt: toIsoFromLocal(when) }, { onSuccess: () => { toast('Repair scheduled'); onClose(); } });
-  };
-
-  return (
-    <Modal
-      title={request.status === 'SCHEDULED' ? 'Reschedule repair' : 'Schedule repair'}
-      onClose={onClose}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button onClick={submit} loading={m.isPending}>Save schedule</Button>
-        </>
-      }
-    >
-      <ErrorBanner error={m.error && !m.error.fieldErrors?.scheduledAt ? m.error : null} />
-      <Field label="Date and time" error={clientError || m.error?.fieldErrors?.scheduledAt}>
-        <input type="datetime-local" className={`input ${clientError ? 'input-error' : ''}`} value={when} onChange={(e) => setWhen(e.target.value)} />
-      </Field>
-    </Modal>
-  );
-}
-
-export function CompleteModal({ request, onClose }) {
-  const [summary, setSummary] = useState('');
-  const toast = useToast();
-  const m = useApiMutation((body) => api.post(`/service-requests/${request.id}/complete`, body), REQUEST_KEYS);
-
-  return (
-    <Modal
-      title="Complete repair"
-      onClose={onClose}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button
-            loading={m.isPending}
-            onClick={() => m.mutate({ completionSummary: summary }, { onSuccess: () => { toast('Request completed'); onClose(); } })}
-          >
-            Mark complete
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button loading={loading} disabled={!technicianId} onClick={() => onSubmit({ technicianId: Number(technicianId) })}>
+            Assign
           </Button>
         </>
       }
     >
-      <ErrorBanner error={m.error} />
-      <p className="text-sm text-slate-500">Parts and notes are locked once a request is completed.</p>
-      <Field label="Completion summary (optional)">
-        <textarea className="input" rows={4} maxLength={2000} value={summary} onChange={(e) => setSummary(e.target.value)} />
+      <ErrorBanner error={error} />
+      <Field label="Technician" htmlFor="technician">
+        <Select id="technician" value={technicianId} onChange={(e) => setTechnicianId(e.target.value)} disabled={isLoading}>
+          <option value="">{isLoading ? 'Loading technicians…' : 'Select a technician'}</option>
+          {(technicians || []).map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name} ({t.email})
+            </option>
+          ))}
+        </Select>
+      </Field>
+      {technicians && technicians.length === 0 && (
+        <p className="text-sm text-amber-700">No technicians exist yet. Create one from the Users page first.</p>
+      )}
+    </Modal>
+  );
+}
+
+export function ScheduleModal({ open, onClose, onSubmit, loading, error }) {
+  const [value, setValue] = useState('');
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setValue('');
+      setTouched(false);
+    }
+  }, [open]);
+
+  const invalid = touched && !isFutureLocalInput(value);
+
+  const submit = () => {
+    setTouched(true);
+    if (isFutureLocalInput(value)) onSubmit({ scheduledAt: localInputToIso(value) });
+  };
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Schedule repair"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button loading={loading} onClick={submit}>
+            Save schedule
+          </Button>
+        </>
+      }
+    >
+      <ErrorBanner error={error} />
+      <Field label="Date and time" htmlFor="scheduledAt" error={invalid ? 'Choose a date and time in the future' : undefined}>
+        <Input id="scheduledAt" type="datetime-local" value={value} invalid={invalid} onChange={(e) => setValue(e.target.value)} />
+      </Field>
+    </Modal>
+  );
+}
+
+export function CompleteModal({ open, onClose, onSubmit, loading, error }) {
+  const [summary, setSummary] = useState('');
+
+  useEffect(() => {
+    if (open) setSummary('');
+  }, [open]);
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Complete service request"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button loading={loading} onClick={() => onSubmit({ completionSummary: summary.trim() || null })}>
+            Mark completed
+          </Button>
+        </>
+      }
+    >
+      <ErrorBanner error={error} />
+      <p className="text-sm text-slate-500">Once completed, parts and notes are locked.</p>
+      <Field label="Completion summary (optional)" htmlFor="summary">
+        <Textarea id="summary" value={summary} maxLength={2000} onChange={(e) => setSummary(e.target.value)} placeholder="What was done?" />
       </Field>
     </Modal>
   );
