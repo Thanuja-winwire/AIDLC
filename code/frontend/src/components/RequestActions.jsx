@@ -1,78 +1,110 @@
 import { useState } from 'react';
-import { CalendarPlus, CheckCircle2, Play, UserPlus, XCircle } from 'lucide-react';
-import { api } from '../api/client.js';
-import { REQUEST_KEYS, useApiMutation } from '../hooks/useApi.js';
-import { Button, useToast } from './ui.jsx';
-import { AssignModal, CompleteModal, ScheduleModal } from './RequestModals.jsx';
+import { CalendarClock, CheckCircle2, Play, UserPlus, XCircle } from 'lucide-react';
+import { Button, ConfirmDialog, useToast } from './ui';
+import { AssignTechnicianModal, CompleteModal, ScheduleModal } from './RequestModals';
+import { useRequestAction } from '../hooks/useApi';
+import { isFinalStatus } from '../lib/format';
 
-/** Shows only actions valid for the user's role and the request's current status. */
+/** Shows only the actions valid for this role and status. The server remains the authority. */
 export default function RequestActions({ request, user }) {
-  const [modal, setModal] = useState(null);
   const toast = useToast();
-  const id = request.id;
-  const s = request.status;
-  const run = useApiMutation((path) => api.post(`/service-requests/${id}/${path}`), REQUEST_KEYS);
+  const action = useRequestAction();
+  const [modal, setModal] = useState(null);
 
-  const act = (path, msg) =>
-    run.mutate(path, {
-      onSuccess: () => toast(msg),
-      onError: (e) => toast(e.message, 'error'),
-    });
+  if (isFinalStatus(request.status)) return null;
 
+  const { status } = request;
   const isAdmin = user.role === 'ADMIN';
   const isTech = user.role === 'TECHNICIAN';
   const isCustomer = user.role === 'CUSTOMER';
-  const cancellable = ['SUBMITTED', 'ASSIGNED', 'SCHEDULED'].includes(s);
-  const buttons = [];
 
-  if (isAdmin && ['SUBMITTED', 'ASSIGNED', 'SCHEDULED'].includes(s)) {
-    buttons.push(
-      <Button key="assign" variant="secondary" onClick={() => setModal('assign')}>
-        <UserPlus size={16} /> {request.technicianId ? 'Reassign' : 'Assign technician'}
-      </Button>,
+  const run = (name, body, message) => {
+    action.mutate(
+      { id: request.id, action: name, body },
+      {
+        onSuccess: () => {
+          setModal(null);
+          toast.success(message);
+        },
+        onError: (e) => {
+          if (modal === null) toast.error(e.message);
+        },
+      },
     );
-  }
-  if (isAdmin && ['ASSIGNED', 'SCHEDULED'].includes(s)) {
-    buttons.push(
-      <Button key="schedule" variant="secondary" onClick={() => setModal('schedule')}>
-        <CalendarPlus size={16} /> {s === 'SCHEDULED' ? 'Reschedule' : 'Schedule repair'}
-      </Button>,
-    );
-  }
-  if (isTech && s === 'SCHEDULED') {
-    buttons.push(
-      <Button key="start" loading={run.isPending} onClick={() => act('start', 'Work started')}>
-        <Play size={16} /> Start work
-      </Button>,
-    );
-  }
-  if ((isTech || isAdmin) && s === 'IN_PROGRESS') {
-    buttons.push(
-      <Button key="complete" onClick={() => setModal('complete')}>
-        <CheckCircle2 size={16} /> Complete
-      </Button>,
-    );
-  }
-  if ((isCustomer || isAdmin) && cancellable) {
-    buttons.push(
-      <Button
-        key="cancel"
-        variant="danger"
-        loading={run.isPending}
-        onClick={() => window.confirm('Cancel this service request?') && act('cancel', 'Request cancelled')}
-      >
-        <XCircle size={16} /> Cancel request
-      </Button>,
-    );
-  }
+  };
 
-  if (buttons.length === 0) return null;
+  const close = () => {
+    setModal(null);
+    action.reset();
+  };
+
+  const canAssign = isAdmin && status !== 'IN_PROGRESS';
+  const canSchedule = isAdmin && Boolean(request.technicianId) && (status === 'ASSIGNED' || status === 'SCHEDULED');
+  const canStart = isTech && status === 'SCHEDULED';
+  const canComplete = (isTech || isAdmin) && status === 'IN_PROGRESS';
+  const canCancel = (isCustomer || isAdmin) && status !== 'IN_PROGRESS';
+
+  if (!canAssign && !canSchedule && !canStart && !canComplete && !canCancel) return null;
+
   return (
-    <>
-      <div className="flex flex-wrap gap-2">{buttons}</div>
-      {modal === 'assign' && <AssignModal request={request} onClose={() => setModal(null)} />}
-      {modal === 'schedule' && <ScheduleModal request={request} onClose={() => setModal(null)} />}
-      {modal === 'complete' && <CompleteModal request={request} onClose={() => setModal(null)} />}
-    </>
+    <div className="flex flex-wrap gap-2">
+      {canAssign && (
+        <Button icon={UserPlus} variant={status === 'SUBMITTED' ? 'primary' : 'secondary'} onClick={() => setModal('assign')}>
+          {request.technicianId ? 'Reassign' : 'Assign technician'}
+        </Button>
+      )}
+      {canSchedule && (
+        <Button icon={CalendarClock} variant={status === 'ASSIGNED' ? 'primary' : 'secondary'} onClick={() => setModal('schedule')}>
+          {status === 'SCHEDULED' ? 'Reschedule' : 'Schedule repair'}
+        </Button>
+      )}
+      {canStart && (
+        <Button icon={Play} loading={action.isPending} onClick={() => run('start', undefined, 'Repair started')}>
+          Start repair
+        </Button>
+      )}
+      {canComplete && (
+        <Button icon={CheckCircle2} onClick={() => setModal('complete')}>
+          Complete
+        </Button>
+      )}
+      {canCancel && (
+        <Button icon={XCircle} variant="danger" onClick={() => setModal('cancel')}>
+          Cancel request
+        </Button>
+      )}
+
+      <AssignTechnicianModal
+        open={modal === 'assign'}
+        onClose={close}
+        loading={action.isPending}
+        error={modal === 'assign' ? action.error : null}
+        currentId={request.technicianId}
+        onSubmit={(body) => run('assign', body, 'Technician assigned')}
+      />
+      <ScheduleModal
+        open={modal === 'schedule'}
+        onClose={close}
+        loading={action.isPending}
+        error={modal === 'schedule' ? action.error : null}
+        onSubmit={(body) => run('schedule', body, 'Repair scheduled')}
+      />
+      <CompleteModal
+        open={modal === 'complete'}
+        onClose={close}
+        loading={action.isPending}
+        error={modal === 'complete' ? action.error : null}
+        onSubmit={(body) => run('complete', body, 'Request completed')}
+      />
+      <ConfirmDialog
+        open={modal === 'cancel'}
+        onClose={close}
+        loading={action.isPending}
+        title="Cancel this request?"
+        message="The request will be closed and can no longer be changed."
+        confirmLabel="Cancel request"
+        onConfirm={() => run('cancel', undefined, 'Request cancelled')}
+      />
+    </div>
   );
 }
