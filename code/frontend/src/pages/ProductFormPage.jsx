@@ -1,34 +1,36 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { api } from '../api/client.js';
-import { useApiMutation } from '../hooks/useApi.js';
-import { Button, ErrorBanner, Field, PageHeader, useToast } from '../components/ui.jsx';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { useCreateProduct } from '../hooks/useApi';
+import { Button, Card, ErrorBanner, Field, Input, PageHeader, useToast } from '../components/ui';
+import { todayIso } from '../lib/format';
 
-const today = () => new Date().toISOString().slice(0, 10);
+const EMPTY = { name: '', model: '', serialNumber: '', purchaseDate: '', purchasePrice: '', retailer: '', warrantyMonths: '12' };
 
 export default function ProductFormPage() {
   const navigate = useNavigate();
   const toast = useToast();
-  const [form, setForm] = useState({ name: '', model: '', serialNumber: '', purchaseDate: '', purchasePrice: '', retailer: '', warrantyMonths: 12 });
-  const [errs, setErrs] = useState({});
-  const m = useApiMutation((body) => api.post('/products', body), ['products']);
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const fe = (k) => errs[k] || m.error?.fieldErrors?.[k];
+  const create = useCreateProduct();
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = (e) => {
     e.preventDefault();
-    const next = {};
-    if (!form.name.trim()) next.name = 'Product name is required';
-    if (!form.model.trim()) next.model = 'Model is required';
-    if (!form.serialNumber.trim()) next.serialNumber = 'Serial number is required';
-    if (!form.purchaseDate) next.purchaseDate = 'Purchase date is required';
-    else if (form.purchaseDate > today()) next.purchaseDate = 'Purchase date cannot be in the future';
-    const wm = Number(form.warrantyMonths);
-    if (!Number.isInteger(wm) || wm < 0 || wm > 120) next.warrantyMonths = 'Enter a whole number between 0 and 120';
-    if (form.purchasePrice !== '' && Number(form.purchasePrice) < 0) next.purchasePrice = 'Price cannot be negative';
-    setErrs(next);
-    if (Object.keys(next).length) return;
-    m.mutate(
+    const local = {};
+    if (!form.name.trim()) local.name = 'Product name is required';
+    if (!form.model.trim()) local.model = 'Model is required';
+    if (!form.serialNumber.trim()) local.serialNumber = 'Serial number is required';
+    if (!form.purchaseDate) local.purchaseDate = 'Purchase date is required';
+    else if (form.purchaseDate > todayIso()) local.purchaseDate = 'Purchase date cannot be in the future';
+    const months = Number(form.warrantyMonths);
+    if (form.warrantyMonths === '' || !Number.isInteger(months) || months < 0 || months > 120) local.warrantyMonths = 'Whole number between 0 and 120';
+    if (form.purchasePrice !== '' && Number(form.purchasePrice) < 0) local.purchasePrice = 'Cannot be negative';
+    setErrors(local);
+    if (Object.keys(local).length) return;
+
+    create.mutate(
       {
         name: form.name.trim(),
         model: form.model.trim(),
@@ -36,32 +38,62 @@ export default function ProductFormPage() {
         purchaseDate: form.purchaseDate,
         purchasePrice: form.purchasePrice === '' ? null : Number(form.purchasePrice),
         retailer: form.retailer.trim() || null,
-        warrantyMonths: wm,
+        warrantyMonths: months,
       },
-      { onSuccess: (p) => { toast('Product registered'); navigate(`/products/${p.id}`); } },
+      {
+        onSuccess: (p) => {
+          toast.success('Product registered');
+          navigate(`/products/${p.id}`);
+        },
+        onError: (err) => setErrors(err.fieldErrors && Object.keys(err.fieldErrors).length ? err.fieldErrors : { form: err.message }),
+      },
     );
   };
 
-  const hasFieldErrors = Object.keys(m.error?.fieldErrors || {}).length > 0;
   return (
     <>
-      <PageHeader title="Register a product" subtitle="Enter purchase details to start tracking the warranty" />
-      <form onSubmit={submit} noValidate className="card max-w-2xl space-y-5 p-6">
-        <ErrorBanner error={hasFieldErrors ? null : m.error} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Product name" error={fe('name')}><input className={`input ${fe('name') ? 'input-error' : ''}`} value={form.name} onChange={set('name')} /></Field>
-          <Field label="Model" error={fe('model')}><input className={`input ${fe('model') ? 'input-error' : ''}`} value={form.model} onChange={set('model')} /></Field>
-          <Field label="Serial number" error={fe('serialNumber')}><input className={`input font-mono ${fe('serialNumber') ? 'input-error' : ''}`} value={form.serialNumber} onChange={set('serialNumber')} /></Field>
-          <Field label="Purchase date" error={fe('purchaseDate')}><input type="date" max={today()} className={`input ${fe('purchaseDate') ? 'input-error' : ''}`} value={form.purchaseDate} onChange={set('purchaseDate')} /></Field>
-          <Field label="Purchase price (optional)" error={fe('purchasePrice')}><input type="number" min="0" step="0.01" className="input" value={form.purchasePrice} onChange={set('purchasePrice')} /></Field>
-          <Field label="Retailer (optional)"><input className="input" value={form.retailer} onChange={set('retailer')} /></Field>
-          <Field label="Warranty period (months)" error={fe('warrantyMonths')} hint="0 means no warranty"><input type="number" min="0" max="120" className={`input ${fe('warrantyMonths') ? 'input-error' : ''}`} value={form.warrantyMonths} onChange={set('warrantyMonths')} /></Field>
-        </div>
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="secondary" onClick={() => navigate('/products')}>Cancel</Button>
-          <Button type="submit" loading={m.isPending}>Register product</Button>
-        </div>
-      </form>
+      <Link to="/products" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800">
+        <ArrowLeft className="h-4 w-4" /> Back to products
+      </Link>
+      <PageHeader title="Register a product" subtitle="Add the purchase details so we can track the warranty for you" />
+      <Card className="max-w-2xl p-6">
+        <form onSubmit={submit} className="space-y-5" noValidate>
+          <ErrorBanner error={errors.form} />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Product name" htmlFor="name" error={errors.name}>
+              <Input id="name" value={form.name} invalid={!!errors.name} onChange={set('name')} />
+            </Field>
+            <Field label="Model" htmlFor="model" error={errors.model}>
+              <Input id="model" value={form.model} invalid={!!errors.model} onChange={set('model')} />
+            </Field>
+            <Field label="Serial number" htmlFor="serialNumber" error={errors.serialNumber}>
+              <Input id="serialNumber" value={form.serialNumber} invalid={!!errors.serialNumber} onChange={set('serialNumber')} />
+            </Field>
+            <Field label="Purchase date" htmlFor="purchaseDate" error={errors.purchaseDate}>
+              <Input id="purchaseDate" type="date" max={todayIso()} value={form.purchaseDate} invalid={!!errors.purchaseDate} onChange={set('purchaseDate')} />
+            </Field>
+            <Field label="Warranty period (months)" htmlFor="warrantyMonths" error={errors.warrantyMonths} hint="Use 0 if there is no warranty">
+              <Input id="warrantyMonths" type="number" min="0" max="120" value={form.warrantyMonths} invalid={!!errors.warrantyMonths} onChange={set('warrantyMonths')} />
+            </Field>
+            <Field label="Purchase price (optional)" htmlFor="purchasePrice" error={errors.purchasePrice}>
+              <Input id="purchasePrice" type="number" min="0" step="0.01" value={form.purchasePrice} invalid={!!errors.purchasePrice} onChange={set('purchasePrice')} />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label="Retailer (optional)" htmlFor="retailer" error={errors.retailer}>
+                <Input id="retailer" value={form.retailer} onChange={set('retailer')} />
+              </Field>
+            </div>
+          </div>
+          <div className="flex justify-end gap-2 border-t border-slate-100 pt-5">
+            <Link to="/products">
+              <Button variant="secondary">Cancel</Button>
+            </Link>
+            <Button type="submit" loading={create.isPending}>
+              Register product
+            </Button>
+          </div>
+        </form>
+      </Card>
     </>
   );
 }
