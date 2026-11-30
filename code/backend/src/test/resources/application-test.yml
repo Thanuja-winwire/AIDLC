@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:warranty;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret
+    expiration-minutes: 60
+  admin:
+    email: admin@example.com
+    password: ChangeMe123!
+    name: Test Admin
