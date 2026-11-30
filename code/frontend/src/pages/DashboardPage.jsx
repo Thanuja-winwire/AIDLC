@@ -1,21 +1,70 @@
 import { Link } from 'react-router-dom';
-import { CalendarClock, CheckCircle2, ClipboardList, Package, Plus, Wrench } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext.jsx';
-import { useProducts, useRequests } from '../hooks/useApi.js';
-import { formatDateTime } from '../lib/format.js';
-import { EmptyState, ErrorBanner, PageHeader, Skeleton } from '../components/ui.jsx';
-import { StatusBadge } from '../components/badges.jsx';
+import { CalendarClock, CheckCircle2, ClipboardList, Package, Plus, UserX, Wrench } from 'lucide-react';
+import { useAuth } from '../auth/AuthContext';
+import { useProducts, useRequests } from '../hooks/useApi';
+import { Button, Card, EmptyState, ErrorBanner, PageHeader, Skeleton } from '../components/ui';
+import { StatusBadge } from '../components/badges';
+import { formatDateTime } from '../lib/format';
 
-function Stat({ icon: Icon, label, value, tone = 'brand', loading }) {
-  const tones = { brand: 'bg-brand-50 text-brand-600', amber: 'bg-amber-50 text-amber-600', green: 'bg-emerald-50 text-emerald-600', blue: 'bg-blue-50 text-blue-600' };
-  return (
-    <div className="card flex items-center gap-4 p-5">
-      <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${tones[tone]}`}><Icon size={22} /></div>
+function Stat({ icon: Icon, label, value, tone = 'brand', loading, to }) {
+  const tones = {
+    brand: 'bg-brand-50 text-brand-600',
+    amber: 'bg-amber-50 text-amber-600',
+    emerald: 'bg-emerald-50 text-emerald-600',
+    slate: 'bg-slate-100 text-slate-600',
+  };
+  const body = (
+    <Card className="flex items-center gap-4 p-5 transition hover:shadow-md">
+      <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${tones[tone]}`}>
+        <Icon className="h-6 w-6" />
+      </div>
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+        <p className="text-sm text-slate-500">{label}</p>
         {loading ? <Skeleton className="mt-1 h-7 w-10" /> : <p className="text-2xl font-semibold text-slate-900">{value}</p>}
       </div>
-    </div>
+    </Card>
+  );
+  return to ? <Link to={to}>{body}</Link> : body;
+}
+
+function RecentRequests({ requests, loading, error, refetch, emptyAction }) {
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h2>Recent service requests</h2>
+        <Link to="/requests" className="text-sm font-medium text-brand-600 hover:underline">
+          View all
+        </Link>
+      </div>
+      {error ? (
+        <div className="p-4">
+          <ErrorBanner error={error} onRetry={refetch} />
+        </div>
+      ) : loading ? (
+        <div className="space-y-3 p-5">
+          <Skeleton className="h-10" />
+          <Skeleton className="h-10" />
+        </div>
+      ) : requests.length === 0 ? (
+        <EmptyState icon={ClipboardList} title="No service requests yet" description="Requests will show up here as soon as they exist." action={emptyAction} />
+      ) : (
+        <ul className="divide-y divide-slate-100">
+          {requests.slice(0, 6).map((r) => (
+            <li key={r.id}>
+              <Link to={`/requests/${r.id}`} className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-slate-50">
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-slate-900">
+                    #{r.id} · {r.productName}
+                  </p>
+                  <p className="truncate text-xs text-slate-500">{r.issueDescription}</p>
+                </div>
+                <StatusBadge status={r.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }
 
@@ -24,74 +73,67 @@ export default function DashboardPage() {
   const isCustomer = user.role === 'CUSTOMER';
   const isAdmin = user.role === 'ADMIN';
   const isTech = user.role === 'TECHNICIAN';
-  const requests = useRequests({ size: 100 });
-  const products = useProducts();
-  const items = requests.data?.content || [];
-  const open = items.filter((r) => !['COMPLETED', 'CANCELLED'].includes(r.status));
-  const unassigned = items.filter((r) => r.status === 'SUBMITTED');
-  const completed = items.filter((r) => r.status === 'COMPLETED');
-  const upcoming = items
+
+  const reqQuery = useRequests({ size: 100 });
+  // the products endpoint is not available to technicians, so only customers load it here
+  const productsQuery = useProducts(isCustomer);
+  const requests = reqQuery.data ? reqQuery.data.content : [];
+  const open = requests.filter((r) => r.status !== 'COMPLETED' && r.status !== 'CANCELLED');
+  const loading = reqQuery.isLoading;
+
+  const subtitle = isCustomer
+    ? 'Your products, warranties and repairs at a glance'
+    : isAdmin
+      ? 'Overview of all service activity'
+      : 'Your assigned jobs and upcoming schedule';
+
+  const upcoming = requests
     .filter((r) => r.status === 'SCHEDULED' && r.scheduledAt)
-    .sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt));
-  const recent = items.slice(0, 5);
+    .sort((a, b) => new Date(a.scheduledAt) - new Date(b.scheduledAt))[0];
 
   return (
     <>
       <PageHeader
         title={`Hello, ${user.name.split(' ')[0]}`}
-        subtitle={isCustomer ? 'Your products and repairs at a glance' : isTech ? 'Your assigned jobs' : 'Service operations overview'}
-        actions={isCustomer && <Link to="/products/new" className="btn-primary"><Plus size={16} /> Register product</Link>}
+        subtitle={subtitle}
+        actions={
+          isCustomer && (
+            <Link to="/products/new">
+              <Button icon={Plus}>Register product</Button>
+            </Link>
+          )
+        }
       />
-      <ErrorBanner error={requests.error} onRetry={requests.refetch} />
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {(isCustomer || isAdmin) && <Stat icon={Package} label="Products" value={products.data?.length ?? 0} loading={products.isLoading} />}
-        <Stat icon={ClipboardList} label={isTech ? 'Open jobs' : 'Open requests'} value={open.length} tone="blue" loading={requests.isLoading} />
-        {isAdmin && <Stat icon={Wrench} label="Awaiting assignment" value={unassigned.length} tone="amber" loading={requests.isLoading} />}
-        {isTech && <Stat icon={CalendarClock} label="Scheduled" value={upcoming.length} tone="amber" loading={requests.isLoading} />}
-        <Stat icon={CheckCircle2} label="Completed" value={completed.length} tone="green" loading={requests.isLoading} />
+
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stat icon={Wrench} label="Open requests" value={open.length} tone="amber" loading={loading} to="/requests" />
+        <Stat
+          icon={CheckCircle2}
+          label="Completed"
+          value={requests.filter((r) => r.status === 'COMPLETED').length}
+          tone="emerald"
+          loading={loading}
+        />
+        {isCustomer && <Stat icon={Package} label="Registered products" value={productsQuery.data ? productsQuery.data.length : 0} loading={productsQuery.isLoading} to="/products" />}
+        {isAdmin && <Stat icon={UserX} label="Awaiting assignment" value={requests.filter((r) => r.status === 'SUBMITTED').length} tone="slate" loading={loading} to="/requests?status=SUBMITTED" />}
+        {isTech && (
+          <Stat icon={CalendarClock} label="Next visit" value={upcoming ? formatDateTime(upcoming.scheduledAt) : 'None'} loading={loading} to="/schedule" />
+        )}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section>
-          <h2 className="mb-3">Recent requests</h2>
-          {requests.isLoading ? <Skeleton className="h-40 w-full" /> : recent.length === 0 ? (
-            <EmptyState icon={ClipboardList} title="No service requests yet">
-              {isCustomer ? 'Open a product and submit a request when something needs repair.' : 'Requests will show up here once created.'}
-            </EmptyState>
-          ) : (
-            <ul className="card divide-y divide-slate-100">
-              {recent.map((r) => (
-                <li key={r.id}>
-                  <Link to={`/requests/${r.id}`} className="flex items-center justify-between gap-3 p-4 hover:bg-slate-50">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium text-slate-900">#{r.id} - {r.productName}</p>
-                      <p className="truncate text-xs text-slate-500">{r.issueDescription}</p>
-                    </div>
-                    <StatusBadge status={r.status} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-        <section>
-          <h2 className="mb-3">Upcoming repairs</h2>
-          {requests.isLoading ? <Skeleton className="h-40 w-full" /> : upcoming.length === 0 ? (
-            <EmptyState icon={CalendarClock} title="Nothing scheduled">Scheduled repairs will be listed here.</EmptyState>
-          ) : (
-            <ul className="card divide-y divide-slate-100">
-              {upcoming.slice(0, 5).map((r) => (
-                <li key={r.id}>
-                  <Link to={`/requests/${r.id}`} className="flex items-center justify-between gap-3 p-4 hover:bg-slate-50">
-                    <span className="font-medium text-slate-900">#{r.id} - {r.productName}</span>
-                    <span className="text-slate-500">{formatDateTime(r.scheduledAt)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+      <RecentRequests
+        requests={requests}
+        loading={loading}
+        error={reqQuery.error}
+        refetch={reqQuery.refetch}
+        emptyAction={
+          isCustomer && (
+            <Link to="/products">
+              <Button variant="secondary">Go to my products</Button>
+            </Link>
+          )
+        }
+      />
     </>
   );
 }
