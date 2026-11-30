@@ -1,28 +1,44 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatMoney, toIsoFromLocal, warrantyLabel } from './format.js';
+import {
+  formatDate,
+  formatMoney,
+  isFinalStatus,
+  isFutureLocalInput,
+  warrantyText,
+} from './format';
 
 describe('format helpers', () => {
-  it('returns a dash for empty dates', () => {
-    expect(formatDate(null)).toBe('-');
+  it('formats plain dates without timezone shifting', () => {
+    const text = formatDate('2024-03-05');
+    expect(text).toContain('Mar');
+    expect(text).toContain('5');
+    expect(text).toContain('2024');
   });
 
-  it('formats a date-only string without timezone shift', () => {
-    expect(formatDate('2024-03-15')).toContain('15');
+  it('returns a dash for empty values', () => {
+    expect(formatDate(null)).toBe('—');
+    expect(formatMoney('')).toBe('—');
   });
 
-  it('formats money and handles null', () => {
-    expect(formatMoney(null)).toBe('-');
-    expect(formatMoney(10)).toContain('10');
+  it('formats money', () => {
+    expect(formatMoney(12.5)).toBe('$12.50');
   });
 
-  it('labels active and expired warranties', () => {
-    expect(warrantyLabel({ warrantyState: 'ACTIVE', daysRemaining: 5 })).toBe('5 days left');
-    expect(warrantyLabel({ warrantyState: 'ACTIVE', daysRemaining: 1 })).toBe('1 day left');
-    expect(warrantyLabel({ warrantyState: 'EXPIRED', daysRemaining: 0 })).toBe('Expired');
+  it('describes warranty state', () => {
+    expect(warrantyText('ACTIVE', 12)).toBe('12 days left');
+    expect(warrantyText('ACTIVE', 1)).toBe('1 day left');
+    expect(warrantyText('EXPIRED', 0)).toBe('Expired');
   });
 
-  it('converts local input to ISO', () => {
-    expect(toIsoFromLocal('')).toBeNull();
-    expect(toIsoFromLocal('2030-01-01T10:00')).toMatch(/Z$/);
+  it('detects final statuses', () => {
+    expect(isFinalStatus('COMPLETED')).toBe(true);
+    expect(isFinalStatus('CANCELLED')).toBe(true);
+    expect(isFinalStatus('SCHEDULED')).toBe(false);
+  });
+
+  it('detects future datetime-local values', () => {
+    expect(isFutureLocalInput('2999-01-01T10:00')).toBe(true);
+    expect(isFutureLocalInput('2000-01-01T10:00')).toBe(false);
+    expect(isFutureLocalInput('')).toBe(false);
   });
 });
