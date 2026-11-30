@@ -1,32 +1,69 @@
 import { useState } from 'react';
 import { UserPlus, Users } from 'lucide-react';
-import { api } from '../api/client.js';
-import { useAuth } from '../auth/AuthContext.jsx';
-import { useApiMutation, useUsers } from '../hooks/useApi.js';
-import { formatDate } from '../lib/format.js';
-import { Button, EmptyState, ErrorBanner, Field, Modal, PageHeader, TableSkeleton, useToast } from '../components/ui.jsx';
+import { useAuth } from '../auth/AuthContext';
+import { useChangeRole, useCreateTechnician, useUsers } from '../hooks/useApi';
+import { Button, Card, EmptyState, ErrorBanner, Field, Input, Modal, PageHeader, Select, SkeletonRows, useToast } from '../components/ui';
+import { ROLE_LABELS, formatDate } from '../lib/format';
 
-function CreateTechnicianModal({ onClose }) {
-  const [form, setForm] = useState({ name: '', email: '', password: '' });
+function CreateTechnicianModal({ open, onClose }) {
+  const create = useCreateTechnician();
   const toast = useToast();
-  const m = useApiMutation((b) => api.post('/users', b), ['users', 'technicians']);
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
-  const fe = m.error?.fieldErrors || {};
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [errors, setErrors] = useState({});
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const close = () => {
+    setForm({ name: '', email: '', password: '' });
+    setErrors({});
+    onClose();
+  };
+
+  const submit = () => {
+    const local = {};
+    if (!form.name.trim()) local.name = 'Name is required';
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) local.email = 'Enter a valid email address';
+    if (form.password.length < 8) local.password = 'Password must be at least 8 characters';
+    setErrors(local);
+    if (Object.keys(local).length) return;
+    create.mutate(
+      { name: form.name.trim(), email: form.email.trim(), password: form.password },
+      {
+        onSuccess: () => {
+          toast.success('Technician created');
+          close();
+        },
+        onError: (err) => setErrors(err.fieldErrors && Object.keys(err.fieldErrors).length ? err.fieldErrors : { form: err.message }),
+      },
+    );
+  };
+
   return (
     <Modal
+      open={open}
+      onClose={close}
       title="Create technician"
-      onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button loading={m.isPending} onClick={() => m.mutate(form, { onSuccess: () => { toast('Technician created'); onClose(); } })}>Create</Button>
+          <Button variant="secondary" onClick={close}>
+            Cancel
+          </Button>
+          <Button loading={create.isPending} onClick={submit}>
+            Create
+          </Button>
         </>
       }
     >
-      <ErrorBanner error={Object.keys(fe).length ? null : m.error} />
-      <Field label="Name" error={fe.name}><input className="input" value={form.name} onChange={set('name')} /></Field>
-      <Field label="Email" error={fe.email}><input type="email" className="input" value={form.email} onChange={set('email')} /></Field>
-      <Field label="Temporary password" error={fe.password} hint="At least 8 characters"><input type="password" className="input" value={form.password} onChange={set('password')} /></Field>
+      <ErrorBanner error={errors.form} />
+      <Field label="Full name" htmlFor="techName" error={errors.name}>
+        <Input id="techName" value={form.name} invalid={!!errors.name} onChange={set('name')} />
+      </Field>
+      <Field label="Email" htmlFor="techEmail" error={errors.email}>
+        <Input id="techEmail" type="email" value={form.email} invalid={!!errors.email} onChange={set('email')} />
+      </Field>
+      <Field label="Temporary password" htmlFor="techPassword" error={errors.password} hint="At least 8 characters">
+        <Input id="techPassword" type="password" value={form.password} invalid={!!errors.password} onChange={set('password')} />
+      </Field>
     </Modal>
   );
 }
@@ -34,45 +71,81 @@ function CreateTechnicianModal({ onClose }) {
 export default function UserManagementPage() {
   const { user: me } = useAuth();
   const { data, isLoading, error, refetch } = useUsers();
-  const [creating, setCreating] = useState(false);
+  const changeRole = useChangeRole();
   const toast = useToast();
-  const role = useApiMutation(({ id, role: r }) => api.put(`/users/${id}/role`, { role: r }), ['users', 'technicians']);
+  const [createOpen, setCreateOpen] = useState(false);
 
-  const change = (u, r) =>
-    role.mutate({ id: u.id, role: r }, { onSuccess: () => toast(`${u.name} is now ${r.toLowerCase()}`), onError: (e) => toast(e.message, 'error') });
+  const onRole = (u, role) => {
+    if (role === u.role) return;
+    changeRole.mutate(
+      { id: u.id, role },
+      { onSuccess: () => toast.success(`${u.name} is now ${ROLE_LABELS[role]}`), onError: (e) => toast.error(e.message) },
+    );
+  };
 
   return (
     <>
-      <PageHeader title="Users" subtitle="Manage accounts and roles" actions={<Button onClick={() => setCreating(true)}><UserPlus size={16} /> Create technician</Button>} />
-      <ErrorBanner error={error} onRetry={refetch} />
-      {isLoading ? <TableSkeleton /> : data?.length === 0 ? (
-        <EmptyState icon={Users} title="No users">Users will be listed here.</EmptyState>
-      ) : (
-        <div className="card overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200">
-            <thead className="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-              <tr><th className="px-4 py-3">Name</th><th className="px-4 py-3">Email</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Joined</th></tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {data?.map((u) => (
-                <tr key={u.id}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{u.name}{u.id === me.id && <span className="ml-2 text-xs text-slate-400">(you)</span>}</td>
-                  <td className="px-4 py-3">{u.email}</td>
-                  <td className="px-4 py-3">
-                    <select className="input w-40 py-1" value={u.role} onChange={(e) => change(u, e.target.value)} aria-label={`Role for ${u.name}`}>
-                      <option value="CUSTOMER">Customer</option>
-                      <option value="TECHNICIAN">Technician</option>
-                      <option value="ADMIN">Admin</option>
-                    </select>
-                  </td>
-                  <td className="px-4 py-3 text-slate-500">{formatDate(u.createdAt)}</td>
+      <PageHeader
+        title="Users"
+        subtitle="Manage accounts and roles"
+        actions={
+          <Button icon={UserPlus} onClick={() => setCreateOpen(true)}>
+            Create technician
+          </Button>
+        }
+      />
+      <Card className="overflow-hidden">
+        {error ? (
+          <div className="p-4">
+            <ErrorBanner error={error} onRetry={refetch} />
+          </div>
+        ) : isLoading ? (
+          <SkeletonRows rows={4} />
+        ) : data.length === 0 ? (
+          <EmptyState icon={Users} title="No users" />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200 text-left">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-5 py-3 font-medium">Name</th>
+                  <th className="px-3 py-3 font-medium">Email</th>
+                  <th className="px-3 py-3 font-medium">Joined</th>
+                  <th className="px-3 py-3 font-medium">Role</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {creating && <CreateTechnicianModal onClose={() => setCreating(false)} />}
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {data.map((u) => (
+                  <tr key={u.id}>
+                    <td className="px-5 py-3 font-medium text-slate-900">
+                      {u.name}
+                      {u.id === me.id && <span className="ml-2 text-xs text-slate-400">(you)</span>}
+                    </td>
+                    <td className="px-3 py-3 text-slate-600">{u.email}</td>
+                    <td className="px-3 py-3 text-slate-500">{formatDate(u.createdAt)}</td>
+                    <td className="px-3 py-3">
+                      <Select
+                        aria-label={`Role for ${u.name}`}
+                        className="!w-40"
+                        value={u.role}
+                        disabled={changeRole.isPending}
+                        onChange={(e) => onRole(u, e.target.value)}
+                      >
+                        {Object.entries(ROLE_LABELS).map(([k, v]) => (
+                          <option key={k} value={k}>
+                            {v}
+                          </option>
+                        ))}
+                      </Select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+      <CreateTechnicianModal open={createOpen} onClose={() => setCreateOpen(false)} />
     </>
   );
 }
