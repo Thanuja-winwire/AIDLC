@@ -1,36 +1,63 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { api, onUnauthorized, session } from '../api/client.js';
+import { api, getToken, setToken, setUnauthorizedHandler } from '../api/client';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => (session.token ? session.user : null));
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(() => Boolean(getToken()));
 
-  const logout = useCallback(() => {
-    session.clear();
+  const clearSession = useCallback(() => {
+    setToken(null);
     setUser(null);
     queryClient.clear();
-    navigate('/login', { replace: true });
-  }, [navigate, queryClient]);
+  }, [queryClient]);
 
   useEffect(() => {
-    onUnauthorized(logout);
-  }, [logout]);
+    setUnauthorizedHandler(clearSession);
+    return () => setUnauthorizedHandler(null);
+  }, [clearSession]);
 
-  const accept = (res) => {
-    session.save(res.token, res.user);
+  useEffect(() => {
+    if (!getToken()) return;
+    let active = true;
+    api
+      .get('/auth/me')
+      .then((me) => {
+        if (active) setUser(me);
+      })
+      .catch(() => {
+        if (active) clearSession();
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const applyAuth = useCallback((res) => {
+    setToken(res.token);
     setUser(res.user);
     return res.user;
-  };
+  }, []);
 
-  const login = async (email, password) => accept(await api.post('/auth/login', { email, password }));
-  const register = async (name, email, password) => accept(await api.post('/auth/register', { name, email, password }));
+  const login = useCallback(async (email, password) => applyAuth(await api.post('/auth/login', { email, password })), [applyAuth]);
 
-  const value = useMemo(() => ({ user, login, register, logout }), [user, logout]);
+  const register = useCallback(
+    async (name, email, password) => applyAuth(await api.post('/auth/register', { name, email, password })),
+    [applyAuth],
+  );
+
+  const value = useMemo(
+    () => ({ user, loading, login, register, logout: clearSession }),
+    [user, loading, login, register, clearSession],
+  );
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
