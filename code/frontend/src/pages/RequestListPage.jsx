@@ -1,15 +1,17 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ClipboardList, Plus } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext.jsx';
-import { useRequests, useTechnicians } from '../hooks/useApi.js';
-import { formatDate, formatDateTime, STATUS_LABELS } from '../lib/format.js';
-import { EmptyState, ErrorBanner, PageHeader, TableSkeleton } from '../components/ui.jsx';
-import { PriorityBadge, StatusBadge } from '../components/badges.jsx';
+import { useAuth } from '../auth/AuthContext';
+import { useRequests, useTechnicians } from '../hooks/useApi';
+import { Button, Card, EmptyState, ErrorBanner, Input, PageHeader, Select, SkeletonRows } from '../components/ui';
+import { PriorityBadge, StatusBadge } from '../components/badges';
+import { STATUS_LABELS, formatDate, formatDateTime } from '../lib/format';
 
 export default function RequestListPage() {
   const { user } = useAuth();
   const isAdmin = user.role === 'ADMIN';
+  const isCustomer = user.role === 'CUSTOMER';
   const [params, setParams] = useSearchParams();
+
   const filter = {
     status: params.get('status') || '',
     technicianId: isAdmin ? params.get('technicianId') || '' : '',
@@ -18,88 +20,137 @@ export default function RequestListPage() {
     page: params.get('page') || 0,
     size: 20,
   };
-  const { data, isLoading, error, refetch } = useRequests(filter);
-  const techs = useTechnicians(isAdmin);
-  const setFilter = (k, v) => {
+  const { data, isLoading, error, refetch, isFetching } = useRequests(filter);
+  const technicians = useTechnicians(isAdmin);
+
+  const setFilter = (key, value) => {
     const next = new URLSearchParams(params);
-    if (v) next.set(k, v); else next.delete(k);
-    if (k !== 'page') next.delete('page');
-    setParams(next);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    if (key !== 'page') next.delete('page');
+    setParams(next, { replace: true });
   };
-  const items = data?.content || [];
-  const filtered = Boolean(filter.status || filter.technicianId || filter.from || filter.to);
+
+  const hasFilters = Boolean(filter.status || filter.technicianId || filter.from || filter.to);
+  const page = Number(filter.page) || 0;
 
   return (
     <>
       <PageHeader
         title="Service requests"
-        subtitle={isAdmin ? 'All requests across customers' : user.role === 'TECHNICIAN' ? 'Jobs assigned to you' : 'Your repair requests'}
-        actions={user.role === 'CUSTOMER' && <Link to="/requests/new" className="btn-primary"><Plus size={16} /> New request</Link>}
+        subtitle={isAdmin ? 'Every request across the platform' : isCustomer ? 'Repairs you have requested' : 'Jobs assigned to you'}
+        actions={
+          isCustomer && (
+            <Link to="/products">
+              <Button icon={Plus}>New request</Button>
+            </Link>
+          )
+        }
       />
-      <div className="card mb-4 flex flex-wrap items-end gap-3 p-4">
-        <div>
-          <label className="label">Status</label>
-          <select className="input" value={filter.status} onChange={(e) => setFilter('status', e.target.value)}>
+
+      <Card className="mb-4 p-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <Select aria-label="Status" value={filter.status} onChange={(e) => setFilter('status', e.target.value)}>
             <option value="">All statuses</option>
-            {Object.entries(STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          </select>
-        </div>
-        {isAdmin && (
-          <>
-            <div>
-              <label className="label">Technician</label>
-              <select className="input" value={filter.technicianId} onChange={(e) => setFilter('technicianId', e.target.value)}>
-                <option value="">Any technician</option>
-                {(techs.data || []).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-              </select>
-            </div>
-            <div><label className="label">From</label><input type="date" className="input" value={filter.from} onChange={(e) => setFilter('from', e.target.value)} /></div>
-            <div><label className="label">To</label><input type="date" className="input" value={filter.to} onChange={(e) => setFilter('to', e.target.value)} /></div>
-          </>
-        )}
-        {filtered && <button className="btn-secondary" onClick={() => setParams({})}>Clear filters</button>}
-      </div>
-      <ErrorBanner error={error} onRetry={refetch} />
-      {isLoading ? <TableSkeleton /> : items.length === 0 ? (
-        <EmptyState icon={ClipboardList} title={filtered ? 'No matching requests' : 'No service requests yet'}>
-          {filtered ? 'Try changing or clearing the filters.' : 'New requests will appear here.'}
-        </EmptyState>
-      ) : (
-        <div className="card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200">
-              <thead className="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                <tr>
-                  <th className="px-4 py-3">Request</th><th className="px-4 py-3">Customer</th><th className="px-4 py-3">Technician</th>
-                  <th className="px-4 py-3">Priority</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Scheduled</th><th className="px-4 py-3">Created</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {items.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3"><Link className="font-medium text-brand-700 hover:underline" to={`/requests/${r.id}`}>#{r.id} {r.productName}</Link></td>
-                    <td className="px-4 py-3">{r.customerName}</td>
-                    <td className="px-4 py-3">{r.technicianName || <span className="text-slate-400">Unassigned</span>}</td>
-                    <td className="px-4 py-3"><PriorityBadge priority={r.priority} /></td>
-                    <td className="px-4 py-3"><StatusBadge status={r.status} /></td>
-                    <td className="px-4 py-3">{formatDateTime(r.scheduledAt)}</td>
-                    <td className="px-4 py-3 text-slate-500">{formatDate(r.createdAt)}</td>
-                  </tr>
+            {Object.entries(STATUS_LABELS).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </Select>
+          {isAdmin && (
+            <>
+              <Select aria-label="Technician" value={filter.technicianId} onChange={(e) => setFilter('technicianId', e.target.value)}>
+                <option value="">All technicians</option>
+                {(technicians.data || []).map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          {data.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3">
-              <span className="text-slate-500">Page {data.page + 1} of {data.totalPages}</span>
-              <div className="flex gap-2">
-                <button className="btn-secondary" disabled={data.page === 0} onClick={() => setFilter('page', String(data.page - 1))}>Previous</button>
-                <button className="btn-secondary" disabled={data.page + 1 >= data.totalPages} onClick={() => setFilter('page', String(data.page + 1))}>Next</button>
-              </div>
-            </div>
+              </Select>
+              <Input type="date" aria-label="From date" value={filter.from} onChange={(e) => setFilter('from', e.target.value)} />
+              <Input type="date" aria-label="To date" value={filter.to} onChange={(e) => setFilter('to', e.target.value)} />
+            </>
+          )}
+          {hasFilters && (
+            <Button variant="ghost" onClick={() => setParams({}, { replace: true })}>
+              Clear filters
+            </Button>
           )}
         </div>
-      )}
+      </Card>
+
+      <Card className="overflow-hidden">
+        {error ? (
+          <div className="p-4">
+            <ErrorBanner error={error} onRetry={refetch} />
+          </div>
+        ) : isLoading ? (
+          <SkeletonRows rows={5} />
+        ) : data.content.length === 0 ? (
+          <EmptyState
+            icon={ClipboardList}
+            title={hasFilters ? 'No requests match these filters' : 'No service requests yet'}
+            description={hasFilters ? 'Try widening or clearing the filters.' : isCustomer ? 'Open a product and choose Request service.' : 'Nothing to show yet.'}
+          />
+        ) : (
+          <>
+            <div className={`overflow-x-auto ${isFetching ? 'opacity-70' : ''}`}>
+              <table className="min-w-full divide-y divide-slate-200 text-left">
+                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <tr>
+                    <th className="px-5 py-3 font-medium">Request</th>
+                    <th className="px-3 py-3 font-medium">Product</th>
+                    {!isCustomer && <th className="px-3 py-3 font-medium">Customer</th>}
+                    <th className="px-3 py-3 font-medium">Technician</th>
+                    <th className="px-3 py-3 font-medium">Scheduled</th>
+                    <th className="px-3 py-3 font-medium">Priority</th>
+                    <th className="px-3 py-3 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {data.content.map((r) => (
+                    <tr key={r.id} className="transition hover:bg-slate-50">
+                      <td className="px-5 py-3">
+                        <Link to={`/requests/${r.id}`} className="font-medium text-brand-700 hover:underline">
+                          #{r.id}
+                        </Link>
+                        <div className="text-xs text-slate-500">{formatDate(r.createdAt)}</div>
+                      </td>
+                      <td className="px-3 py-3">{r.productName}</td>
+                      {!isCustomer && <td className="px-3 py-3">{r.customerName}</td>}
+                      <td className="px-3 py-3">{r.technicianName || <span className="text-slate-400">Unassigned</span>}</td>
+                      <td className="px-3 py-3 whitespace-nowrap">{r.scheduledAt ? formatDateTime(r.scheduledAt) : <span className="text-slate-400">—</span>}</td>
+                      <td className="px-3 py-3">
+                        <PriorityBadge priority={r.priority} />
+                      </td>
+                      <td className="px-3 py-3">
+                        <StatusBadge status={r.status} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="flex items-center justify-between border-t border-slate-200 px-5 py-3 text-sm text-slate-500">
+              <span>
+                {data.totalElements} request{data.totalElements === 1 ? '' : 's'}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button variant="secondary" disabled={page <= 0} onClick={() => setFilter('page', String(page - 1))}>
+                  Previous
+                </Button>
+                <span>
+                  Page {page + 1} of {Math.max(data.totalPages, 1)}
+                </span>
+                <Button variant="secondary" disabled={page + 1 >= data.totalPages} onClick={() => setFilter('page', String(page + 1))}>
+                  Next
+                </Button>
+              </div>
+            </div>
+          </>
+        )}
+      </Card>
     </>
   );
 }
