@@ -1,5 +1,18 @@
 {
-  "attempts": {},
+  "attempts": {
+    "SQ-060cf744": 1,
+    "SQ-07af9473": 1,
+    "SQ-0c37cdab": 1,
+    "SQ-46c5a147": 1,
+    "SQ-5787cbef": 1,
+    "SQ-6d31b463": 1,
+    "SQ-7f447486": 1,
+    "SQ-7f447486-2": 1,
+    "SQ-95830283": 1,
+    "SQ-9f02d2f7": 1,
+    "SQ-b6ca51b8": 1,
+    "SQ-d3a2ba70": 1
+  },
   "baseline": {
     "analysis_id": "e6afba88-8dc9-4bee-b3e2-759d2cdfff45",
     "executed_at": "2026-12-01T10:12:57+0000",
@@ -126,7 +139,18 @@
       }
     ]
   },
-  "files": [],
+  "files": [
+    "code/frontend/src/auth.jsx",
+    "code/frontend/src/pages/LoginPage.jsx",
+    "code/frontend/src/pages/RegisterPage.jsx",
+    "code/frontend/src/pages/ViolationsPage.jsx",
+    "code/frontend/src/pages/admin/AreasPage.jsx",
+    "code/frontend/src/pages/admin/TariffsPage.jsx",
+    "code/frontend/src/pages/admin/UsersPage.jsx",
+    "code/frontend/src/pages/attendant/GatePage.jsx",
+    "code/frontend/src/pages/customer/ReservationsPage.jsx",
+    "code/frontend/src/pages/customer/VehiclesPage.jsx"
+  ],
   "history": [],
   "requirement_version": 1,
   "round": 1,
@@ -146,5 +170,5 @@
     "SQ-46c5a147"
   ],
   "started_at": "2026-12-01T10:28:16.490533+00:00",
-  "status": "fixing"
+  "status": "awaiting_review"
 }
