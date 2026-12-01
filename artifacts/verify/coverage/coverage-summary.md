@@ -1,6 +1,16 @@
 # Coverage Summary (Version 1)
 
-- Backend line coverage (as reported by SonarQube): **70.7%**
-- Frontend: no coverage run.
-- Raw coverage files (coverage.xml, coverage.json, index.html) were not available on the branch, so no per-file breakdown is given.
-- Not covered: PostgreSQL-specific row-lock paths, which the SQLite-based tests cannot exercise.
+**Backend (coverage.json):** 90.1% (1070 of 1188 statements).
+
+Files below 80%:
+
+| File | Coverage |
+|---|---:|
+| expiry_job/scheduler.py | 0.0% |
+| main.py | 70.0% |
+| admin/service.py | 72.3% |
+| listings/service.py | 75.0% |
+
+**Frontend:** no coverage run.
+
+SonarQube reports 70.7% for the whole project because it includes frontend code with no coverage data.
