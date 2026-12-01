@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="1.226">
-    <testsuite name="src/components/badges.test.jsx" timestamp="2026-11-30T14:31:21.696Z" hostname="ip-10-0-133-14" tests="4" failures="0" errors="0" skipped="0" time="0.02993535">
-        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders a readable status label" time="0.023795138">
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="1.12">
+    <testsuite name="src/components/badges.test.jsx" timestamp="2026-12-01T04:21:49.903Z" hostname="runnervm3lb7s" tests="4" failures="0" errors="0" skipped="0" time="0.022465552">
+        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders a readable status label" time="0.017818789">
         </testcase>
-        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders active warranty with days left" time="0.002009347">
+        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders active warranty with days left" time="0.001572567">
         </testcase>
-        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders expired warranty" time="0.001620493">
+        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders expired warranty" time="0.001282574">
         </testcase>
-        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders priority label" time="0.001226205">
+        <testcase classname="src/components/badges.test.jsx" name="badges &gt; renders priority label" time="0.000920734">
         </testcase>
     </testsuite>
-    <testsuite name="src/lib/format.test.js" timestamp="2026-11-30T14:31:21.698Z" hostname="ip-10-0-133-14" tests="6" failures="0" errors="0" skipped="0" time="0.020892034">
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; formats plain dates without timezone shifting" time="0.01537413">
+    <testsuite name="src/lib/format.test.js" timestamp="2026-12-01T04:21:49.904Z" hostname="runnervm3lb7s" tests="6" failures="0" errors="0" skipped="0" time="0.023064395">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; formats plain dates without timezone shifting" time="0.017771217">
         </testcase>
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; returns a dash for empty values" time="0.000309263">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; returns a dash for empty values" time="0.00027464">
         </testcase>
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; formats money" time="0.003380855">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; formats money" time="0.00355846">
         </testcase>
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; describes warranty state" time="0.000234673">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; describes warranty state" time="0.000202923">
         </testcase>
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; detects final statuses" time="0.000166451">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; detects final statuses" time="0.000121952">
         </testcase>
-        <testcase classname="src/lib/format.test.js" name="format helpers &gt; detects future datetime-local values" time="0.000177517">
+        <testcase classname="src/lib/format.test.js" name="format helpers &gt; detects future datetime-local values" time="0.000149463">
         </testcase>
     </testsuite>
 </testsuites>

@@ -18,8 +18,8 @@ warranty-service-platform,com.warranty.platform.service,PartUsageService,69,113,
 warranty-service-platform,com.warranty.platform.service,AuthService,9,120,1,3,0,24,2,9,1,8
 warranty-service-platform,com.warranty.platform.service,ServiceRequestService,199,514,42,38,31,95,45,18,9,14
 warranty-service-platform,com.warranty.platform.service,AccessPolicy,17,73,9,11,1,16,10,5,2,3
-warranty-service-platform,com.warranty.platform.service,ServiceHistoryService,18,198,5,7,1,33,4,8,0,6
 warranty-service-platform,com.warranty.platform.service,WarrantyService,0,44,0,6,0,8,0,9,0,6
+warranty-service-platform,com.warranty.platform.service,ServiceHistoryService,18,198,5,7,1,33,4,8,0,6
 warranty-service-platform,com.warranty.platform.service,UserService,51,90,8,4,9,19,9,5,3,5
 warranty-service-platform,com.warranty.platform.service,RepairNoteService,15,62,0,0,2,13,1,3,1,3
 warranty-service-platform,com.warranty.platform.security,JwtService,8,82,1,1,3,21,1,4,0,4

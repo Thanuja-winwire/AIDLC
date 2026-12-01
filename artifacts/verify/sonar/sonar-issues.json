@@ -1,4 +1,135 @@
 {
-  "status": "ERROR",
-  "error": "Analysis did not complete: FAILED This analysis will make your organization 'thanuja-ai-dlc' reach the maximum allowed lines limit of 50000. Current LOC usage is: 48622. LOC count in this analysis: 2483. Language distribution: css=35,js=2448\nPlease contact the administrator of the organization to resolve this issue."
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-warranty-service-management-5d25e7df",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-warranty-service-management-5d25e7df&branch=master",
+  "analysis": {
+    "ce_task_id": "AaIv1uK8U7Ey7OPRIMS_",
+    "status": "SUCCESS",
+    "processing_seconds": 0.5,
+    "analysis_id": "b3f84cf5-4eb5-4269-be47-c3cfa80168f7",
+    "executed_at": "2026-12-01T04:22:23+0000"
+  },
+  "summary": {
+    "total_issues": 4,
+    "exported_issues": 4,
+    "by_severity": {
+      "MEDIUM": 4
+    },
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "6.1",
+    "duplicated_lines_density": "0.0",
+    "ncloc": "2483"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [
+    {
+      "path": "src/components/AppShell.jsx",
+      "issues": [
+        {
+          "key": "AaIv1uazdzX-FK6OEYSm",
+          "line": 95,
+          "rule": "javascript:S6848",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            },
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "LOW"
+            }
+          ],
+          "must_fix": false,
+          "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "src/components/ui.jsx",
+      "issues": [
+        {
+          "key": "AaIv1ua0dzX-FK6OEYSn",
+          "line": 183,
+          "rule": "javascript:S6848",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            },
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "LOW"
+            }
+          ],
+          "must_fix": false,
+          "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "src/pages/RegisterPage.jsx",
+      "issues": [
+        {
+          "key": "AaIv1uandzX-FK6OEYSk",
+          "line": 22,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    },
+    {
+      "path": "src/pages/UserManagementPage.jsx",
+      "issues": [
+        {
+          "key": "AaIv1uaxdzX-FK6OEYSl",
+          "line": 25,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "javascript:S6848": {
+      "name": "Non-interactive DOM elements should not have an interactive handler",
+      "language": "js",
+      "description": "[resources]\nDocumentation\n\n  eslint-plugin-jsx-a11y - Rule no-static-element-interactions\n\n  W3C - WCAG 2.2 - 4.1.2 Name, Role, Value\n\n  W3C - ARIA4: Using a WAI-ARIA role to expose the role of a user interface\n  component\n\n  MDN web docs - WAI-ARIA Roles\n\n[how_to_fix]\nThe simplest and most recommended way is to replace the non-interactive elements with interactive ones. If for some reason you can\u2019t replace the\nnon-interactive element, you can add an interactive role attribute to it and manually manage its keyboard event handlers and focus.\nCommon interactive roles include button, link, checkbox, menuitem, menuitemcheckbox,\nmenuitemradio, option, radio, searchbox, switch, and textbox.\n\nNoncompliant code example\n\n<div onClick={() => {}} />; // Noncompliant\n\nCompliant solution\n\n<div onClick={() => {}} role=\"button\" />;\n\n[root_cause]\nNon-interactive DOM elements are HTML elements that are not designed to be interacted with by the user, for instance <div>,\n<span>, and <footer>, etc. They are typically used to structure content and do not have built-in interactivity\nor keyboard accessibility.\n\nInteractive handlers, on the other hand, are event handlers that respond to user interactions. These include handlers like onClick,\nonKeyDown, onMouseUp, and more. When these handlers are added to an HTML element, they make the element respond to the\nspecified user interaction.\n\nWhen non-interactive elements have interactive handlers, it can lead to several problems:\n\n  Unexpected behavior: Non-interactive elements are not designed to be interactive, so adding interactive handlers can cause unexpected behavior.\n  For example, non-interactive elements do not naturally receive keyboard focus, so keyboard users might not be able to activate the handler.\n\n  Confusing for assistive technologies: Assistive technologies might not announce non-interactive elements with interactive handlers correctly.\n  This can make it difficult for users to understand how to interact with the content.\n\n  Violation of HTML standards: Using interactive handlers on non-interactive elements can be seen as a misuse of HTML, as it goes against the\n  intended use of these elements.\n\nBy enforcing that interactive handlers are only used on interactive elements, this rule helps create a more predictable and user-friendly\nexperience for all users, and ensures that web content adheres to accessibility standards and best practices."
+    },
+    "javascript:S8786": {
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "language": "js",
+      "description": "[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., [^,]* instead of\n  .* before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  JavaScript does not support possessive quantifiers, but atomic grouping can be emulated using lookahead assertions and backreferences.\n\n  Use a non-backtracking implementation such as node-re2.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\n/a+b/.test(input); // Noncompliant - polynomial backtracking when the pattern does not match\n\n/(a|aa)+/.test(input); // Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\n/^a+b/.test(input); // Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\n/a+/.test(input); // Compliant - unambiguous\n\n[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior.\n\n[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking\n\n[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size."
+    }
+  }
 }
