@@ -53,7 +53,7 @@ export default function GatePage() {
             {VEHICLE_TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </Field>
-        <button className="btn-primary"><LogIn className="h-4 w-4" /> Record entry</button>
+        <button type="submit" className="btn-primary"><LogIn className="h-4 w-4" /> Record entry</button>
         <p className="basis-full text-xs text-slate-500">A slot is assigned automatically; reservations are honored when the plate matches.</p>
       </form>
 
@@ -67,7 +67,7 @@ export default function GatePage() {
             { key: "slot_number", label: "Slot" },
             { key: "entry_time", label: "Entered", render: (r) => fmtDate(r.entry_time) },
             { key: "status", label: "Status", render: (r) => <Badge>{r.status}</Badge> },
-            { key: "act", label: "", render: (r) => <button className="btn-secondary !py-1" onClick={() => setExiting(r)}><LogOut className="h-4 w-4" /> Exit</button> },
+            { key: "act", label: "", render: (r) => <button type="button" className="btn-secondary !py-1" onClick={() => setExiting(r)}><LogOut className="h-4 w-4" /> Exit</button> },
           ]}
         />
       )}
@@ -82,8 +82,8 @@ export default function GatePage() {
               <Field label="Method"><select className="input" value={pay.method} onChange={(e) => setPay({ ...pay, method: e.target.value })}><option>CASH</option><option>CARD</option><option>OTHER</option></select></Field>
             </div>
             <div className="flex justify-end gap-2">
-              <button className="btn-secondary" onClick={() => setExiting(null)}>Cancel</button>
-              <button className="btn-primary" onClick={() => doExit(false)}>Complete exit</button>
+              <button type="button" className="btn-secondary" onClick={() => setExiting(null)}>Cancel</button>
+              <button type="button" className="btn-primary" onClick={() => doExit(false)}>Complete exit</button>
             </div>
           </div>
         </div>
