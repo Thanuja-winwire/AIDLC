@@ -1,0 +1,150 @@
+{
+  "attempts": {},
+  "baseline": {
+    "analysis_id": "e6afba88-8dc9-4bee-b3e2-759d2cdfff45",
+    "executed_at": "2026-12-01T10:12:57+0000",
+    "issues": [
+      {
+        "id": "SQ-5787cbef",
+        "key": "AaIxFLtnM5IqkvmPA-VZ",
+        "line": 19,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
+        "must_fix": false,
+        "path": "frontend/src/auth.jsx",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d3a2ba70",
+        "key": "AaIxFLtmM5IqkvmPA-VY",
+        "line": 64,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/LoginPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-b6ca51b8",
+        "key": "AaIxFLtkM5IqkvmPA-VW",
+        "line": 46,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/RegisterPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-07af9473",
+        "key": "AaIxFLtlM5IqkvmPA-VX",
+        "line": 70,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/ViolationsPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-95830283",
+        "key": "AaIxFLtiM5IqkvmPA-VS",
+        "line": 24,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/admin/AreasPage.jsx",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-7f447486",
+        "key": "AaIxFLtiM5IqkvmPA-VT",
+        "line": 40,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/admin/AreasPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-7f447486-2",
+        "key": "AaIxFLtiM5IqkvmPA-VU",
+        "line": 103,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/admin/AreasPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-9f02d2f7",
+        "key": "AaIxFLtgM5IqkvmPA-VQ",
+        "line": 35,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/admin/TariffsPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-6d31b463",
+        "key": "AaIxFLthM5IqkvmPA-VR",
+        "line": 46,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/admin/UsersPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-060cf744",
+        "key": "AaIxFLtjM5IqkvmPA-VV",
+        "line": 56,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/attendant/GatePage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-0c37cdab",
+        "key": "AaIxFLtgM5IqkvmPA-VP",
+        "line": 81,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/customer/ReservationsPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-46c5a147",
+        "key": "AaIxFLtTM5IqkvmPA-VO",
+        "line": 34,
+        "message": "Add an explicit \"type\" attribute to this button.",
+        "must_fix": false,
+        "path": "frontend/src/pages/customer/VehiclesPage.jsx",
+        "rule": "javascript:S9011",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "files": [],
+  "history": [],
+  "requirement_version": 1,
+  "round": 1,
+  "scope": "all",
+  "selected": [
+    "SQ-5787cbef",
+    "SQ-d3a2ba70",
+    "SQ-b6ca51b8",
+    "SQ-07af9473",
+    "SQ-95830283",
+    "SQ-7f447486",
+    "SQ-7f447486-2",
+    "SQ-9f02d2f7",
+    "SQ-6d31b463",
+    "SQ-060cf744",
+    "SQ-0c37cdab",
+    "SQ-46c5a147"
+  ],
+  "started_at": "2026-12-01T10:28:16.490533+00:00",
+  "status": "fixing"
+}
