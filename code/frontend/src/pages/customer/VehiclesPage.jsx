@@ -31,7 +31,7 @@ export default function VehiclesPage() {
         <Field label="Type"><select className="input" value={form.vehicle_type} onChange={set("vehicle_type")}>{VEHICLE_TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field>
         <Field label="Make"><input className="input" value={form.make} onChange={set("make")} /></Field>
         <Field label="Model"><input className="input" value={form.model} onChange={set("model")} /></Field>
-        <div className="flex items-end"><button className="btn-primary w-full"><Plus className="h-4 w-4" /> Add</button></div>
+        <div className="flex items-end"><button type="submit" className="btn-primary w-full"><Plus className="h-4 w-4" /> Add</button></div>
       </form>
       {loading && !vehicles ? <Spinner /> : (
         <Table
