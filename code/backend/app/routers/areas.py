@@ -1,186 +1,206 @@
-from collections import Counter
-
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..models import ParkingArea, RecordStatus, ParkingRecord, Role, Slot, SlotStatus, User, ReservationStatus, Reservation
-from ..schemas import AreaIn, AreaOut, AreaUpdate, SlotIn, SlotOut, SlotUpdate
-from ..security import get_current_user, require_roles
-from ..services import AppError, audit
-from ..services.reservations import expire_stale, overlapping, reserved_slot_ids
+from ..models import (
+    ParkingArea,
+    ParkingRecord,
+    RecordStatus,
+    Reservation,
+    ReservationStatus,
+    Slot,
+    SlotStatus,
+    User,
+    VehicleType,
+)
+from ..schemas import (
+    AreaAvailability,
+    AreaCreate,
+    AreaOut,
+    AreaUpdate,
+    SlotCreate,
+    SlotOut,
+    SlotUpdate,
+)
+from ..security import admin_only, any_user
+from ..services.audit import log_audit
+from ..services.reservations import effective_status, expire_stale, reserved_slot_ids
 
 router = APIRouter(tags=["areas"])
-admin_only = require_roles(Role.ADMIN)
 
 
-def area_out(a: ParkingArea) -> dict:
-    return {"id": a.id, "name": a.name, "location": a.location, "capacity": a.capacity,
-            "supported_vehicle_types": a.supported_vehicle_types, "is_active": a.is_active,
-            "slot_count": len(a.slots)}
+def _active_slot_count(db: Session, area_id: int) -> int:
+    return db.scalar(
+        select(func.count(Slot.id)).where(Slot.area_id == area_id, Slot.is_active.is_(True))
+    )
 
 
-def slot_out(s: Slot, reserved: set[int]) -> dict:
-    status = SlotStatus.RESERVED if (s.status == SlotStatus.AVAILABLE and s.id in reserved) else s.status
-    return {"id": s.id, "area_id": s.area_id, "area_name": s.area.name, "number": s.number,
-            "vehicle_type": s.vehicle_type, "status": status}
+def _slot_in_use(db: Session, slot_id: int) -> bool:
+    rec = db.scalar(
+        select(ParkingRecord.id).where(
+            ParkingRecord.slot_id == slot_id, ParkingRecord.status == RecordStatus.ACTIVE
+        )
+    )
+    res = db.scalar(
+        select(Reservation.id).where(
+            Reservation.slot_id == slot_id, Reservation.status == ReservationStatus.ACTIVE
+        )
+    )
+    return bool(rec or res)
 
 
-def _get_area(db: Session, area_id: int) -> ParkingArea:
-    area = db.get(ParkingArea, area_id)
-    if area is None:
-        raise AppError(404, "NOT_FOUND", "Area not found")
-    return area
-
-
+# ---- Areas ----
 @router.get("/areas", response_model=list[AreaOut])
-def list_areas(db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    return [area_out(a) for a in db.query(ParkingArea).order_by(ParkingArea.id).all()]
+def list_areas(db: Session = Depends(get_db), _: User = Depends(any_user)):
+    return db.scalars(select(ParkingArea).order_by(ParkingArea.name)).all()
 
 
 @router.post("/areas", response_model=AreaOut, status_code=201)
-def create_area(data: AreaIn, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
-    if db.query(ParkingArea).filter(ParkingArea.name == data.name).first():
-        raise AppError(409, "CONFLICT", "Area name already exists")
-    area = ParkingArea(name=data.name, location=data.location, capacity=data.capacity,
-                       types_csv=",".join(sorted(set(data.supported_vehicle_types))))
+def create_area(data: AreaCreate, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
+    area = ParkingArea(name=data.name.strip(), location=data.location, capacity=data.capacity)
+    area.supported_vehicle_types = data.supported_vehicle_types
     db.add(area)
-    db.flush()
-    audit.log(db, admin.id, "AREA_CREATE", "ParkingArea", area.id, {"name": area.name})
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Area name already exists")
+    log_audit(db, admin.id, "AREA_CREATE", "ParkingArea", area.id, {"name": area.name})
     db.commit()
-    return area_out(area)
+    return area
 
 
 @router.patch("/areas/{area_id}", response_model=AreaOut)
-def update_area(area_id: int, data: AreaUpdate, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
-    area = _get_area(db, area_id)
-    ch = data.model_dump(exclude_unset=True)
-    if ch.get("name") and ch["name"] != area.name and db.query(ParkingArea).filter(ParkingArea.name == ch["name"]).first():
-        raise AppError(409, "CONFLICT", "Area name already exists")
-    if ch.get("capacity") is not None and ch["capacity"] < len(area.slots):
-        raise AppError(409, "CONFLICT", "Capacity cannot be lower than the number of slots")
-    if ch.get("is_active") is False:
-        busy = (db.query(ParkingRecord).join(Slot, ParkingRecord.slot_id == Slot.id)
-                .filter(Slot.area_id == area.id, ParkingRecord.status == RecordStatus.ACTIVE).first())
-        if busy:
-            raise AppError(409, "CONFLICT", "Area has vehicles parked")
-    for k, v in ch.items():
-        if k == "supported_vehicle_types":
-            area.types_csv = ",".join(sorted(set(v)))
-        elif v is not None:
-            setattr(area, k, v)
-    audit.log(db, admin.id, "AREA_UPDATE", "ParkingArea", area.id, ch)
+def update_area(
+    area_id: int, data: AreaUpdate, db: Session = Depends(get_db), admin: User = Depends(admin_only)
+):
+    area = db.get(ParkingArea, area_id)
+    if area is None:
+        raise HTTPException(404, "Area not found")
+    changes = data.model_dump(exclude_unset=True)
+    if "capacity" in changes and changes["capacity"] < _active_slot_count(db, area.id):
+        raise HTTPException(409, "Capacity is lower than the number of slots")
+    types = changes.pop("supported_vehicle_types", None)
+    for key, value in changes.items():
+        setattr(area, key, value.strip() if isinstance(value, str) else value)
+    if types is not None:
+        area.supported_vehicle_types = types
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Area name already exists")
+    log_audit(db, admin.id, "AREA_UPDATE", "ParkingArea", area.id, changes)
     db.commit()
-    return area_out(area)
+    return area
 
 
+# ---- Slots ----
 @router.get("/areas/{area_id}/slots", response_model=list[SlotOut])
-def list_slots(area_id: int, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    area = _get_area(db, area_id)
+def list_slots(
+    area_id: int,
+    vehicle_type: VehicleType | None = None,
+    only_available: bool = False,
+    db: Session = Depends(get_db),
+    _: User = Depends(any_user),
+):
     expire_stale(db)
+    q = select(Slot).where(Slot.area_id == area_id, Slot.is_active.is_(True)).order_by(Slot.number)
+    if vehicle_type:
+        q = q.where(Slot.vehicle_type == vehicle_type)
+    slots = db.scalars(q).all()
     reserved = reserved_slot_ids(db)
-    return [slot_out(s, reserved) for s in sorted(area.slots, key=lambda s: s.id)]
+    out = []
+    for s in slots:
+        status = effective_status(s, reserved)
+        if only_available and status != SlotStatus.AVAILABLE:
+            continue
+        item = SlotOut.model_validate(s)
+        item.status = status
+        out.append(item)
+    return out
 
 
 @router.post("/areas/{area_id}/slots", response_model=SlotOut, status_code=201)
-def create_slot(area_id: int, data: SlotIn, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
-    area = _get_area(db, area_id)
-    if len(area.slots) >= area.capacity:
-        raise AppError(409, "CONFLICT", "Area capacity reached")
-    if data.vehicle_type not in area.supported_vehicle_types:
-        raise AppError(422, "VALIDATION", "Vehicle type is not supported by this area")
-    slot = Slot(area_id=area.id, number=data.number, vehicle_type=data.vehicle_type, status=SlotStatus.AVAILABLE)
+def create_slot(
+    area_id: int, data: SlotCreate, db: Session = Depends(get_db), admin: User = Depends(admin_only)
+):
+    area = db.get(ParkingArea, area_id)
+    if area is None:
+        raise HTTPException(404, "Area not found")
+    if data.vehicle_type.value not in area.supported_vehicle_types:
+        raise HTTPException(422, "Vehicle type is not supported by this area")
+    if _active_slot_count(db, area.id) >= area.capacity:  # BR-8
+        raise HTTPException(409, "Area capacity reached")
+    slot = Slot(area_id=area.id, number=data.number.strip(), vehicle_type=data.vehicle_type)
     db.add(slot)
     try:
         db.flush()
     except IntegrityError:
         db.rollback()
-        raise AppError(409, "CONFLICT", "Slot number already exists in this area")
-    audit.log(db, admin.id, "SLOT_CREATE", "Slot", slot.id, {"number": slot.number})
+        raise HTTPException(409, "Slot number already exists in this area")
+    log_audit(db, admin.id, "SLOT_CREATE", "Slot", slot.id, {"area_id": area.id, "number": slot.number})
     db.commit()
-    return slot_out(slot, set())
+    return slot
 
 
 @router.patch("/slots/{slot_id}", response_model=SlotOut)
-def update_slot(slot_id: int, data: SlotUpdate, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
-    slot = db.get(Slot, slot_id, with_for_update=True)
+def update_slot(
+    slot_id: int, data: SlotUpdate, db: Session = Depends(get_db), admin: User = Depends(admin_only)
+):
+    slot = db.get(Slot, slot_id)
     if slot is None:
-        raise AppError(404, "NOT_FOUND", "Slot not found")
-    ch = data.model_dump(exclude_unset=True)
-    if ch.get("status") == SlotStatus.OUT_OF_SERVICE:
-        if slot.status == SlotStatus.OCCUPIED or db.query(Reservation).filter(
-                Reservation.slot_id == slot.id, Reservation.status == ReservationStatus.ACTIVE).first():
-            raise AppError(409, "CONFLICT", "Slot has an active parking record or reservation")
-    elif ch.get("status") == SlotStatus.AVAILABLE and slot.status == SlotStatus.OCCUPIED:
-        raise AppError(409, "CONFLICT", "Slot is occupied")
-    if ch.get("vehicle_type") and slot.status == SlotStatus.OCCUPIED:
-        raise AppError(409, "CONFLICT", "Slot is occupied")
-    for k, v in ch.items():
-        if v is not None:
-            setattr(slot, k, v)
+        raise HTTPException(404, "Slot not found")
+    changes = data.model_dump(exclude_unset=True)
+    new_status = changes.get("status")
+    if new_status is not None and new_status not in (SlotStatus.AVAILABLE, SlotStatus.OUT_OF_SERVICE):
+        raise HTTPException(422, "Status can only be set to AVAILABLE or OUT_OF_SERVICE")
+    if (new_status == SlotStatus.OUT_OF_SERVICE or changes.get("is_active") is False) and _slot_in_use(
+        db, slot.id
+    ):  # BR-9
+        raise HTTPException(409, "Slot has an active record or reservation")
+    if slot.status == SlotStatus.OCCUPIED and new_status is not None:
+        raise HTTPException(409, "Slot is occupied")
+    for key, value in changes.items():
+        setattr(slot, key, value.strip() if isinstance(value, str) else value)
     try:
         db.flush()
     except IntegrityError:
         db.rollback()
-        raise AppError(409, "CONFLICT", "Slot number already exists in this area")
-    audit.log(db, admin.id, "SLOT_UPDATE", "Slot", slot.id, ch)
+        raise HTTPException(409, "Slot number already exists in this area")
+    log_audit(db, admin.id, "SLOT_UPDATE", "Slot", slot.id, {k: getattr(v, "value", v) for k, v in changes.items()})
     db.commit()
-    return slot_out(slot, reserved_slot_ids(db))
+    return slot
 
 
-@router.get("/slots/available", response_model=list[SlotOut])
-def available_slots(vehicle_type: str | None = None, area_id: int | None = None,
-                    start_time: str | None = None, end_time: str | None = None,
-                    db: Session = Depends(get_db), _: User = Depends(get_current_user)):
-    """Slots that can be used now (or, with start/end, bookable for that window)."""
-    from ..schemas import _to_naive_utc
-    expire_stale(db)
-    q = db.query(Slot).join(ParkingArea).filter(ParkingArea.is_active.is_(True),
-                                                Slot.status != SlotStatus.OUT_OF_SERVICE)
-    if vehicle_type:
-        q = q.filter(Slot.vehicle_type == vehicle_type)
-    if area_id:
-        q = q.filter(Slot.area_id == area_id)
-    reserved = reserved_slot_ids(db)
-    out = []
-    window = None
-    if start_time and end_time:
-        try:
-            window = (_to_naive_utc(start_time), _to_naive_utc(end_time))
-        except ValueError:
-            raise AppError(422, "VALIDATION", "Invalid date format")
-    for s in q.order_by(Slot.id).all():
-        if window:
-            if overlapping(db, s.id, *window).first() or (s.status == SlotStatus.OCCUPIED and window[0] <= _now_plus()):
-                continue
-        elif s.status != SlotStatus.AVAILABLE or s.id in reserved:
-            continue
-        out.append(slot_out(s, reserved))
-    return out
-
-
-def _now_plus():
-    from datetime import timedelta
-    from ..models import utcnow
-    return utcnow() + timedelta(minutes=30)
-
-
-@router.get("/availability")
-def availability(db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+# ---- Availability (US-13) ----
+@router.get("/availability", response_model=list[AreaAvailability])
+def availability(db: Session = Depends(get_db), _: User = Depends(any_user)):
     expire_stale(db)
     reserved = reserved_slot_ids(db)
+    areas = db.scalars(select(ParkingArea).where(ParkingArea.is_active.is_(True)).order_by(ParkingArea.name)).all()
     result = []
-    for a in db.query(ParkingArea).filter(ParkingArea.is_active.is_(True)).order_by(ParkingArea.id).all():
-        statuses, free_by_type = Counter(), Counter()
-        for s in a.slots:
-            st = slot_out(s, reserved)["status"]
-            statuses[st] += 1
+    for area in areas:
+        slots = db.scalars(select(Slot).where(Slot.area_id == area.id, Slot.is_active.is_(True))).all()
+        counts = {s: 0 for s in SlotStatus}
+        by_type: dict[str, int] = {t.value: 0 for t in VehicleType}
+        for slot in slots:
+            st = effective_status(slot, reserved)
+            counts[st] += 1
             if st == SlotStatus.AVAILABLE:
-                free_by_type[s.vehicle_type] += 1
-        total = len(a.slots)
-        result.append({"area_id": a.id, "area_name": a.name, "total_slots": total,
-                       "available": statuses["AVAILABLE"], "occupied": statuses["OCCUPIED"],
-                       "reserved": statuses["RESERVED"], "out_of_service": statuses["OUT_OF_SERVICE"],
-                       "available_by_type": dict(free_by_type)})
+                by_type[slot.vehicle_type.value] += 1
+        result.append(
+            AreaAvailability(
+                area_id=area.id,
+                area_name=area.name,
+                total=len(slots),
+                available=counts[SlotStatus.AVAILABLE],
+                occupied=counts[SlotStatus.OCCUPIED],
+                reserved=counts[SlotStatus.RESERVED],
+                out_of_service=counts[SlotStatus.OUT_OF_SERVICE],
+                by_vehicle_type=by_type,
+            )
+        )
     return result
