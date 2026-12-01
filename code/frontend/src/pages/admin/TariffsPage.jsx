@@ -32,7 +32,7 @@ function TariffCard({ type, tariff, onSaved }) {
       <Field label="First hour rate"><input className="input" type="number" step="0.01" min="0" required value={f.first_hour_rate} onChange={set("first_hour_rate")} /></Field>
       <Field label="Each additional hour"><input className="input" type="number" step="0.01" min="0" required value={f.additional_hour_rate} onChange={set("additional_hour_rate")} /></Field>
       <Field label="Daily maximum"><input className="input" type="number" step="0.01" min="0" required value={f.daily_max} onChange={set("daily_max")} /></Field>
-      <button className="btn-primary w-full">Save tariff</button>
+      <button type="submit" className="btn-primary w-full">Save tariff</button>
     </form>
   );
 }
