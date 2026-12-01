@@ -43,7 +43,7 @@ export default function RegisterPage() {
           <input className="input" type="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={set("password")} />
           <span className="mt-1 block text-xs text-slate-500">At least 8 characters, with a letter and a digit.</span>
         </Field>
-        <button className="btn-primary w-full" disabled={busy}>
+        <button type="submit" className="btn-primary w-full" disabled={busy}>
           {busy && <Loader2 className="h-4 w-4 animate-spin" />} Create account
         </button>
       </form>
