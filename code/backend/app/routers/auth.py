@@ -1,53 +1,70 @@
 from datetime import timedelta
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ..config import settings
+from ..config import get_settings
 from ..database import get_db
 from ..models import Role, User, utcnow
 from ..schemas import LoginIn, RegisterIn, TokenOut, UserOut
-from ..security import create_token, get_current_user, hash_password, login_limiter, verify_password
-from ..services import AppError, audit
+from ..security import (
+    create_access_token,
+    enforce_login_rate_limit,
+    get_current_user,
+    hash_password,
+    verify_password,
+)
+from ..services.audit import log_audit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-GENERIC = "Invalid email or password"
+
+_GENERIC = "Invalid email or password"
 
 
 @router.post("/register", response_model=UserOut, status_code=201)
 def register(data: RegisterIn, db: Session = Depends(get_db)):
-    if db.query(User).filter(User.email == data.email).first():
-        raise AppError(409, "CONFLICT", "Email is already registered")
-    user = User(email=data.email, password_hash=hash_password(data.password), full_name=data.full_name,
-                role=Role.CUSTOMER)
+    email = data.email.lower()
+    if db.scalar(select(User.id).where(User.email == email)):
+        raise HTTPException(status.HTTP_409_CONFLICT, "Email already registered")
+    user = User(
+        email=email,
+        password_hash=hash_password(data.password),
+        full_name=data.full_name.strip(),
+        role=Role.CUSTOMER,
+    )
     db.add(user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "Email already registered")
     return user
 
 
-@router.post("/login", response_model=TokenOut)
-def login(data: LoginIn, request: Request, db: Session = Depends(get_db)):
-    login_limiter.check(request.client.host if request.client else "unknown")
-    user = db.query(User).filter(User.email == data.email.strip().lower()).first()
+@router.post("/login", response_model=TokenOut, dependencies=[Depends(enforce_login_rate_limit)])
+def login(data: LoginIn, db: Session = Depends(get_db)):
+    s = get_settings()
     now = utcnow()
-    if user is None:
-        verify_password(data.password, "$2b$12$" + "x" * 53)  # keep timing similar
-        raise AppError(401, "UNAUTHENTICATED", GENERIC)
+    user = db.scalar(select(User).where(User.email == data.email.lower()))
+    fail = HTTPException(status.HTTP_401_UNAUTHORIZED, _GENERIC)  # BR-5: always generic
+    if user is None or not user.is_active:
+        raise fail
     if user.locked_until and user.locked_until > now:
-        raise AppError(401, "UNAUTHENTICATED", GENERIC)
-    if not user.is_active or not verify_password(data.password, user.password_hash):
-        if user.is_active:
-            user.failed_login_count = (user.failed_login_count or 0) + 1
-            if user.failed_login_count >= settings.max_failed_logins:
-                user.locked_until = now + timedelta(minutes=settings.lockout_minutes)
-                user.failed_login_count = 0
-                audit.log(db, user.id, "ACCOUNT_LOCKED", "User", user.id)
-            db.commit()
-        raise AppError(401, "UNAUTHENTICATED", GENERIC)
+        raise fail
+    if not verify_password(data.password, user.password_hash):
+        user.failed_login_count += 1
+        if user.failed_login_count >= s.login_max_failures:
+            user.locked_until = now + timedelta(minutes=s.login_lock_minutes)
+            user.failed_login_count = 0
+        db.commit()
+        raise fail
     user.failed_login_count = 0
     user.locked_until = None
+    log_audit(db, user.id, "LOGIN", "User", user.id)
     db.commit()
-    return TokenOut(access_token=create_token(user), user=user)
+    return TokenOut(access_token=create_access_token(user), user=UserOut.model_validate(user))
 
 
 @router.get("/me", response_model=UserOut)
