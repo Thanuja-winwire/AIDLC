@@ -78,7 +78,7 @@ export default function ReservationsPage() {
         </Field>
         <Field label="Start"><input className="input" type="datetime-local" required value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} /></Field>
         <Field label="End"><input className="input" type="datetime-local" required value={form.end} onChange={(e) => setForm({ ...form, end: e.target.value })} /></Field>
-        <div className="flex items-end"><button className="btn-primary w-full" disabled={!vehicles?.length}>Reserve</button></div>
+        <div className="flex items-end"><button type="submit" className="btn-primary w-full" disabled={!vehicles?.length}>Reserve</button></div>
       </form>
       {loading && !reservations ? <Spinner /> : (
         <Table
@@ -89,7 +89,7 @@ export default function ReservationsPage() {
             { key: "start_time", label: "Start", render: (r) => fmtDate(r.start_time) },
             { key: "end_time", label: "End", render: (r) => fmtDate(r.end_time) },
             { key: "status", label: "Status", render: (r) => <Badge>{r.status}</Badge> },
-            { key: "act", label: "", render: (r) => r.status === "ACTIVE" && <button className="btn-secondary !py-1" onClick={() => cancel(r.id)}>Cancel</button> },
+            { key: "act", label: "", render: (r) => r.status === "ACTIVE" && <button type="button" className="btn-secondary !py-1" onClick={() => cancel(r.id)}>Cancel</button> },
           ]}
         />
       )}
