@@ -1,16 +1,11 @@
-import re
+"""Business services."""
 
 
-class AppError(Exception):
-    """Domain error mapped to an HTTP response (never exposes internals)."""
+class ServiceError(Exception):
+    """Domain error mapped to an HTTP response by the app (BR-32, BR-33)."""
 
-    def __init__(self, status_code: int, code: str, message: str):
+    def __init__(self, status_code: int, message: str, code: str | None = None):
         super().__init__(message)
         self.status_code = status_code
-        self.code = code
         self.message = message
-
-
-def normalize_plate(plate: str) -> str:
-    """Uppercase and strip spaces/hyphens (BR-10)."""
-    return re.sub(r"[\s-]", "", plate or "").upper()
+        self.code = code
