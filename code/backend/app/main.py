@@ -5,65 +5,56 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import models  # noqa: F401  (register tables)
-from .config import settings
+from .config import get_settings
 from .database import Base, SessionLocal, engine
 from .routers import areas, audit, auth, parking, reports, reservations, tariffs, users, vehicles, violations
-from .seed import seed_admin, seed_tariffs
-from .services import AppError
+from .seed import seed
+from .services import ServiceError
 
 log = logging.getLogger("parking")
 
 
-def init_db() -> None:
-    Base.metadata.create_all(engine)
-    with SessionLocal() as db:
-        seed_admin(db)
-        seed_tariffs(db)
-
-
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_db()
+    Base.metadata.create_all(engine)
+    with SessionLocal() as db:
+        seed(db)
     yield
 
 
-app = FastAPI(title="Parking Management System", version="1.0.0", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False,
-                   allow_methods=["*"], allow_headers=["*"])
+app = FastAPI(title="Parking Management API", version="1.0.0", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().cors_origin_list,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 
-def _err(status: int, code: str, message: str, details=None):
-    body = {"error": {"code": code, "message": message}}
-    if details:
-        body["error"]["details"] = details
-    return JSONResponse(status_code=status, content=body)
-
-
-@app.exception_handler(AppError)
-async def app_error(_: Request, exc: AppError):
-    return _err(exc.status_code, exc.code, exc.message)
+@app.exception_handler(ServiceError)
+async def service_error_handler(_: Request, exc: ServiceError):
+    body = {"detail": exc.message}
+    if exc.code:
+        body["code"] = exc.code
+    return JSONResponse(body, status_code=exc.status_code)
 
 
 @app.exception_handler(RequestValidationError)
-async def validation_error(_: Request, exc: RequestValidationError):
-    details = [{"field": ".".join(str(p) for p in e["loc"][1:]), "message": e["msg"].replace("Value error, ", "")}
-               for e in exc.errors()]
-    return _err(422, "VALIDATION", "Invalid input", details)
-
-
-@app.exception_handler(StarletteHTTPException)
-async def http_error(_: Request, exc: StarletteHTTPException):
-    codes = {401: "UNAUTHENTICATED", 403: "FORBIDDEN", 404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}
-    return _err(exc.status_code, codes.get(exc.status_code, "ERROR"), str(exc.detail))
+async def validation_handler(_: Request, exc: RequestValidationError):
+    errors = [
+        {"field": ".".join(str(p) for p in e["loc"] if p != "body"), "message": e["msg"]}
+        for e in exc.errors()
+    ]
+    return JSONResponse({"detail": "Validation failed", "errors": errors}, status_code=422)
 
 
 @app.exception_handler(Exception)
-async def unhandled(_: Request, exc: Exception):
-    log.exception("Unhandled error")  # BR-33: details are logged, never returned
-    return _err(500, "INTERNAL", "Something went wrong")
+async def unhandled_handler(_: Request, exc: Exception):  # BR-33
+    log.exception("Unhandled error", exc_info=exc)
+    return JSONResponse({"detail": "Internal server error"}, status_code=500)
 
 
 @app.get("/api/health")
