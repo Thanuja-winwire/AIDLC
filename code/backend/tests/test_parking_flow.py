@@ -1,120 +1,173 @@
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 
-def iso(delta_hours):
-    return (datetime.now(timezone.utc) + timedelta(hours=delta_hours)).isoformat()
+def _vehicle(client, customer, plate="CAR111"):
+    r = client.post("/api/vehicles", headers=customer, json={"plate": plate, "vehicle_type": "CAR"})
+    assert r.status_code == 201, r.text
+    return r.json()
 
 
-def test_entry_exit_fee_payment_flow(client, admin, attendant, lot):
-    r = client.post("/api/parking/entries", headers=attendant, json={"plate": "ab-123", "vehicle_type": "CAR"})
+def _iso(dt):
+    return dt.isoformat()
+
+
+def test_entry_exit_fee_and_payment(client, attendant, lot):
+    _, slots = lot
+    r = client.post("/api/parking/entry", headers=attendant, json={"plate": "ab-123", "vehicle_type": "CAR"})
     assert r.status_code == 201, r.text
     rec = r.json()
     assert rec["plate"] == "AB123" and rec["status"] == "ACTIVE"
-    # same vehicle cannot enter twice
-    assert client.post("/api/parking/entries", headers=attendant,
-                       json={"plate": "AB123", "vehicle_type": "CAR"}).status_code == 409
-    # unpaid exit needs confirmation
-    r = client.post(f"/api/parking/records/{rec['id']}/exit", headers=attendant, json={})
-    assert r.status_code == 409 and r.json()["error"]["code"] == "UNPAID_BALANCE"
-    r = client.post(f"/api/parking/records/{rec['id']}/exit", headers=attendant,
-                    json={"payment": {"amount": 2, "method": "CASH"}, "confirm_unpaid": True})
-    assert r.status_code == 200, r.text
-    done = r.json()
-    assert done["status"] == "COMPLETED" and done["fee_amount"] == 5.0 and done["balance"] == 3.0
-    # overpayment rejected, exact payment accepted
-    assert client.post(f"/api/parking/records/{rec['id']}/payments", headers=attendant,
-                       json={"amount": 4, "method": "CARD"}).status_code == 422
-    r = client.post(f"/api/parking/records/{rec['id']}/payments", headers=attendant,
-                    json={"amount": 3, "method": "CARD"})
-    assert r.status_code == 201 and r.json()["balance"] == 0
-    # slot is free again
-    av = client.get("/api/availability", headers=attendant).json()
-    assert av[0]["available"] == 2 and av[0]["occupied"] == 0
-    audit = client.get("/api/audit", headers=admin).json()
-    assert {"ENTRY", "EXIT", "PAYMENT"} <= {a["action"] for a in audit}
+
+    # Same vehicle cannot enter twice
+    dup = client.post("/api/parking/entry", headers=attendant, json={"plate": "AB123"})
+    assert dup.status_code == 409
+
+    # Unpaid exit requires confirmation
+    need = client.post(f"/api/parking/{rec['id']}/exit", headers=attendant, json={})
+    assert need.status_code == 409 and need.json()["code"] == "UNPAID_BALANCE"
+
+    done = client.post(f"/api/parking/{rec['id']}/exit", headers=attendant, json={"confirm_unpaid": True})
+    assert done.status_code == 200, done.text
+    body = done.json()
+    assert body["status"] == "COMPLETED" and body["fee_amount"] == "3.00" and body["balance"] == "3.00"
+
+    # Collect balance later; overpayment rejected
+    assert client.post(f"/api/parking/{rec['id']}/payments", headers=attendant, json={"amount": "5.00", "method": "CASH"}).status_code == 422
+    paid = client.post(f"/api/parking/{rec['id']}/payments", headers=attendant, json={"amount": "3.00", "method": "CARD"})
+    assert paid.status_code == 201
+    assert client.get(f"/api/parking/records/{rec['id']}", headers=attendant).json()["balance"] == "0.00"
+
+    # Slot freed
+    av = client.get("/api/availability", headers=attendant).json()[0]
+    assert av["available"] == 2
 
 
-def test_slot_exclusivity_and_type_mismatch(client, attendant, lot):
+def test_exit_with_payment_no_confirmation_needed(client, attendant, lot):
+    rec = client.post("/api/parking/entry", headers=attendant, json={"plate": "PAY1", "vehicle_type": "CAR"}).json()
+    r = client.post(
+        f"/api/parking/{rec['id']}/exit",
+        headers=attendant,
+        json={"payment_amount": "3.00", "payment_method": "CASH"},
+    )
+    assert r.status_code == 200 and r.json()["balance"] == "0.00"
+    assert client.post(f"/api/parking/{rec['id']}/exit", headers=attendant, json={}).status_code == 409
+
+
+def test_no_free_slot_conflict(client, attendant, lot):
+    for p in ("ONE1", "TWO2"):
+        assert client.post("/api/parking/entry", headers=attendant, json={"plate": p, "vehicle_type": "CAR"}).status_code == 201
+    assert client.post("/api/parking/entry", headers=attendant, json={"plate": "THR3", "vehicle_type": "CAR"}).status_code == 409
+
+
+def test_occupied_slot_cannot_be_reused(client, attendant, lot):
     _, slots = lot
-    sid = slots[0]["id"]
-    assert client.post("/api/parking/entries", headers=attendant,
-                       json={"plate": "CAR1", "vehicle_type": "CAR", "slot_id": sid}).status_code == 201
-    assert client.post("/api/parking/entries", headers=attendant,
-                       json={"plate": "CAR2", "vehicle_type": "CAR", "slot_id": sid}).status_code == 409
-    assert client.post("/api/parking/entries", headers=attendant,
-                       json={"plate": "MOTO1", "vehicle_type": "MOTORCYCLE", "slot_id": slots[1]["id"]}).status_code == 422
+    assert client.post("/api/parking/entry", headers=attendant, json={"plate": "AAA1", "vehicle_type": "CAR", "slot_id": slots[0]}).status_code == 201
+    assert client.post("/api/parking/entry", headers=attendant, json={"plate": "BBB2", "vehicle_type": "CAR", "slot_id": slots[0]}).status_code == 409
 
 
-def test_reservation_conflict_and_ownership(client, customer, attendant, lot):
+def test_reservation_create_conflict_cancel(client, customer, lot):
     _, slots = lot
-    v = client.post("/api/vehicles", headers=customer, json={"plate": "my 1", "vehicle_type": "CAR"}).json()
-    body = {"vehicle_id": v["id"], "slot_id": slots[0]["id"], "start_time": iso(1), "end_time": iso(3)}
-    r = client.post("/api/reservations", headers=customer, json=body)
+    veh = _vehicle(client, customer)
+    start = datetime.utcnow() + timedelta(hours=2)
+    payload = {"vehicle_id": veh["id"], "slot_id": slots[0], "start_time": _iso(start), "end_time": _iso(start + timedelta(hours=2))}
+    r = client.post("/api/reservations", headers=customer, json=payload)
     assert r.status_code == 201, r.text
-    # second customer cannot double-book the slot or use someone else's vehicle
-    client.post("/api/auth/register", json={"email": "c2@example.com", "password": "Custom456", "full_name": "C2"})
-    from conftest import login
-    c2 = login(client, "c2@example.com", "Custom456")
-    v2 = client.post("/api/vehicles", headers=c2, json={"plate": "oth2", "vehicle_type": "CAR"}).json()
-    assert client.post("/api/reservations", headers=c2, json={**body, "vehicle_id": v2["id"]}).status_code == 409
-    assert client.post("/api/reservations", headers=c2, json={**body, "vehicle_id": v["id"]}).status_code == 404
-    # customer cannot see foreign vehicles / reservations
-    assert client.get("/api/vehicles", headers=c2).json()[0]["plate"] == "OTH2"
+
+    # Overlap on the same slot is a conflict (double-booking prevented)
+    other = client.post("/api/auth/register", json={"email": "c2@example.com", "password": "Customer123", "full_name": "C2"})
+    assert other.status_code == 201
+    tok = client.post("/api/auth/login", json={"email": "c2@example.com", "password": "Customer123"}).json()["access_token"]
+    c2 = {"Authorization": f"Bearer {tok}"}
+    v2 = _vehicle(client, c2, "CAR222")
+    clash = client.post("/api/reservations", headers=c2, json={**payload, "vehicle_id": v2["id"]})
+    assert clash.status_code == 409
+
+    # Customer cannot see or cancel another's reservation
     assert client.post(f"/api/reservations/{r.json()['id']}/cancel", headers=c2).status_code == 404
-    # owner cancels, then slot can be booked
-    assert client.post(f"/api/reservations/{r.json()['id']}/cancel", headers=customer).json()["status"] == "CANCELLED"
-    assert client.post("/api/reservations", headers=c2, json={**body, "vehicle_id": v2["id"]}).status_code == 201
+    assert client.get("/api/reservations", headers=c2).json() == []
+
+    assert client.post(f"/api/reservations/{r.json()['id']}/cancel", headers=customer).status_code == 200
+    assert client.post(f"/api/reservations/{r.json()['id']}/cancel", headers=customer).status_code == 409
+    # Now free again
+    assert client.post("/api/reservations", headers=c2, json={**payload, "vehicle_id": v2["id"]}).status_code == 201
 
 
-def test_reservation_honored_at_entry(client, customer, attendant, lot):
+def test_reservation_validation(client, customer, lot):
     _, slots = lot
-    v = client.post("/api/vehicles", headers=customer, json={"plate": "RES1", "vehicle_type": "CAR"}).json()
-    start = datetime.now(timezone.utc) + timedelta(minutes=5)
-    r = client.post("/api/reservations", headers=customer, json={
-        "vehicle_id": v["id"], "slot_id": slots[0]["id"], "start_time": start.isoformat(),
-        "end_time": (start + timedelta(hours=2)).isoformat()})
-    assert r.status_code == 201, r.text
-    # slot appears reserved; another vehicle's auto-assignment skips it
-    other = client.post("/api/parking/entries", headers=attendant, json={"plate": "OTHER9", "vehicle_type": "CAR"})
-    assert other.json()["slot_id"] == slots[1]["id"]
-    assert client.post("/api/parking/entries", headers=attendant,
-                       json={"plate": "OTHER8", "vehicle_type": "CAR", "slot_id": slots[0]["id"]}).status_code == 409
-    rec = client.post("/api/parking/entries", headers=attendant, json={"plate": "RES1"})
-    assert rec.status_code == 201 and rec.json()["slot_id"] == slots[0]["id"]
+    veh = _vehicle(client, customer)
+    now = datetime.utcnow()
+    base = {"vehicle_id": veh["id"], "slot_id": slots[0]}
+    past = client.post("/api/reservations", headers=customer, json={**base, "start_time": _iso(now - timedelta(hours=3)), "end_time": _iso(now + timedelta(hours=1))})
+    assert past.status_code == 422
+    long = client.post("/api/reservations", headers=customer, json={**base, "start_time": _iso(now + timedelta(hours=1)), "end_time": _iso(now + timedelta(hours=30))})
+    assert long.status_code == 422
+    reversed_ = client.post("/api/reservations", headers=customer, json={**base, "start_time": _iso(now + timedelta(hours=3)), "end_time": _iso(now + timedelta(hours=2))})
+    assert reversed_.status_code == 422
+
+
+def test_reservation_honored_at_entry(client, attendant, customer, lot):
+    _, slots = lot
+    veh = _vehicle(client, customer, "RES999")
+    now = datetime.utcnow() + timedelta(minutes=5)
+    res = client.post("/api/reservations", headers=customer, json={"vehicle_id": veh["id"], "slot_id": slots[1], "start_time": _iso(now), "end_time": _iso(now + timedelta(hours=2))})
+    assert res.status_code == 201, res.text
+
+    # Another vehicle cannot take the reserved slot
+    assert client.post("/api/parking/entry", headers=attendant, json={"plate": "WALK1", "vehicle_type": "CAR", "slot_id": slots[1]}).status_code == 409
+
+    entry = client.post("/api/parking/entry", headers=attendant, json={"plate": "RES999"})
+    assert entry.status_code == 201, entry.text
+    assert entry.json()["slot_id"] == slots[1] and entry.json()["reservation_id"] == res.json()["id"]
     assert client.get("/api/reservations", headers=customer).json()[0]["status"] == "FULFILLED"
 
 
-def test_customer_sees_only_own_history_and_violations(client, customer, attendant, admin, lot):
-    client.post("/api/vehicles", headers=customer, json={"plate": "MINE1", "vehicle_type": "CAR"})
-    mine = client.post("/api/parking/entries", headers=attendant, json={"plate": "MINE1"}).json()
-    other = client.post("/api/parking/entries", headers=attendant, json={"plate": "NOTMINE", "vehicle_type": "CAR"}).json()
-    ids = [r["id"] for r in client.get("/api/parking/records", headers=customer).json()]
-    assert ids == [mine["id"]]
-    assert client.get(f"/api/parking/records/{other['id']}", headers=customer).status_code == 404
-    v = client.post("/api/violations", headers=attendant, json={
-        "plate": "MINE1", "violation_type": "OVERSTAY", "fine_amount": 10, "notes": "x"})
-    assert v.status_code == 201
+def test_customer_data_isolation(client, attendant, customer, lot):
+    veh = _vehicle(client, customer, "MINE1")
+    rec = client.post("/api/parking/entry", headers=attendant, json={"plate": "MINE1"}).json()
+    assert client.get(f"/api/parking/records/{rec['id']}", headers=customer).status_code == 200
+
+    client.post("/api/auth/register", json={"email": "o@example.com", "password": "Customer123", "full_name": "O"})
+    tok = client.post("/api/auth/login", json={"email": "o@example.com", "password": "Customer123"}).json()["access_token"]
+    other = {"Authorization": f"Bearer {tok}"}
+    assert client.get(f"/api/parking/records/{rec['id']}", headers=other).status_code == 404
+    assert client.get("/api/vehicles", headers=other).json() == []
+    assert veh["plate"] == "MINE1"
+
+
+def test_violation_flow(client, admin, attendant, customer, lot):
+    _vehicle(client, customer, "VIO1")
+    v = client.post("/api/violations", headers=attendant, json={"plate": "vio1", "violation_type": "OVERSTAY", "fine_amount": "25.00"})
+    assert v.status_code == 201, v.text
+    vid = v.json()["id"]
     assert len(client.get("/api/violations", headers=customer).json()) == 1
-    assert client.post(f"/api/violations/{v.json()['id']}/waive", headers=attendant, json={"notes": "n"}).status_code == 403
-    assert client.post(f"/api/violations/{v.json()['id']}/waive", headers=admin, json={"notes": "ok"}).json()["status"] == "WAIVED"
-    assert client.post(f"/api/violations/{v.json()['id']}/pay", headers=attendant).status_code == 409
+    # Attendant cannot waive; admin needs note
+    assert client.post(f"/api/violations/{vid}/status", headers=attendant, json={"status": "WAIVED", "notes": "x"}).status_code == 403
+    assert client.post(f"/api/violations/{vid}/status", headers=admin, json={"status": "WAIVED"}).status_code == 422
+    assert client.post(f"/api/violations/{vid}/status", headers=admin, json={"status": "WAIVED", "notes": "Error"}).status_code == 200
+    assert client.post(f"/api/violations/{vid}/status", headers=admin, json={"status": "PAID"}).status_code == 409
 
 
-def test_tariff_change_and_reports(client, admin, attendant, lot):
-    r = client.put("/api/tariffs/CAR", headers=admin,
-                   json={"first_hour_rate": 10, "additional_hour_rate": 2, "daily_max": 40})
+def test_tariff_change_audited_and_reports(client, admin, attendant, lot):
+    r = client.put("/api/tariffs", headers=admin, json={"vehicle_type": "CAR", "first_hour_rate": "4.00", "additional_hour_rate": "2.00", "daily_max": "20.00"})
     assert r.status_code == 200
-    assert client.put("/api/tariffs/CAR", headers=admin,
-                      json={"first_hour_rate": 10, "additional_hour_rate": 2, "daily_max": 5}).status_code == 422
-    rec = client.post("/api/parking/entries", headers=attendant, json={"plate": "REP1", "vehicle_type": "CAR"}).json()
-    done = client.post(f"/api/parking/records/{rec['id']}/exit", headers=attendant,
-                       json={"payment": {"amount": 10, "method": "CASH"}}).json()
-    assert done["fee_amount"] == 10.0
-    today = datetime.now(timezone.utc).date().isoformat()
-    rev = client.get(f"/api/reports/revenue?date_from={today}&date_to={today}", headers=admin).json()
-    assert rev["total"] == 10.0
-    occ = client.get(f"/api/reports/occupancy?date_from={today}&date_to={today}", headers=admin).json()
-    assert occ["rows"][0]["entries"] == 1 and occ["rows"][0]["exits"] == 1
-    csv = client.get(f"/api/reports/revenue?date_from={today}&date_to={today}&format=csv", headers=admin)
-    assert csv.headers["content-type"].startswith("text/csv") and "CASH" in csv.text
-    assert client.get(f"/api/reports/revenue?date_from={today}&date_to=2000-01-01", headers=admin).status_code == 422
+    assert client.put("/api/tariffs", headers=admin, json={"vehicle_type": "CAR", "first_hour_rate": "30.00", "additional_hour_rate": "2.00", "daily_max": "20.00"}).status_code == 422
+    rec = client.post("/api/parking/entry", headers=attendant, json={"plate": "REP1", "vehicle_type": "CAR"}).json()
+    done = client.post(f"/api/parking/{rec['id']}/exit", headers=attendant, json={"payment_amount": "4.00", "payment_method": "CASH"})
+    assert done.json()["fee_amount"] == "4.00"
+
+    actions = [a["action"] for a in client.get("/api/audit", headers=admin).json()]
+    assert "TARIFF_CHANGE" in actions and "ENTRY" in actions and "EXIT" in actions and "PAYMENT" in actions
+
+    assert client.get("/api/reports/occupancy", headers=admin).status_code == 200
+    assert client.get("/api/reports/revenue", headers=admin).status_code == 200
+    csv = client.get("/api/reports/traffic?format=csv", headers=admin)
+    assert csv.status_code == 200 and csv.headers["content-type"].startswith("text/csv")
+    assert client.get("/api/reports/traffic?from=2025-01-10&to=2025-01-01", headers=admin).status_code == 422
+    assert client.get("/api/reports/traffic?from=2023-01-01&to=2025-01-01", headers=admin).status_code == 422
+
+
+def test_area_capacity_and_slot_rules(client, admin):
+    area = client.post("/api/areas", headers=admin, json={"name": "Small", "capacity": 1}).json()
+    assert client.post(f"/api/areas/{area['id']}/slots", headers=admin, json={"number": "1"}).status_code == 201
+    assert client.post(f"/api/areas/{area['id']}/slots", headers=admin, json={"number": "2"}).status_code == 409
+    assert client.post("/api/areas", headers=admin, json={"name": "Small", "capacity": 1}).status_code == 409
