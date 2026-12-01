@@ -71,3 +71,11 @@ Sources: specs.md, stories.md, unit-of-work.md, app-architecture.md, domain-enti
 | code/frontend/src/pages/customer/HistoryPage.jsx | US-17: View history, fees, payments, and violations (FR-6, FR-8, FR-9) |
 | code/README.md | US-14: Register and log in (FR-1) |
 | code/.gitignore | US-14: Register and log in (FR-1) |
+
+
+## Execution Progress
+- [x] **Step 1 — Foundation (backend)**: complete
+- [x] **Step 2 — Business logic and API (backend)**: complete
+- [x] **Step 3 — Frontend, docs**: complete
+
+All 57 mapped files were generated. Static checks (imports, cross-unit contracts, frontend-to-backend paths under `/api`, proxy port 8000) were done by reading the code. Compile, boot and runtime checks are deferred to Verify.
