@@ -1,0 +1,277 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-parking-space-management-0f406156",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-parking-space-management-0f406156&branch=master",
+  "analysis": {
+    "ce_task_id": "AaIxFLcAmwx79yIpwbAu",
+    "status": "SUCCESS",
+    "processing_seconds": 0.5,
+    "analysis_id": "05b48e20-2fdb-4031-a088-cbc8f32342bf",
+    "executed_at": "2026-12-01T10:09:32+0000"
+  },
+  "summary": {
+    "total_issues": 12,
+    "exported_issues": 12,
+    "by_severity": {
+      "MEDIUM": 12
+    },
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "0.0",
+    "duplicated_lines_density": "0.0",
+    "ncloc": "2919"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [
+    {
+      "path": "frontend/src/auth.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtnM5IqkvmPA-VZ",
+          "line": 19,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. A rejection handler that is not a function will be ignored.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/LoginPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtmM5IqkvmPA-VY",
+          "line": 64,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/RegisterPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtkM5IqkvmPA-VW",
+          "line": 46,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/ViolationsPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtlM5IqkvmPA-VX",
+          "line": 70,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/admin/AreasPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtiM5IqkvmPA-VS",
+          "line": 24,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaIxFLtiM5IqkvmPA-VT",
+          "line": 40,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        },
+        {
+          "key": "AaIxFLtiM5IqkvmPA-VU",
+          "line": 103,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/admin/TariffsPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtgM5IqkvmPA-VQ",
+          "line": 35,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/admin/UsersPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLthM5IqkvmPA-VR",
+          "line": 46,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/attendant/GatePage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtjM5IqkvmPA-VV",
+          "line": 56,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/customer/ReservationsPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtgM5IqkvmPA-VP",
+          "line": 81,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/pages/customer/VehiclesPage.jsx",
+      "issues": [
+        {
+          "key": "AaIxFLtTM5IqkvmPA-VO",
+          "line": 34,
+          "rule": "javascript:S9011",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Add an explicit \"type\" attribute to this button.",
+          "effort": "2min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "javascript:S9011": {
+      "name": "\"<button>\" elements should have a valid \"type\" attribute, explicitly set when associated with a \"<form>\"",
+      "language": "js",
+      "description": "[resources]\nDocumentation\n\n  MDN web docs - The <button> element -\n  type attribute\n\n  HTML Standard - The button element -\n  type\n\n  eslint-plugin-vue - Rule html-button-has-type\n\n  eslint-plugin-react - Rule button-has-type\n\n[root_cause]\nA <button> element without an explicit type attribute defaults to type=\"submit\" per the HTML Living\nStandard. When such a button is inside a <form>, clicking it can submit the form, even if that was not the developer\u2019s intent. This\nis especially error-prone for buttons meant to trigger something other than submission, such as clearing a field or closing a dialog: without an\nexplicit type, they can unexpectedly submit the enclosing form, potentially triggering an unwanted request or navigation.\n\nA <button> can also be associated with a <form> it is not nested in, by referencing the form\u2019s\nid through a form attribute; such a button is just as likely to trigger an unintended submission.\n\nThe HTML specification defines three valid type values for buttons: submit, reset, and button. A\n<button> with an invalid type value, e.g. type=\"action\", is always flagged, regardless of whether the\nbutton is inside a <form>: the value is not a mistake that only matters in some contexts, and if the button is ever moved into a\n<form> or reused there, it silently falls back to the same unintended submit behavior described above.\n\nSetting an explicit type on buttons inside a <form> or associated with one through a form attribute,\nand always using a valid value, removes this ambiguity and makes each button\u2019s purpose explicit regardless of the browser rendering it.\n\nThis rule does not raise an issue for a missing type only when the <button> is neither inside a\n<form> nor associated with one through a form attribute, since there is then no submission to trigger. In React:\n\nfunction Toolbar() {\n  return <button>Menu</button>; // Compliant: not inside a <form> and has no \"form\" attribute\n}\n\nIn a Vue template:\n\n<template>\n  <button>Menu</button> <!-- Compliant: not inside a <form> and has no \"form\" attribute -->\n</template>\n\nNoncompliant code example\n\nfunction SearchForm() {\n  return (\n    <form action=\"/search\">\n      <input type=\"text\" name=\"q\" />\n      <button>Search</button> // Noncompliant: defaults to type=\"submit\"\n      <button onClick={handleClear}>Clear</button> // Noncompliant: defaults to type=\"submit\"\n    </form>\n  );\n}\n\nCompliant solution\n\nfunction SearchForm() {\n  return (\n    <form action=\"/search\">\n      <input type=\"text\" name=\"q\" />\n      <button type=\"submit\">Search</button>\n      <button type=\"button\" onClick={handleClear}>Clear</button>\n    </form>\n  );\n}\n\nNoncompliant code example\n\n<template>\n  <button type=\"action\">Save</button> <!-- Noncompliant: \"action\" is not a valid type -->\n</template>\n\nCompliant solution\n\n<template>\n  <button type=\"submit\">Save</button>\n</template>\n\nNoncompliant code example\n\n<template>\n  <form id=\"search\" action=\"/search\"></form>\n  <button form=\"search\">Clear</button> <!-- Noncompliant: defaults to type=\"submit\" and submits the \"search\" form -->\n</template>\n\nCompliant solution\n\n<template>\n  <form id=\"search\" action=\"/search\"></form>\n  <button form=\"search\" type=\"button\">Clear</button>\n</template>"
+    },
+    "javascript:S9383": {
+      "name": "Promises should not be left unhandled",
+      "language": "js",
+      "description": "[resources]\nDocumentation\n\n  typescript-eslint - Rule no-floating-promises\n\n  eslint-plugin-promise - Rule catch-or-return\n\n  MDN web docs - Promise\n\n  MDN web docs - Using promises\n\n  MDN web docs - void operator\n\n  Node.js Documentation - Event: 'unhandledRejection'\n\nRelated rules\n\n  S6544 - Promises should not be misused\n\n[root_cause]\nA Promise represents the eventual result of an asynchronous operation. When a Promise is created but neither awaited, returned, nor given a\nrejection handler, it is said to be \"floating\": nothing in the code observes whether it eventually resolves or rejects.\n\nThis is a frequent source of bugs:\n\n  If the Promise rejects, nothing in the code reacts to the failure. The rejection escapes to the runtime\u2019s global handler instead of the error\n  handling around the call site, so recovery, retries, and user-facing messages never run.\n\n  Operations that were meant to happen in a specific order may instead run concurrently or out of order, because the code moved on before the\n  asynchronous operation completed. Code that depends on the result may then execute too early, using stale or default data.\n\n  An array of Promises, such as the result of a map() call, is just as easy to leave unhandled as a single Promise, and is a common\n  way to accidentally launch several operations without ever finding out if any of them failed.\n\nThis rule applies to Promise-valued statements. Promises used where another type is expected, such as in a conditional or a spread, are covered by\nS6544.\n\nWhat is the potential impact?\n\nAn unhandled rejection is not contained to the operation that failed. Since Node.js 15, the default --unhandled-rejections mode is throw, which\nraises the rejection as an uncaught exception and terminates the process unless an unhandledRejection hook is registered. A single\nunobserved background task can therefore take down a server that was otherwise healthy.\n\n[how_to_fix]\nMake sure every Promise-returning statement is handled in one of the following ways:\n\n  await it.\n\n  return it, so that the caller becomes responsible for handling it.\n\n  Attach a rejection handler with .catch(), or pass a rejection handler as the second argument to .then().\n\n  If you are dealing with several Promises at once, combine them with Promise.all(), Promise.allSettled(),\n  Promise.race(), or Promise.any() before handling the result, instead of leaving an array of Promises unhandled.\n\nIf a Promise\u2019s outcome genuinely does not matter and you want to make that explicit, use the void operator on the expression. This\ndocuments that the Promise is intentionally left unobserved. Note that this does not make rejections disappear: it only silences this rule, so it\nshould be reserved for Promises that you know cannot practically reject, or that are otherwise covered by a global unhandled-rejection handler.\n\nNoncompliant code example\n\nfunction sendMetrics(payload) {\n  fetch('/metrics', { method: 'POST', body: payload }); // Noncompliant: nothing handles a failed request\n}\n\nCompliant solution\n\nasync function sendMetrics(payload) {\n  await fetch('/metrics', { method: 'POST', body: payload });\n}\n\nNoncompliant code example\n\nfunction logAndForget() {\n  fetchLogs().then(logs => storeLogs(logs)); // Noncompliant: no rejection handler\n}\n\nCompliant solution\n\nfunction logAndForget() {\n  fetchLogs()\n    .then(logs => storeLogs(logs))\n    .catch(error => reportError(error));\n}\n\nNoncompliant code example\n\nfunction notifyAll(subscribers) {\n  subscribers.map(subscriber => subscriber.notify()); // Noncompliant: an array of unhandled Promises\n}\n\nCompliant solution\n\nasync function notifyAll(subscribers) {\n  await Promise.all(subscribers.map(subscriber => subscriber.notify()));\n}\n\nNoncompliant code example\n\nfunction onClick() {\n  trackEvent('button_clicked'); // Noncompliant: the Promise is left unhandled and is not marked as intentionally ignored\n}\n\nCompliant solution\n\nfunction onClick() {\n  // The analytics call is not expected to fail in a way that"
+    }
+  }
+}
