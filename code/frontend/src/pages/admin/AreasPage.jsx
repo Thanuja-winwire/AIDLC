@@ -21,7 +21,7 @@ export default function AreasPage() {
 
   const addArea = (e) => {
     e.preventDefault();
-    run(async () => {
+    void run(async () => {
       await api("/areas", { method: "POST", body: { ...form, capacity: Number(form.capacity) } });
       setForm({ name: "", location: "", capacity: 10 });
     }, "Area created.");
@@ -37,7 +37,7 @@ export default function AreasPage() {
         <Field label="Name"><input className="input" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
         <Field label="Location"><input className="input" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></Field>
         <Field label="Capacity"><input className="input" type="number" min="1" required value={form.capacity} onChange={(e) => setForm({ ...form, capacity: e.target.value })} /></Field>
-        <div className="flex items-end"><button className="btn-primary w-full"><Plus className="h-4 w-4" /> Add area</button></div>
+        <div className="flex items-end"><button type="submit" className="btn-primary w-full"><Plus className="h-4 w-4" /> Add area</button></div>
       </form>
 
       {loading && !areas ? <Spinner /> : (
@@ -51,8 +51,8 @@ export default function AreasPage() {
             { key: "is_active", label: "Status", render: (a) => <Badge tone={a.is_active ? "green" : "slate"}>{a.is_active ? "Active" : "Inactive"}</Badge> },
             { key: "act", label: "", render: (a) => (
               <div className="flex gap-2">
-                <button className="btn-secondary !py-1" onClick={() => setSelected(a)}>Slots</button>
-                <button className="btn-secondary !py-1" onClick={() => run(() => api(`/areas/${a.id}`, { method: "PATCH", body: { is_active: !a.is_active } }), "Area updated.")}>
+                <button type="button" className="btn-secondary !py-1" onClick={() => setSelected(a)}>Slots</button>
+                <button type="button" className="btn-secondary !py-1" onClick={() => run(() => api(`/areas/${a.id}`, { method: "PATCH", body: { is_active: !a.is_active } }), "Area updated.")}>
                   {a.is_active ? "Deactivate" : "Activate"}
                 </button>
               </div>
@@ -100,7 +100,7 @@ function SlotsPanel({ area, onMsg }) {
             {VEHICLE_TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </Field>
-        <button className="btn-primary"><Plus className="h-4 w-4" /> Add slot</button>
+        <button type="submit" className="btn-primary"><Plus className="h-4 w-4" /> Add slot</button>
       </form>
       {loading && !slots ? <Spinner /> : (
         <Table
@@ -111,8 +111,8 @@ function SlotsPanel({ area, onMsg }) {
             { key: "vehicle_type", label: "Type" },
             { key: "status", label: "Status", render: (s) => <Badge>{s.status}</Badge> },
             { key: "act", label: "", render: (s) => s.status === "OUT_OF_SERVICE"
-              ? <button className="btn-secondary !py-1" onClick={() => patch(s.id, { status: "AVAILABLE" })}>Return to service</button>
-              : <button className="btn-secondary !py-1" disabled={s.status === "OCCUPIED"} onClick={() => patch(s.id, { status: "OUT_OF_SERVICE" })}>Take out of service</button> },
+              ? <button type="button" className="btn-secondary !py-1" onClick={() => patch(s.id, { status: "AVAILABLE" })}>Return to service</button>
+              : <button type="button" className="btn-secondary !py-1" disabled={s.status === "OCCUPIED"} onClick={() => patch(s.id, { status: "OUT_OF_SERVICE" })}>Take out of service</button> },
           ]}
         />
       )}
