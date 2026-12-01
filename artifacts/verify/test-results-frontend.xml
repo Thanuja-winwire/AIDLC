@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="3" failures="0" errors="0" time="0.369">
+    <testsuite name="src/lib/format.test.ts" timestamp="2026-12-01T05:48:39.601Z" hostname="runnervm3lb7s" tests="3" failures="0" errors="0" skipped="0" time="0.002">
+        <testcase classname="src/lib/format.test.ts" name="format helpers &gt; shows time left in sensible units" time="0.001">
+        </testcase>
+        <testcase classname="src/lib/format.test.ts" name="format helpers &gt; formats quantities and labels" time="0.001">
+        </testcase>
+        <testcase classname="src/lib/format.test.ts" name="format helpers &gt; round-trips local datetime input" time="0">
+        </testcase>
+    </testsuite>
+</testsuites>
