@@ -43,7 +43,7 @@ export default function UsersPage() {
             <option>ATTENDANT</option><option>ADMIN</option><option>CUSTOMER</option>
           </select>
         </Field>
-        <div className="flex items-end"><button className="btn-primary w-full"><UserPlus className="h-4 w-4" /> Create</button></div>
+        <div className="flex items-end"><button type="submit" className="btn-primary w-full"><UserPlus className="h-4 w-4" /> Create</button></div>
       </form>
       {loading && !users ? <Spinner /> : (
         <Table
@@ -54,7 +54,7 @@ export default function UsersPage() {
             { key: "email", label: "Email" },
             { key: "role", label: "Role", render: (u) => <Badge tone="blue">{u.role}</Badge> },
             { key: "is_active", label: "Status", render: (u) => <Badge tone={u.is_active ? "green" : "slate"}>{u.is_active ? "Active" : "Inactive"}</Badge> },
-            { key: "act", label: "", render: (u) => <button className="btn-secondary !py-1" onClick={() => toggle(u)}>{u.is_active ? "Deactivate" : "Activate"}</button> },
+            { key: "act", label: "", render: (u) => <button type="button" className="btn-secondary !py-1" onClick={() => toggle(u)}>{u.is_active ? "Deactivate" : "Activate"}</button> },
           ]}
         />
       )}
