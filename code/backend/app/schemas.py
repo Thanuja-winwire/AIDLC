@@ -1,286 +1,304 @@
-from datetime import date, datetime, timezone
+import re
+from datetime import datetime
 from decimal import Decimal
-from typing import Annotated, Literal, Optional
+from typing import Annotated
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PlainSerializer, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
-from .security import validate_password
+from .models import (
+    PaymentMethod,
+    RecordStatus,
+    ReservationStatus,
+    Role,
+    SlotStatus,
+    ViolationStatus,
+    ViolationType,
+    VehicleType,
+)
 
-VehicleType = Literal["CAR", "MOTORCYCLE", "TRUCK"]
-RoleName = Literal["ADMIN", "ATTENDANT", "CUSTOMER"]
-PayMethod = Literal["CASH", "CARD", "OTHER"]
-ViolationType = Literal["OVERSTAY", "WRONG_SLOT", "NO_RESERVATION", "OTHER"]
-EMAIL_RE = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-
-
-def _to_naive_utc(v):
-    if v is None:
-        return v
-    if isinstance(v, str):
-        v = datetime.fromisoformat(v.replace("Z", "+00:00"))
-    if isinstance(v, datetime) and v.tzinfo is not None:
-        v = v.astimezone(timezone.utc).replace(tzinfo=None)
-    return v
+Money = Annotated[Decimal, Field(ge=0, max_digits=10, decimal_places=2)]
+PositiveMoney = Annotated[Decimal, Field(gt=0, max_digits=10, decimal_places=2)]
 
 
-UTCDateTime = Annotated[
-    datetime, BeforeValidator(_to_naive_utc),
-    PlainSerializer(lambda v: v.isoformat() + "Z", return_type=str, when_used="json")]
-Money = Annotated[
-    Decimal, Field(max_digits=10, decimal_places=2),
-    PlainSerializer(lambda v: float(v), return_type=float, when_used="json")]
+def normalize_plate(value: str) -> str:
+    return re.sub(r"[\s\-]", "", value).upper()
+
+
+def validate_password_strength(value: str) -> str:
+    """BR-4: min 8 chars, at least one letter and one digit."""
+    if len(value) < 8 or len(value) > 128:
+        raise ValueError("Password must be 8-128 characters")
+    if not re.search(r"[A-Za-z]", value) or not re.search(r"\d", value):
+        raise ValueError("Password must contain a letter and a digit")
+    return value
 
 
 class ORM(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ---- auth / users
+# ---- Auth / users ----
 class RegisterIn(BaseModel):
-    email: str = Field(max_length=254, pattern=EMAIL_RE)
+    email: EmailStr
     password: str
     full_name: str = Field(min_length=1, max_length=120)
 
-    @field_validator("email")
-    @classmethod
-    def _email(cls, v):
-        return v.strip().lower()
-
-    @field_validator("password")
-    @classmethod
-    def _pw(cls, v):
-        return validate_password(v)
+    _pw = field_validator("password")(validate_password_strength)
 
 
 class LoginIn(BaseModel):
-    email: str = Field(max_length=254)
-    password: str = Field(max_length=200)
+    email: EmailStr
+    password: str = Field(max_length=128)
 
 
-class UserCreate(RegisterIn):
-    role: RoleName
-
-
-class UserUpdate(BaseModel):
-    full_name: Optional[str] = Field(default=None, min_length=1, max_length=120)
-    role: Optional[RoleName] = None
-    is_active: Optional[bool] = None
-    password: Optional[str] = None
-
-    @field_validator("password")
-    @classmethod
-    def _pw(cls, v):
-        return validate_password(v) if v is not None else v
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    user: "UserOut"
 
 
 class UserOut(ORM):
     id: int
     email: str
     full_name: str
-    role: str
+    role: Role
     is_active: bool
 
 
-class TokenOut(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-    user: UserOut
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+    full_name: str = Field(min_length=1, max_length=120)
+    role: Role
+
+    _pw = field_validator("password")(validate_password_strength)
 
 
-# ---- areas / slots
-class AreaIn(BaseModel):
+class UserUpdate(BaseModel):
+    full_name: str | None = Field(default=None, min_length=1, max_length=120)
+    role: Role | None = None
+    is_active: bool | None = None
+
+
+TokenOut.model_rebuild()
+
+
+# ---- Areas / slots ----
+class AreaCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     location: str = Field(default="", max_length=200)
     capacity: int = Field(ge=1, le=100000)
-    supported_vehicle_types: list[VehicleType] = Field(min_length=1)
+    supported_vehicle_types: list[VehicleType] = Field(
+        default_factory=lambda: list(VehicleType), min_length=1
+    )
 
 
 class AreaUpdate(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    location: Optional[str] = Field(default=None, max_length=200)
-    capacity: Optional[int] = Field(default=None, ge=1, le=100000)
-    supported_vehicle_types: Optional[list[VehicleType]] = Field(default=None, min_length=1)
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    location: str | None = Field(default=None, max_length=200)
+    capacity: int | None = Field(default=None, ge=1, le=100000)
+    supported_vehicle_types: list[VehicleType] | None = Field(default=None, min_length=1)
+    is_active: bool | None = None
 
 
-class AreaOut(BaseModel):
+class AreaOut(ORM):
     id: int
     name: str
     location: str
     capacity: int
     supported_vehicle_types: list[str]
     is_active: bool
-    slot_count: int
 
 
-class SlotIn(BaseModel):
+class SlotCreate(BaseModel):
     number: str = Field(min_length=1, max_length=20)
-    vehicle_type: VehicleType
+    vehicle_type: VehicleType = VehicleType.CAR
 
 
 class SlotUpdate(BaseModel):
-    number: Optional[str] = Field(default=None, min_length=1, max_length=20)
-    vehicle_type: Optional[VehicleType] = None
-    status: Optional[Literal["AVAILABLE", "OUT_OF_SERVICE"]] = None
+    number: str | None = Field(default=None, min_length=1, max_length=20)
+    vehicle_type: VehicleType | None = None
+    status: SlotStatus | None = None
+    is_active: bool | None = None
 
 
-class SlotOut(BaseModel):
+class SlotOut(ORM):
     id: int
     area_id: int
-    area_name: str
     number: str
-    vehicle_type: str
-    status: str
+    vehicle_type: VehicleType
+    status: SlotStatus
+    is_active: bool
 
 
-# ---- vehicles
-class VehicleIn(BaseModel):
+class AreaAvailability(BaseModel):
+    area_id: int
+    area_name: str
+    total: int
+    available: int
+    occupied: int
+    reserved: int
+    out_of_service: int
+    by_vehicle_type: dict[str, int]  # available slots per vehicle type
+
+
+# ---- Vehicles ----
+class VehicleCreate(BaseModel):
     plate: str = Field(min_length=2, max_length=20)
     vehicle_type: VehicleType
     make: str = Field(default="", max_length=60)
     model: str = Field(default="", max_length=60)
 
+    @field_validator("plate")
+    @classmethod
+    def _plate(cls, v: str) -> str:
+        v = normalize_plate(v)
+        if not re.fullmatch(r"[A-Z0-9]{2,15}", v):
+            raise ValueError("Plate must be letters/digits only")
+        return v
+
 
 class VehicleOut(ORM):
     id: int
     plate: str
-    vehicle_type: str
+    vehicle_type: VehicleType
     make: str
     model: str
-    owner_id: Optional[int]
+    owner_id: int | None
     is_walk_in: bool
 
 
-# ---- reservations
-class ReservationIn(BaseModel):
+# ---- Reservations ----
+class ReservationCreate(BaseModel):
     vehicle_id: int
     slot_id: int
-    start_time: UTCDateTime
-    end_time: UTCDateTime
+    start_time: datetime
+    end_time: datetime
 
 
-class ReservationOut(BaseModel):
+class ReservationOut(ORM):
     id: int
     customer_id: int
     vehicle_id: int
-    plate: str
     slot_id: int
-    slot_number: str
-    area_name: str
-    start_time: UTCDateTime
-    end_time: UTCDateTime
-    status: str
+    start_time: datetime
+    end_time: datetime
+    status: ReservationStatus
 
 
-# ---- parking
+# ---- Parking ----
 class EntryIn(BaseModel):
     plate: str = Field(min_length=2, max_length=20)
-    vehicle_type: Optional[VehicleType] = None
-    slot_id: Optional[int] = None
-    reservation_id: Optional[int] = None
+    vehicle_type: VehicleType | None = None
+    slot_id: int | None = None
+    reservation_id: int | None = None
 
-
-class PaymentIn(BaseModel):
-    amount: Money = Field(gt=0)
-    method: PayMethod
-    reference: str = Field(default="", max_length=100)
+    @field_validator("plate")
+    @classmethod
+    def _plate(cls, v: str) -> str:
+        return normalize_plate(v)
 
 
 class ExitIn(BaseModel):
     confirm_unpaid: bool = False
-    payment: Optional[PaymentIn] = None
+    payment_amount: PositiveMoney | None = None
+    payment_method: PaymentMethod | None = None
+    reference: str = Field(default="", max_length=80)
+
+
+class PaymentIn(BaseModel):
+    amount: PositiveMoney
+    method: PaymentMethod
+    reference: str = Field(default="", max_length=80)
 
 
 class PaymentOut(ORM):
     id: int
-    amount: Money
-    method: str
+    parking_record_id: int
+    amount: Decimal
+    method: PaymentMethod
     reference: str
-    paid_at: UTCDateTime
+    paid_at: datetime
 
 
-class RecordOut(BaseModel):
+class RecordOut(ORM):
     id: int
     vehicle_id: int
     plate: str
-    vehicle_type: str
     slot_id: int
     slot_number: str
-    area_name: str
-    reservation_id: Optional[int]
-    entry_time: UTCDateTime
-    exit_time: Optional[UTCDateTime]
-    fee_amount: Optional[Money]
-    amount_paid: Money
-    balance: Optional[Money]
-    status: str
-    payments: list[PaymentOut] = []
+    reservation_id: int | None
+    entry_time: datetime
+    exit_time: datetime | None
+    fee_amount: Decimal | None
+    amount_paid: Decimal
+    balance: Decimal
+    status: RecordStatus
 
 
-class FeePreviewOut(BaseModel):
-    record_id: int
-    hours_billed: int
-    fee_amount: Money
-
-
-# ---- tariffs
+# ---- Tariffs ----
 class TariffIn(BaseModel):
-    first_hour_rate: Money = Field(ge=0)
-    additional_hour_rate: Money = Field(ge=0)
-    daily_max: Money = Field(ge=0)
+    vehicle_type: VehicleType
+    first_hour_rate: Money
+    additional_hour_rate: Money
+    daily_max: Money
+
+    @field_validator("daily_max")
+    @classmethod
+    def _max(cls, v, info):
+        first = info.data.get("first_hour_rate")
+        if first is not None and v < first:
+            raise ValueError("daily_max must be >= first_hour_rate")
+        return v
 
 
 class TariffOut(ORM):
     id: int
-    vehicle_type: str
-    first_hour_rate: Money
-    additional_hour_rate: Money
-    daily_max: Money
+    vehicle_type: VehicleType
+    first_hour_rate: Decimal
+    additional_hour_rate: Decimal
+    daily_max: Decimal
     is_active: bool
-    effective_from: UTCDateTime
+    effective_from: datetime
 
 
-# ---- violations
-class ViolationIn(BaseModel):
+# ---- Violations ----
+class ViolationCreate(BaseModel):
     plate: str = Field(min_length=2, max_length=20)
-    vehicle_type: Optional[VehicleType] = None
+    parking_record_id: int | None = None
     violation_type: ViolationType
-    notes: str = Field(default="", max_length=500)
-    fine_amount: Money = Field(ge=0)
-    parking_record_id: Optional[int] = None
+    notes: str = Field(default="", max_length=1000)
+    fine_amount: Money
+
+    @field_validator("plate")
+    @classmethod
+    def _plate(cls, v: str) -> str:
+        return normalize_plate(v)
 
 
-class WaiveIn(BaseModel):
-    notes: str = Field(min_length=1, max_length=500)
+class ViolationStatusIn(BaseModel):
+    status: ViolationStatus
+    notes: str = Field(default="", max_length=1000)
 
 
-class ViolationOut(BaseModel):
+class ViolationOut(ORM):
     id: int
     vehicle_id: int
     plate: str
-    parking_record_id: Optional[int]
-    violation_type: str
+    parking_record_id: int | None
+    violation_type: ViolationType
     notes: str
-    fine_amount: Money
-    status: str
-    issued_by: int
-    resolved_by: Optional[int]
-    resolved_at: Optional[UTCDateTime]
-    created_at: UTCDateTime
+    fine_amount: Decimal
+    status: ViolationStatus
+    created_at: datetime
 
 
-# ---- audit
-class AuditOut(BaseModel):
+# ---- Audit ----
+class AuditOut(ORM):
     id: int
-    actor_id: Optional[int]
-    actor_email: Optional[str]
+    actor_id: int | None
     action: str
     entity_type: str
-    entity_id: Optional[int]
+    entity_id: int | None
     details: str
-    timestamp: UTCDateTime
-
-
-class DateRange(BaseModel):
-    date_from: date
-    date_to: date
+    timestamp: datetime
