@@ -1,24 +1,30 @@
-import os
-import secrets
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings:
-    """Runtime configuration read from environment variables."""
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    def __init__(self) -> None:
-        self.database_url = os.getenv("DATABASE_URL", "sqlite:///./parking.db")
-        key = os.getenv("SECRET_KEY")
-        if not key:
-            key = secrets.token_urlsafe(48)
-            print("WARNING: SECRET_KEY not set; generated a temporary key (tokens reset on restart).")
-        self.secret_key = key
-        self.token_minutes = int(os.getenv("TOKEN_MINUTES", "60"))
-        self.admin_email = os.getenv("ADMIN_EMAIL", "admin@example.com").strip().lower()
-        self.admin_password = os.getenv("ADMIN_PASSWORD", "")
-        self.cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
-        self.login_rate_limit = int(os.getenv("LOGIN_RATE_LIMIT", "20"))
-        self.max_failed_logins = 5
-        self.lockout_minutes = 15
+    database_url: str = "sqlite:///./parking.db"
+    jwt_secret: str = "dev-only-secret-change-me-please-0123456789"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 60
+    admin_email: str = "admin@example.com"
+    admin_password: str = "ChangeMe123"
+    cors_origins: str = "http://localhost:5173"
+    login_max_failures: int = 5
+    login_lock_minutes: int = 15
+    login_rate_limit_per_minute: int = 20
+    # Reservation rules (BR-12, BR-15)
+    reservation_max_hours: int = 24
+    reservation_grace_minutes: int = 30
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
 
-settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
