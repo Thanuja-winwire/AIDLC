@@ -50,8 +50,8 @@ export default function ViolationsPage() {
   if (staff) {
     columns.push({ key: "act", label: "", render: (v) => v.status === "OPEN" && (
       <div className="flex gap-2">
-        <button className="btn-secondary !py-1" onClick={() => resolve(v, "PAID")}>Mark paid</button>
-        {isAdmin && <button className="btn-secondary !py-1" onClick={() => resolve(v, "WAIVED")}>Waive</button>}
+        <button type="button" className="btn-secondary !py-1" onClick={() => resolve(v, "PAID")}>Mark paid</button>
+        {isAdmin && <button type="button" className="btn-secondary !py-1" onClick={() => resolve(v, "WAIVED")}>Waive</button>}
       </div>
     ) });
   }
@@ -67,7 +67,7 @@ export default function ViolationsPage() {
           <Field label="Type"><select className="input" value={form.violation_type} onChange={set("violation_type")}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field>
           <Field label="Fine"><input className="input" type="number" min="0" step="0.01" required value={form.fine_amount} onChange={set("fine_amount")} /></Field>
           <Field label="Notes"><input className="input" maxLength={1000} value={form.notes} onChange={set("notes")} /></Field>
-          <div className="flex items-end"><button className="btn-primary w-full">Issue</button></div>
+          <div className="flex items-end"><button type="submit" className="btn-primary w-full">Issue</button></div>
         </form>
       )}
       {loading && !rows ? <Spinner /> : <Table rows={rows || []} columns={columns} empty={{ title: "No violations", hint: staff ? "Issued violations will appear here." : "Your vehicles have no violations." }} />}
