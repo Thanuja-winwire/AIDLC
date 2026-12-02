@@ -24,7 +24,7 @@ export default function Sessions() {
     setActionError(null)
     try {
       await api.recordExit(s.id)
-      list.reload()
+      void list.reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -84,8 +84,8 @@ export default function Sessions() {
           </Table>
         )}
       </Card>
-      {entry && <EntryForm onClose={() => setEntry(false)} onDone={() => { setEntry(false); list.reload() }} />}
-      {paying && <PayForm session={paying} onClose={() => setPaying(null)} onDone={() => { setPaying(null); list.reload() }} />}
+      {entry && <EntryForm onClose={() => setEntry(false)} onDone={() => { setEntry(false); void list.reload() }} />}
+      {paying && <PayForm session={paying} onClose={() => setPaying(null)} onDone={() => { setPaying(null); void list.reload() }} />}
     </div>
   )
 }
