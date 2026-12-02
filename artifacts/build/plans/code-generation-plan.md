@@ -7,7 +7,7 @@
 
 ## Steps
 - [x] **Step 1 — Backend foundation**: requirements, config, database, models, schemas, security (hashing, JWT, current-user, admin guard, scope helper), seed (admin and default stages), app factory (`main.py`), `.env.example`, test fixtures (`conftest.py`).
-- [ ] **Step 2 — Backend business logic and API**: services and routers for auth/users, customers, leads, pipeline, reminders and notifications, interactions, reports (summary, breakdown, CSV), dashboard; API tests for each, including access control.
+- [x] **Step 2 — Backend business logic and API**: services and routers for auth/users, customers, leads, pipeline, reminders and notifications, interactions, reports (summary, breakdown, CSV), dashboard; API tests for each, including access control.
 - [ ] **Step 3 — Frontend**: Vite + React + Tailwind setup, API client, auth context and login, layout, UI primitives, feature pages (dashboard, customers, leads, pipeline board, stage admin, reminders, notification bell, timeline, reports, users) and UI tests. Built to the Enterprise UI Baseline (type scale, colour system, loading/empty/error states, responsive layout, `data-testid` on interactive elements).
 - [ ] **Step 4 — Documentation**: `README.md` (Setup, Run, Test), `.gitignore`, unit docs summary under `artifacts/build/crm-app/docs/`.
 
