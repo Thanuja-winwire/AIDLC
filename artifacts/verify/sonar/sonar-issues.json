@@ -1,0 +1,178 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-git-test-c51dc110",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-git-test-c51dc110&branch=master",
+  "analysis": {
+    "ce_task_id": "AaI1bXXKOP4aP714TZvI",
+    "status": "SUCCESS",
+    "processing_seconds": 0.5,
+    "analysis_id": "51c2e4d3-8670-4b91-b031-bbb728793c30",
+    "executed_at": "2026-12-02T06:24:57+0000",
+    "warnings": [
+      "Shallow clone detected during the analysis. Some files will miss SCM information. This will affect features like auto-assignment of issues. Please configure your build to disable shallow clone."
+    ]
+  },
+  "summary": {
+    "total_issues": 6,
+    "exported_issues": 6,
+    "truncated": false,
+    "total_effort_minutes": 30,
+    "total_effort": "30min",
+    "by_severity": {
+      "HIGH": 5,
+      "MEDIUM": 1
+    },
+    "must_fix": 5,
+    "verdict": "FAIL",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "65.3",
+    "duplicated_lines_density": "0.0",
+    "ncloc": "3231"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [
+    {
+      "path": "backend/app/schemas.py",
+      "issues": [
+        {
+          "key": "AaI1bXmDeDTtaOHy9yRG",
+          "line": 162,
+          "rule": "python:S8396",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "HIGH"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Add an explicit default value to this optional field.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI1bXmDeDTtaOHy9yRH",
+          "line": 164,
+          "rule": "python:S8396",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "HIGH"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Add an explicit default value to this optional field.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI1bXmDeDTtaOHy9yRI",
+          "line": 165,
+          "rule": "python:S8396",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "HIGH"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Add an explicit default value to this optional field.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI1bXmDeDTtaOHy9yRJ",
+          "line": 177,
+          "rule": "python:S8396",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "HIGH"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Add an explicit default value to this optional field.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI1bXmDeDTtaOHy9yRK",
+          "line": 178,
+          "rule": "python:S8396",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "HIGH"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Add an explicit default value to this optional field.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/components/ui.tsx",
+      "issues": [
+        {
+          "key": "AaI1bXmTeDTtaOHy9yRL",
+          "line": 128,
+          "rule": "typescript:S6848",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "LOW"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+          "effort": "5min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "python:S8396": {
+      "name": "Optional Pydantic fields should have explicit default values",
+      "language": "py",
+      "description": "[root_cause]\nIn Pydantic models, there is a common misconception about what Optional[Type] means. Many developers assume that marking a field as\nOptional[Type] makes it optional during validation, but this is not the case.\n\nThe Optional[Type] type hint only indicates that a field can accept either a value of Type or None. It does\nnot affect whether the field is required during validation. Without an explicit default value, Pydantic will still raise a validation error if the\nfield is missing from the input data.\n\nTo make a field truly optional (meaning it doesn\u2019t need to be provided during validation), you must assign a default value. This is typically\nNone for optional fields, but can be any appropriate default value.\n\nA particularly problematic pattern is using Field(\u2026\u200b) with Optional[Type]. The ellipsis (\u2026\u200b) is Pydantic\u2019s\nway of explicitly marking a field as required. This creates a direct contradiction: the type hint says the field can be None, but\nField(\u2026\u200b) says it must be provided.\n\nThis mismatch between developer intent and actual behavior leads to unexpected validation errors in production, confusing API consumers who receive\n\"field required\" errors for fields they reasonably expected to be optional based on the type hints.\n\nExceptions\n\nFields typed as Type | None, None | Type, or Union[Type, None] are compliant, with or without a default\nvalue.\n\nThese annotations are explicit nullable type declarations and do not imply that the field may be omitted from input data.\n\nWhat is the potential impact?\n\nWhen Optional[\u2026\u200b] fields lack explicit default values, the application may reject requests where users omit fields they believe to be\noptional. This leads to:\n\n  Poor user experience with confusing \"field required\" validation errors\n\n  API contract violations where the schema suggests fields are optional but validation requires them\n\n  Increased support burden as users struggle to understand why optional fields are being rejected\n\n  Potential data quality issues if developers work around the problem by sending placeholder values instead of omitting fields\n\n[introduction]\nThis is an issue when a Pydantic model field uses Optional[Type] without providing an explicit default value, or when using\nField(\u2026\u200b) with Optional[Type] and the ellipsis operator.\n\n[how_to_fix]\nAdd an explicit default value (typically None) to fields with Optional type hints. This makes the field truly optional\nduring validation while maintaining the type safety that allows None values.\n\nFor Optional[\u2026\u200b] fields, avoid the ellipsis form (Field(\u2026\u200b)) and provide an explicit default instead.\n\nNoncompliant code example\n\nfrom typing import Optional\nfrom pydantic import BaseModel, Field\n\nclass TwitterAccount(BaseModel):\n    username: str\n    followers: int\n\nclass UserRead(BaseModel):\n    name: str\n    twitter_account: Optional[TwitterAccount]  # Noncompliant\n\nCompliant solution\n\nfrom typing import Optional, Union\nfrom pydantic import BaseModel, Field\n\nclass TwitterAccount(BaseModel):\n    username: str\n    followers: int\n\nclass UserRead(BaseModel):\n    name: str\n    twitter_account: Optional[TwitterAccount] = None\n\n[resources]\nDocumentation\n\n  Pydantic - Required fields - Official Pydantic documentation\n  explaining required vs optional fields\n\n  Pydantic - Field function - Documentation on using the Field() function for field\n  customization\n\n  Python typing - Optional - Python\u2019s typing module documentation for\n  Optional type hints"
+    },
+    "typescript:S6848": {
+      "name": "Non-interactive DOM elements should not have an interactive handler",
+      "language": "ts",
+      "description": "[how_to_fix]\nThe simplest and most recommended way is to replace the non-interactive elements with interactive ones. If for some reason you can\u2019t replace the\nnon-interactive element, you can add an interactive role attribute to it and manually manage its keyboard event handlers and focus.\nCommon interactive roles include button, link, checkbox, menuitem, menuitemcheckbox,\nmenuitemradio, option, radio, searchbox, switch, and textbox.\n\nNoncompliant code example\n\n<div onClick={() => {}} />; // Noncompliant\n\nCompliant solution\n\n<div onClick={() => {}} role=\"button\" />;\n\n[root_cause]\nNon-interactive DOM elements are HTML elements that are not designed to be interacted with by the user, for instance <div>,\n<span>, and <footer>, etc. They are typically used to structure content and do not have built-in interactivity\nor keyboard accessibility.\n\nInteractive handlers, on the other hand, are event handlers that respond to user interactions. These include handlers like onClick,\nonKeyDown, onMouseUp, and more. When these handlers are added to an HTML element, they make the element respond to the\nspecified user interaction.\n\nWhen non-interactive elements have interactive handlers, it can lead to several problems:\n\n  Unexpected behavior: Non-interactive elements are not designed to be interactive, so adding interactive handlers can cause unexpected behavior.\n  For example, non-interactive elements do not naturally receive keyboard focus, so keyboard users might not be able to activate the handler.\n\n  Confusing for assistive technologies: Assistive technologies might not announce non-interactive elements with interactive handlers correctly.\n  This can make it difficult for users to understand how to interact with the content.\n\n  Violation of HTML standards: Using interactive handlers on non-interactive elements can be seen as a misuse of HTML, as it goes against the\n  intended use of these elements.\n\nBy enforcing that interactive handlers are only used on interactive elements, this rule helps create a more predictable and user-friendly\nexperience for all users, and ensures that web content adheres to accessibility standards and best practices.\n\n[resources]\nDocumentation\n\n  eslint-plugin-jsx-a11y - Rule no-static-element-interactions\n\n  W3C - WCAG 2.2 - 4.1.2 Name, Role, Value\n\n  W3C - ARIA4: Using a WAI-ARIA role to expose the role of a user interface\n  component\n\n  MDN web docs - WAI-ARIA Roles"
+    }
+  }
+}
