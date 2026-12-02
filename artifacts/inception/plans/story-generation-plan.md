@@ -64,3 +64,10 @@ C) Other (please describe after [Answer]: tag below)
 - [ ] Step 3: Generate stories.md with `### US-<n>: <title> (<FR ids>)` headings, persona field, INVEST-compliant stories
 - [ ] Step 4: Add acceptance criteria in the chosen format to each story
 - [ ] Step 5: Map personas to stories and verify every functional requirement is covered
+
+## Execution Progress
+- [x] Step 1: Apply approved breakdown approach and granularity
+- [x] Step 2: Generate personas.md
+- [x] Step 3: Generate stories.md
+- [x] Step 4: Add Given/When/Then acceptance criteria
+- [x] Step 5: Map personas to stories and verify FR coverage
