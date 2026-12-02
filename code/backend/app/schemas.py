@@ -159,10 +159,10 @@ class SessionOut(BaseModel):
     slot_id: int
     slot_number: str
     area_id: int
-    reservation_id: Optional[int]
+    reservation_id: Optional[int] = None
     entry_time: datetime
-    exit_time: Optional[datetime]
-    fee_amount: Optional[Decimal]
+    exit_time: Optional[datetime] = None
+    fee_amount: Optional[Decimal] = None
     payment_status: PaymentStatus
     outstanding: Decimal = Decimal("0.00")
 
@@ -174,8 +174,8 @@ class PaymentCreate(BaseModel):
 
 class PaymentOut(ORMModel):
     id: int
-    session_id: Optional[int]
-    violation_id: Optional[int]
+    session_id: Optional[int] = None
+    violation_id: Optional[int] = None
     amount: Decimal
     method: PaymentMethod
     paid_at: datetime
