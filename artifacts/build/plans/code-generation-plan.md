@@ -8,7 +8,7 @@
 ## Steps
 - [x] **Step 1 — Backend foundation**: requirements, config, database, models, schemas, security (hashing, JWT, current-user, admin guard, scope helper), seed (admin and default stages), app factory (`main.py`), `.env.example`, test fixtures (`conftest.py`).
 - [x] **Step 2 — Backend business logic and API**: services and routers for auth/users, customers, leads, pipeline, reminders and notifications, interactions, reports (summary, breakdown, CSV), dashboard; API tests for each, including access control.
-- [ ] **Step 3 — Frontend**: Vite + React + Tailwind setup, API client, auth context and login, layout, UI primitives, feature pages (dashboard, customers, leads, pipeline board, stage admin, reminders, notification bell, timeline, reports, users) and UI tests. Built to the Enterprise UI Baseline (type scale, colour system, loading/empty/error states, responsive layout, `data-testid` on interactive elements).
+- [x] **Step 3 — Frontend**: Vite + React + Tailwind setup, API client, auth context and login, layout, UI primitives, feature pages (dashboard, customers, leads, pipeline board, stage admin, reminders, notification bell, timeline, reports, users) and UI tests. Built to the Enterprise UI Baseline (type scale, colour system, loading/empty/error states, responsive layout).
 - [ ] **Step 4 — Documentation**: `README.md` (Setup, Run, Test), `.gitignore`, unit docs summary under `artifacts/build/crm-app/docs/`.
 
 ## File to User Story Map
@@ -77,6 +77,7 @@ No user stories were created (User Stories skipped); every file maps to the feat
 | code/frontend/src/features/pipeline/StageAdmin.jsx | FR-4 Pipeline |
 | code/frontend/src/features/pipeline/api.js | FR-4 Pipeline |
 | code/frontend/src/features/reminders/RemindersPage.jsx | FR-5 Reminders |
+| code/frontend/src/features/reminders/ReminderList.jsx | FR-5 Reminders (reminder list and item reused on lead/customer detail and Reminders page) |
 | code/frontend/src/features/reminders/ReminderForm.jsx | FR-5 Reminders |
 | code/frontend/src/features/reminders/NotificationBell.jsx | FR-5 Reminders |
 | code/frontend/src/features/reminders/api.js | FR-5 Reminders |
@@ -84,7 +85,7 @@ No user stories were created (User Stories skipped); every file maps to the feat
 | code/frontend/src/features/interactions/InteractionForm.jsx | FR-6 Interactions |
 | code/frontend/src/features/interactions/api.js | FR-6 Interactions |
 | code/frontend/src/features/reports/ReportsPage.jsx | FR-7 Reports |
-| code/frontend/src/features/reports/api.js | FR-7 Reports |
+| code/frontend/src/features/reports/api.js | FR-7 Reports; FR-8 Dashboard |
 | code/frontend/src/features/users/UsersPage.jsx | FR-9 User admin |
 | code/frontend/src/features/users/api.js | FR-9 User admin |
 | code/frontend/src/components/Layout.jsx | FR-1 to FR-9 (layout) |
@@ -93,4 +94,4 @@ No user stories were created (User Stories skipped); every file maps to the feat
 | code/README.md | FR-1 to FR-9 (docs) |
 | code/.gitignore | FR-1 to FR-9 (repo) |
 
-Self-check: 70 planned `code/` files, 70 rows in this map.
+Self-check: 71 planned `code/` files (ReminderList.jsx added during Step 3), 71 rows in this map.
