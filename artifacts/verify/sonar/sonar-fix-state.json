@@ -1,5 +1,30 @@
 {
-  "attempts": {},
+  "attempts": {
+    "SQ-001d3c80": 1,
+    "SQ-001d3c80-2": 1,
+    "SQ-2b30acc2": 1,
+    "SQ-32014acc": 1,
+    "SQ-32014acc-2": 1,
+    "SQ-32014acc-3": 1,
+    "SQ-73fd7120": 1,
+    "SQ-73fd7120-2": 1,
+    "SQ-73fd7120-3": 1,
+    "SQ-73fd7120-4": 1,
+    "SQ-73fd7120-5": 1,
+    "SQ-97d4aa8c": 1,
+    "SQ-97d4aa8c-2": 1,
+    "SQ-97d4aa8c-3": 1,
+    "SQ-97d4aa8c-4": 1,
+    "SQ-97d4aa8c-5": 1,
+    "SQ-9ac6cc2e": 1,
+    "SQ-c510483f": 1,
+    "SQ-c510483f-2": 1,
+    "SQ-d1e7ff89": 1,
+    "SQ-d1e7ff89-2": 1,
+    "SQ-d1e7ff89-3": 1,
+    "SQ-d54eaecc": 1,
+    "SQ-d54eaecc-2": 1
+  },
   "baseline": {
     "analysis_id": "453050d3-4766-4592-8649-07958196fcc8",
     "executed_at": "2026-12-02T06:29:57+0000",
@@ -246,7 +271,16 @@
       }
     ]
   },
-  "files": [],
+  "files": [
+    "code/backend/app/schemas.py",
+    "code/frontend/src/components/ui.tsx",
+    "code/frontend/src/pages/Areas.tsx",
+    "code/frontend/src/pages/Reservations.tsx",
+    "code/frontend/src/pages/Sessions.tsx",
+    "code/frontend/src/pages/Users.tsx",
+    "code/frontend/src/pages/Vehicles.tsx",
+    "code/frontend/src/pages/Violations.tsx"
+  ],
   "history": [],
   "requirement_version": 1,
   "round": 1,
@@ -278,5 +312,5 @@
     "SQ-32014acc-3"
   ],
   "started_at": "2026-12-02T06:40:59.990279+00:00",
-  "status": "fixing"
+  "status": "awaiting_review"
 }
