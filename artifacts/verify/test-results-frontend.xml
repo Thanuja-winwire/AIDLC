@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="0.797">
-    <testsuite name="src/lib/format.test.ts" timestamp="2026-12-02T06:28:59.157Z" hostname="runnervm3lb7s" tests="10" failures="0" errors="0" skipped="0" time="0.005405407">
-        <testcase classname="src/lib/format.test.ts" name="formatMoney &gt; formats decimals as currency" time="0.001507633">
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="0.527">
+    <testsuite name="src/lib/format.test.ts" timestamp="2026-12-02T06:59:51.745Z" hostname="ip-10-0-128-100" tests="10" failures="0" errors="0" skipped="0" time="0.00326039">
+        <testcase classname="src/lib/format.test.ts" name="formatMoney &gt; formats decimals as currency" time="0.000910492">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="formatMoney &gt; returns a dash for missing values" time="0.000260056">
+        <testcase classname="src/lib/format.test.ts" name="formatMoney &gt; returns a dash for missing values" time="0.000142881">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="parseServerDate &gt; treats naive datetimes as UTC" time="0.000449038">
+        <testcase classname="src/lib/format.test.ts" name="parseServerDate &gt; treats naive datetimes as UTC" time="0.000318278">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="parseServerDate &gt; keeps explicit offsets" time="0.000199893">
+        <testcase classname="src/lib/format.test.ts" name="parseServerDate &gt; keeps explicit offsets" time="0.000127444">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; shows minutes under an hour" time="0.000210863">
+        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; shows minutes under an hour" time="0.000125668">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; shows hours and minutes" time="0.000169576">
+        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; shows hours and minutes" time="0.000077419">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; never goes negative" time="0.000146093">
+        <testcase classname="src/lib/format.test.ts" name="formatDuration &gt; never goes negative" time="0.000071985">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="titleCase &gt; converts snake case to a sentence" time="0.000209271">
+        <testcase classname="src/lib/format.test.ts" name="titleCase &gt; converts snake case to a sentence" time="0.000116559">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="statusTone &gt; maps statuses to tones" time="0.000269914">
+        <testcase classname="src/lib/format.test.ts" name="statusTone &gt; maps statuses to tones" time="0.000167235">
         </testcase>
-        <testcase classname="src/lib/format.test.ts" name="localInputToIso &gt; produces an ISO UTC string" time="0.000283249">
+        <testcase classname="src/lib/format.test.ts" name="localInputToIso &gt; produces an ISO UTC string" time="0.00014443">
         </testcase>
     </testsuite>
 </testsuites>
