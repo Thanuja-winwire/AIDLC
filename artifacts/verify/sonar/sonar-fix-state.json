@@ -1,30 +1,5 @@
 {
-  "attempts": {
-    "SQ-001d3c80": 1,
-    "SQ-001d3c80-2": 1,
-    "SQ-2b30acc2": 1,
-    "SQ-32014acc": 1,
-    "SQ-32014acc-2": 1,
-    "SQ-32014acc-3": 1,
-    "SQ-73fd7120": 1,
-    "SQ-73fd7120-2": 1,
-    "SQ-73fd7120-3": 1,
-    "SQ-73fd7120-4": 1,
-    "SQ-73fd7120-5": 1,
-    "SQ-97d4aa8c": 1,
-    "SQ-97d4aa8c-2": 1,
-    "SQ-97d4aa8c-3": 1,
-    "SQ-97d4aa8c-4": 1,
-    "SQ-97d4aa8c-5": 1,
-    "SQ-9ac6cc2e": 1,
-    "SQ-c510483f": 1,
-    "SQ-c510483f-2": 1,
-    "SQ-d1e7ff89": 1,
-    "SQ-d1e7ff89-2": 1,
-    "SQ-d1e7ff89-3": 1,
-    "SQ-d54eaecc": 1,
-    "SQ-d54eaecc-2": 1
-  },
+  "attempts": {},
   "baseline": {
     "analysis_id": "453050d3-4766-4592-8649-07958196fcc8",
     "executed_at": "2026-12-02T06:29:57+0000",
@@ -281,9 +256,45 @@
     "code/frontend/src/pages/Vehicles.tsx",
     "code/frontend/src/pages/Violations.tsx"
   ],
-  "history": [],
+  "history": [
+    {
+      "also_resolved": [],
+      "executed_at": "2026-12-02T07:00:38+0000",
+      "fixed": [
+        "SQ-97d4aa8c",
+        "SQ-97d4aa8c-2",
+        "SQ-97d4aa8c-3",
+        "SQ-97d4aa8c-4",
+        "SQ-97d4aa8c-5",
+        "SQ-9ac6cc2e",
+        "SQ-2b30acc2",
+        "SQ-73fd7120",
+        "SQ-73fd7120-2",
+        "SQ-73fd7120-3",
+        "SQ-73fd7120-4",
+        "SQ-73fd7120-5",
+        "SQ-001d3c80",
+        "SQ-001d3c80-2",
+        "SQ-d1e7ff89",
+        "SQ-d1e7ff89-2",
+        "SQ-d1e7ff89-3",
+        "SQ-c510483f",
+        "SQ-c510483f-2",
+        "SQ-d54eaecc",
+        "SQ-d54eaecc-2",
+        "SQ-32014acc",
+        "SQ-32014acc-2",
+        "SQ-32014acc-3"
+      ],
+      "new": [],
+      "round": 1,
+      "still_open": []
+    }
+  ],
   "recheck_posted": 1,
   "requirement_version": 1,
+  "results_scan": "2026-12-02T07:00:38+0000",
+  "results_section": "## SonarQube fix results\n\nRound 1 of AI-DLC's SonarQube fixes, checked by the scan of 2026-12-02T07:00:38+0000. Written by AI-DLC from the scans before and after the fixes.\n\n| Result | Issues |\n|---|---|\n| Fixed | 24 |\n| Still open | 0 |\n| New since the fixes | 0 |\n\n### Fixed\n\n| File | Line | Severity | Rule | Message |\n|---|---|---|---|---|\n| `backend/app/schemas.py` | 162 | HIGH | `python:S8396` | Add an explicit default value to this optional field. |\n| `backend/app/schemas.py` | 164 | HIGH | `python:S8396` | Add an explicit default value to this optional field. |\n| `backend/app/schemas.py` | 165 | HIGH | `python:S8396` | Add an explicit default value to this optional field. |\n| `backend/app/schemas.py` | 177 | HIGH | `python:S8396` | Add an explicit default value to this optional field. |\n| `backend/app/schemas.py` | 178 | HIGH | `python:S8396` | Add an explicit default value to this optional field. |\n| `frontend/src/components/ui.tsx` | 23 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/components/ui.tsx` | 128 | MEDIUM | `typescript:S6848` | Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element. |\n| `frontend/src/pages/Areas.tsx` | 23 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Areas.tsx` | 24 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Areas.tsx` | 101 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Areas.tsx` | 103 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Areas.tsx` | 103 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Reservations.tsx` | 18 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Reservations.tsx` | 58 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Sessions.tsx` | 27 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Sessions.tsx` | 87 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Sessions.tsx` | 88 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Users.tsx` | 21 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Users.tsx` | 77 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Vehicles.tsx` | 25 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Vehicles.tsx` | 73 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Violations.tsx` | 23 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Violations.tsx` | 67 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n| `frontend/src/pages/Violations.tsx` | 68 | MEDIUM | `typescript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. |\n",
   "round": 1,
   "scope": "all",
   "selected": [
@@ -313,5 +324,5 @@
     "SQ-32014acc-3"
   ],
   "started_at": "2026-12-02T06:40:59.990279+00:00",
-  "status": "awaiting_review"
+  "status": "done"
 }
