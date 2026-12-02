@@ -83,7 +83,9 @@ def update_reminder(db: Session, user: User, reminder_id: int, data: ReminderUpd
     reminder = get_visible(db, user, reminder_id)
     if reminder.status == "completed":
         raise HTTPException(status_code=400, detail="Completed reminders cannot be edited")
-    values = data.model_dump(exclude_unset=True)
+    # Read the validated attribute values (datetimes), not model_dump(), whose
+    # serializer would turn due_at into an ISO string that SQLite rejects.
+    values = {key: getattr(data, key) for key in data.model_fields_set}
     for required in ("title", "due_at"):
         if required in values and values[required] is None:
             raise HTTPException(status_code=400, detail=f"{required} cannot be empty")
