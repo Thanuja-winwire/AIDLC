@@ -3,16 +3,16 @@
 Single source of truth for generating unit 1. Code lives in `code/backend/`. Tests are written here and executed in Verify.
 
 ## Unit Context
-- **Stack**: Python, FastAPI, SQLAlchemy 2, SQLite, JWT (python-jose), bcrypt via passlib, pytest.
+- **Stack**: Python, FastAPI, SQLAlchemy 2, SQLite, JWT (python-jose), bcrypt (used directly), pytest.
 - **Depends on**: nothing. The frontend-web unit calls this API under `/api` (port 8000).
 - **Entities owned**: User, ParkingArea, Slot, Vehicle, Reservation, ParkingSession, Rate, Payment, Violation.
 - **Design inputs**: domain-entities.md, business-rules.md, business-logic-model.md, app-architecture.md.
 - **Stories**: US-1 to US-17 (all need the API).
 
 ## Steps
-- [ ] **Step 1 - Foundation**: requirements, config, database, models, schemas, security, dependencies, app entry point (with admin seeding and default rates).
-- [ ] **Step 2 - Business logic and API**: the eight services (auth, inventory, vehicle, reservation, parking, billing, violation, report) and their routers.
-- [ ] **Step 3 - Tests and documentation**: pytest suite for auth, inventory, reservations, parking and billing, violations and reports; backend README.
+- [x] **Step 1 - Foundation**: requirements, config, database, models, schemas, security, dependencies, app entry point (with admin seeding and default rates).
+- [x] **Step 2 - Business logic and API**: the eight services (auth, inventory, vehicle, reservation, parking, billing, violation, report) and their routers.
+- [x] **Step 3 - Tests and documentation**: pytest suite for auth, inventory, reservations, parking and billing, violations and reports; backend README.
 
 ## File to User Story Map
 
