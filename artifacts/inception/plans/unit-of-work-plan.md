@@ -1,12 +1,12 @@
 # Unit of Work Plan
 
-The CRM is planned as a single unit (one codebase, FastAPI backend plus React frontend). User Stories were skipped, so the story map will trace to specification features instead.
+The CRM is planned as a single unit (one codebase, FastAPI backend plus React frontend). User Stories were skipped, so the story map traces to specification features instead.
 
 ## Steps
-- [ ] Generate `unit-of-work.md` with the unit definition, modules and code organization
-- [ ] Generate `unit-of-work-dependency.md` with the dependency matrix
-- [ ] Generate `unit-of-work-story-map.md` mapping specification features to the unit
-- [ ] Validate unit boundaries and confirm every feature is assigned
+- [x] Generate `unit-of-work.md` with the unit definition, modules and code organization
+- [x] Generate `unit-of-work-dependency.md` with the dependency matrix
+- [x] Generate `unit-of-work-story-map.md` mapping specification features to the unit
+- [x] Validate unit boundaries and confirm every feature is assigned
 
 ## Questions
 
