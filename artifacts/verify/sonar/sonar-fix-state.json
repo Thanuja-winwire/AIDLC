@@ -1,0 +1,282 @@
+{
+  "attempts": {},
+  "baseline": {
+    "analysis_id": "453050d3-4766-4592-8649-07958196fcc8",
+    "executed_at": "2026-12-02T06:29:57+0000",
+    "issues": [
+      {
+        "id": "SQ-97d4aa8c",
+        "key": "AaI1bXmDeDTtaOHy9yRG",
+        "line": 162,
+        "message": "Add an explicit default value to this optional field.",
+        "must_fix": true,
+        "path": "backend/app/schemas.py",
+        "rule": "python:S8396",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-97d4aa8c-2",
+        "key": "AaI1bXmDeDTtaOHy9yRH",
+        "line": 164,
+        "message": "Add an explicit default value to this optional field.",
+        "must_fix": true,
+        "path": "backend/app/schemas.py",
+        "rule": "python:S8396",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-97d4aa8c-3",
+        "key": "AaI1bXmDeDTtaOHy9yRI",
+        "line": 165,
+        "message": "Add an explicit default value to this optional field.",
+        "must_fix": true,
+        "path": "backend/app/schemas.py",
+        "rule": "python:S8396",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-97d4aa8c-4",
+        "key": "AaI1bXmDeDTtaOHy9yRJ",
+        "line": 177,
+        "message": "Add an explicit default value to this optional field.",
+        "must_fix": true,
+        "path": "backend/app/schemas.py",
+        "rule": "python:S8396",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-97d4aa8c-5",
+        "key": "AaI1bXmDeDTtaOHy9yRK",
+        "line": 178,
+        "message": "Add an explicit default value to this optional field.",
+        "must_fix": true,
+        "path": "backend/app/schemas.py",
+        "rule": "python:S8396",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-9ac6cc2e",
+        "key": "AaI1cg4tyKJO7DXsibi7",
+        "line": 23,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/components/ui.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-2b30acc2",
+        "key": "AaI1bXmTeDTtaOHy9yRL",
+        "line": 128,
+        "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+        "must_fix": false,
+        "path": "frontend/src/components/ui.tsx",
+        "rule": "typescript:S6848",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-73fd7120",
+        "key": "AaI1cg4CyKJO7DXsibiq",
+        "line": 23,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Areas.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-73fd7120-2",
+        "key": "AaI1cg4CyKJO7DXsibir",
+        "line": 24,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Areas.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-73fd7120-3",
+        "key": "AaI1cg4CyKJO7DXsibis",
+        "line": 101,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Areas.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-73fd7120-4",
+        "key": "AaI1cg4CyKJO7DXsibit",
+        "line": 103,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Areas.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-73fd7120-5",
+        "key": "AaI1cg4CyKJO7DXsibiu",
+        "line": 103,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Areas.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-001d3c80",
+        "key": "AaI1cg4MyKJO7DXsibiv",
+        "line": 18,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Reservations.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-001d3c80-2",
+        "key": "AaI1cg4MyKJO7DXsibiw",
+        "line": 58,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Reservations.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d1e7ff89",
+        "key": "AaI1cg4TyKJO7DXsibix",
+        "line": 27,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Sessions.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d1e7ff89-2",
+        "key": "AaI1cg4TyKJO7DXsibiy",
+        "line": 87,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Sessions.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d1e7ff89-3",
+        "key": "AaI1cg4TyKJO7DXsibiz",
+        "line": 88,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Sessions.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-c510483f",
+        "key": "AaI1cg4ZyKJO7DXsibi0",
+        "line": 21,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Users.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-c510483f-2",
+        "key": "AaI1cg4ZyKJO7DXsibi1",
+        "line": 77,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Users.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d54eaecc",
+        "key": "AaI1cg4fyKJO7DXsibi2",
+        "line": 25,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Vehicles.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d54eaecc-2",
+        "key": "AaI1cg4fyKJO7DXsibi3",
+        "line": 73,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Vehicles.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-32014acc",
+        "key": "AaI1cg4myKJO7DXsibi4",
+        "line": 23,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Violations.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-32014acc-2",
+        "key": "AaI1cg4myKJO7DXsibi5",
+        "line": 67,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Violations.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-32014acc-3",
+        "key": "AaI1cg4myKJO7DXsibi6",
+        "line": 68,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/Violations.tsx",
+        "rule": "typescript:S9383",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "files": [],
+  "history": [],
+  "requirement_version": 1,
+  "round": 1,
+  "scope": "all",
+  "selected": [
+    "SQ-97d4aa8c",
+    "SQ-97d4aa8c-2",
+    "SQ-97d4aa8c-3",
+    "SQ-97d4aa8c-4",
+    "SQ-97d4aa8c-5",
+    "SQ-9ac6cc2e",
+    "SQ-2b30acc2",
+    "SQ-73fd7120",
+    "SQ-73fd7120-2",
+    "SQ-73fd7120-3",
+    "SQ-73fd7120-4",
+    "SQ-73fd7120-5",
+    "SQ-001d3c80",
+    "SQ-001d3c80-2",
+    "SQ-d1e7ff89",
+    "SQ-d1e7ff89-2",
+    "SQ-d1e7ff89-3",
+    "SQ-c510483f",
+    "SQ-c510483f-2",
+    "SQ-d54eaecc",
+    "SQ-d54eaecc-2",
+    "SQ-32014acc",
+    "SQ-32014acc-2",
+    "SQ-32014acc-3"
+  ],
+  "started_at": "2026-12-02T06:40:59.990279+00:00",
+  "status": "fixing"
+}
