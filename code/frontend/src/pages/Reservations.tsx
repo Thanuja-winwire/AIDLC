@@ -15,7 +15,7 @@ export default function Reservations() {
     setActionError(null)
     try {
       await api.cancelReservation(r.id)
-      list.reload()
+      void list.reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -55,7 +55,7 @@ export default function Reservations() {
           </Table>
         )}
       </Card>
-      {open && <ReservationForm onClose={() => setOpen(false)} onDone={() => { setOpen(false); list.reload() }} />}
+      {open && <ReservationForm onClose={() => setOpen(false)} onDone={() => { setOpen(false); void list.reload() }} />}
     </div>
   )
 }
