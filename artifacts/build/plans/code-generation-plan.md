@@ -9,7 +9,7 @@
 - [x] **Step 1 — Backend foundation**: requirements, config, database, models, schemas, security (hashing, JWT, current-user, admin guard, scope helper), seed (admin and default stages), app factory (`main.py`), `.env.example`, test fixtures (`conftest.py`).
 - [x] **Step 2 — Backend business logic and API**: services and routers for auth/users, customers, leads, pipeline, reminders and notifications, interactions, reports (summary, breakdown, CSV), dashboard; API tests for each, including access control.
 - [x] **Step 3 — Frontend**: Vite + React + Tailwind setup, API client, auth context and login, layout, UI primitives, feature pages (dashboard, customers, leads, pipeline board, stage admin, reminders, notification bell, timeline, reports, users) and UI tests. Built to the Enterprise UI Baseline (type scale, colour system, loading/empty/error states, responsive layout).
-- [ ] **Step 4 — Documentation**: `README.md` (Setup, Run, Test), `.gitignore`, unit docs summary under `artifacts/build/crm-app/docs/`.
+- [x] **Step 4 — Documentation**: `README.md` (Setup, Run, Test), `.gitignore`, unit docs summary at `artifacts/build/crm-app/docs/code-summary.md`.
 
 ## File to User Story Map
 No user stories were created (User Stories skipped); every file maps to the features below.
@@ -94,4 +94,4 @@ No user stories were created (User Stories skipped); every file maps to the feat
 | code/README.md | FR-1 to FR-9 (docs) |
 | code/.gitignore | FR-1 to FR-9 (repo) |
 
-Self-check: 71 planned `code/` files (ReminderList.jsx added during Step 3), 71 rows in this map.
+Self-check: 71 planned `code/` files, 71 rows in this map.
