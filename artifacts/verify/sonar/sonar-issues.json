@@ -1,0 +1,340 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-no-user-story-git-f63f7852",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-no-user-story-git-f63f7852&branch=master",
+  "analysis": {
+    "ce_task_id": "AaI2Nlx8Vrcl5jIbgF-z",
+    "status": "SUCCESS",
+    "processing_seconds": 0.3,
+    "analysis_id": "bbe08c3d-c492-404c-929b-025f61057087",
+    "executed_at": "2026-12-02T10:04:24+0000"
+  },
+  "summary": {
+    "total_issues": 16,
+    "exported_issues": 16,
+    "by_severity": {
+      "MEDIUM": 16
+    },
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "45.7",
+    "duplicated_lines_density": "1.4",
+    "ncloc": "3003"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [
+    {
+      "path": "frontend/src/features/auth/LoginPage.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIO_P1K6C6beH17",
+          "line": 20,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/customers/CustomerForm.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIH_P1K6C6beH1z",
+          "line": 28,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIH_P1K6C6beH10",
+          "line": 29,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIH_P1K6C6beH11",
+          "line": 39,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/interactions/InteractionForm.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIP_P1K6C6beH18",
+          "line": 16,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIP_P1K6C6beH19",
+          "line": 17,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/leads/LeadForm.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIM_P1K6C6beH15",
+          "line": 43,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        },
+        {
+          "key": "AaI2NmIM_P1K6C6beH16",
+          "line": 44,
+          "rule": "javascript:S7773",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "LOW"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Prefer `Number.isNaN` over `isNaN`.",
+          "effort": "2min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/pipeline/PipelinePage.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIF_P1K6C6beH1w",
+          "line": 39,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIF_P1K6C6beH1x",
+          "line": 39,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIF_P1K6C6beH1y",
+          "line": 76,
+          "rule": "javascript:S6848",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "MAINTAINABILITY",
+              "severity": "LOW"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/pipeline/StageAdmin.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmHn_P1K6C6beH1u",
+          "line": 13,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmHn_P1K6C6beH1v",
+          "line": 13,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        }
+      ]
+    },
+    {
+      "path": "frontend/src/features/users/UsersPage.jsx",
+      "issues": [
+        {
+          "key": "AaI2NmIK_P1K6C6beH12",
+          "line": 22,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        },
+        {
+          "key": "AaI2NmIK_P1K6C6beH13",
+          "line": 29,
+          "rule": "javascript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        },
+        {
+          "key": "AaI2NmIK_P1K6C6beH14",
+          "line": 62,
+          "rule": "javascript:S9383",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+          "effort": "5min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "javascript:S6848": {
+      "name": "Non-interactive DOM elements should not have an interactive handler",
+      "language": "js",
+      "description": "[root_cause]\nNon-interactive DOM elements are HTML elements that are not designed to be interacted with by the user, for instance <div>,\n<span>, and <footer>, etc. They are typically used to structure content and do not have built-in interactivity\nor keyboard accessibility.\n\nInteractive handlers, on the other hand, are event handlers that respond to user interactions. These include handlers like onClick,\nonKeyDown, onMouseUp, and more. When these handlers are added to an HTML element, they make the element respond to the\nspecified user interaction.\n\nWhen non-interactive elements have interactive handlers, it can lead to several problems:\n\n  Unexpected behavior: Non-interactive elements are not designed to be interactive, so adding interactive handlers can cause unexpected behavior.\n  For example, non-interactive elements do not naturally receive keyboard focus, so keyboard users might not be able to activate the handler.\n\n  Confusing for assistive technologies: Assistive technologies might not announce non-interactive elements with interactive handlers correctly.\n  This can make it difficult for users to understand how to interact with the content.\n\n  Violation of HTML standards: Using interactive handlers on non-interactive elements can be seen as a misuse of HTML, as it goes against the\n  intended use of these elements.\n\nBy enforcing that interactive handlers are only used on interactive elements, this rule helps create a more predictable and user-friendly\nexperience for all users, and ensures that web content adheres to accessibility standards and best practices.\n\n[resources]\nDocumentation\n\n  eslint-plugin-jsx-a11y - Rule no-static-element-interactions\n\n  W3C - WCAG 2.2 - 4.1.2 Name, Role, Value\n\n  W3C - ARIA4: Using a WAI-ARIA role to expose the role of a user interface\n  component\n\n  MDN web docs - WAI-ARIA Roles\n\n[how_to_fix]\nThe simplest and most recommended way is to replace the non-interactive elements with interactive ones. If for some reason you can\u2019t replace the\nnon-interactive element, you can add an interactive role attribute to it and manually manage its keyboard event handlers and focus.\nCommon interactive roles include button, link, checkbox, menuitem, menuitemcheckbox,\nmenuitemradio, option, radio, searchbox, switch, and textbox.\n\nNoncompliant code example\n\n<div onClick={() => {}} />; // Noncompliant\n\nCompliant solution\n\n<div onClick={() => {}} role=\"button\" />;"
+    },
+    "javascript:S7773": {
+      "name": "Number static methods and properties should be preferred over global equivalents",
+      "language": "js",
+      "description": "[introduction]\nThis rule raises an issue when global functions like parseInt(), parseFloat(), isNaN(),\nisFinite() or global values like NaN, Infinity are used instead of their Number constructor\nequivalents.\n\n[root_cause]\nECMAScript 2015 introduced static methods and properties on the Number constructor to replace several global functions and values.\nUsing these Number equivalents provides several benefits:\n\nConsistency and Organization: All number-related utilities are grouped under the Number namespace, making the code\nmore organized and easier to understand.\n\nReduced Global Namespace Pollution: By using Number methods instead of globals, you help keep the global namespace\ncleaner and reduce the risk of naming conflicts.\n\nImproved Behavior: Some Number methods have better behavior than their global counterparts:\n\n  Number.isNaN() only returns true for actual NaN values, while global isNaN() coerces\n  non-numbers to numbers first, leading to unexpected results\n\n  Number.isFinite() only returns true for finite numbers, while global isFinite() coerces non-numbers\n  first\n\nModern JavaScript Standards: Using Number methods aligns with modern JavaScript practices and demonstrates\nfamiliarity with ES2015+ features.\n\nThe global functions still exist for backward compatibility, but the Number equivalents are the recommended approach in modern\nJavaScript development.\n\nWhat is the potential impact?\n\nUsing global functions instead of Number methods can lead to:\n\n  Unexpected behavior: Global isNaN() and isFinite() perform type coercion, which can cause bugs when\n  checking non-number values\n\n  Code inconsistency: Mixing global and Number methods makes the codebase less uniform\n\n  Maintainability issues: Code that doesn\u2019t follow modern standards may be harder for other developers to understand and\n  maintain\n\nHow to fix?\n\nReplace global parsing functions with their Number equivalents. The behavior is identical, but the Number methods are more explicit and\norganized.\n\nNon-compliant code example\n\nconst num1 = parseInt('42', 10); // Noncompliant\nconst num2 = parseFloat('3.14'); // Noncompliant\n\nCompliant code example\n\nconst num1 = Number.parseInt('42', 10);\nconst num2 = Number.parseFloat('3.14');\n\nDocumentation\n\n  eslint-plugin-unicorn - Rule prefer-number-properties\n\n  Number.parseInt() - MDN - Documentation for Number.parseInt()\n  method\n\n  Number.parseFloat() - MDN - Documentation for Number.parseFloat()\n  method\n\n  Number.isNaN() - MDN - Documentation for\n  Number.isNaN() method and its differences from global isNaN()\n\n  Number.isFinite() - MDN - Documentation for Number.isFinite() method\n  and its differences from global isFinite()"
+    },
+    "javascript:S8786": {
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "language": "js",
+      "description": "[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior.\n\n[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., [^,]* instead of\n  .* before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  JavaScript does not support possessive quantifiers, but atomic grouping can be emulated using lookahead assertions and backreferences.\n\n  Use a non-backtracking implementation such as node-re2.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\n/a+b/.test(input); // Noncompliant - polynomial backtracking when the pattern does not match\n\n/(a|aa)+/.test(input); // Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\n/^a+b/.test(input); // Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\n/a+/.test(input); // Compliant - unambiguous\n\n[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking\n\n[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size."
+    },
+    "javascript:S9383": {
+      "name": "Promises should not be left unhandled",
+      "language": "js",
+      "description": "[root_cause]\nA Promise represents the eventual result of an asynchronous operation. When a Promise is created but neither awaited, returned, nor given a\nrejection handler, it is said to be \"floating\": nothing in the code observes whether it eventually resolves or rejects.\n\nThis is a frequent source of bugs:\n\n  If the Promise rejects, nothing in the code reacts to the failure. The rejection escapes to the runtime\u2019s global handler instead of the error\n  handling around the call site, so recovery, retries, and user-facing messages never run.\n\n  Operations that were meant to happen in a specific order may instead run concurrently or out of order, because the code moved on before the\n  asynchronous operation completed. Code that depends on the result may then execute too early, using stale or default data.\n\n  An array of Promises, such as the result of a map() call, is just as easy to leave unhandled as a single Promise, and is a common\n  way to accidentally launch several operations without ever finding out if any of them failed.\n\nThis rule applies to Promise-valued statements. Promises used where another type is expected, such as in a conditional or a spread, are covered by\nS6544.\n\nWhat is the potential impact?\n\nAn unhandled rejection is not contained to the operation that failed. Since Node.js 15, the default --unhandled-rejections mode is throw, which\nraises the rejection as an uncaught exception and terminates the process unless an unhandledRejection hook is registered. A single\nunobserved background task can therefore take down a server that was otherwise healthy.\n\n[resources]\nDocumentation\n\n  typescript-eslint - Rule no-floating-promises\n\n  eslint-plugin-promise - Rule catch-or-return\n\n  MDN web docs - Promise\n\n  MDN web docs - Using promises\n\n  MDN web docs - void operator\n\n  Node.js Documentation - Event: 'unhandledRejection'\n\nRelated rules\n\n  S6544 - Promises should not be misused\n\n[how_to_fix]\nMake sure every Promise-returning statement is handled in one of the following ways:\n\n  await it.\n\n  return it, so that the caller becomes responsible for handling it.\n\n  Attach a rejection handler with .catch(), or pass a rejection handler as the second argument to .then().\n\n  If you are dealing with several Promises at once, combine them with Promise.all(), Promise.allSettled(),\n  Promise.race(), or Promise.any() before handling the result, instead of leaving an array of Promises unhandled.\n\nIf a Promise\u2019s outcome genuinely does not matter and you want to make that explicit, use the void operator on the expression. This\ndocuments that the Promise is intentionally left unobserved. Note that this does not make rejections disappear: it only silences this rule, so it\nshould be reserved for Promises that you know cannot practically reject, or that are otherwise covered by a global unhandled-rejection handler.\n\nNoncompliant code example\n\nfunction sendMetrics(payload) {\n  fetch('/metrics', { method: 'POST', body: payload }); // Noncompliant: nothing handles a failed request\n}\n\nCompliant solution\n\nasync function sendMetrics(payload) {\n  await fetch('/metrics', { method: 'POST', body: payload });\n}\n\nNoncompliant code example\n\nfunction logAndForget() {\n  fetchLogs().then(logs => storeLogs(logs)); // Noncompliant: no rejection handler\n}\n\nCompliant solution\n\nfunction logAndForget() {\n  fetchLogs()\n    .then(logs => storeLogs(logs))\n    .catch(error => reportError(error));\n}\n\nNoncompliant code example\n\nfunction notifyAll(subscribers) {\n  subscribers.map(subscriber => subscriber.notify()); // Noncompliant: an array of unhandled Promises\n}\n\nCompliant solution\n\nasync function notifyAll(subscribers) {\n  await Promise.all(subscribers.map(subscriber => subscriber.notify()));\n}\n\nNoncompliant code example\n\nfunction onClick() {\n  trackEvent('button_clicked'); // Noncompliant: the Promise is left unhandled and is not marked as intentionally ignored\n}\n\nCompliant solution\n\nfunction onClick() {\n  // The analytics call is not expected to fail in a way that"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="5" failures="0" errors="0" time="1.317">
+    <testsuite name="tests/ui.test.jsx" timestamp="2026-12-02T10:03:37.124Z" hostname="runnervm3lb7s" tests="5" failures="0" errors="0" skipped="0" time="0.075523438">
+        <testcase classname="tests/ui.test.jsx" name="ui primitives &gt; renders an empty state with title and message" time="0.02349154">
+        </testcase>
+        <testcase classname="tests/ui.test.jsx" name="ui primitives &gt; renders an error state" time="0.029760004">
+        </testcase>
+        <testcase classname="tests/ui.test.jsx" name="ui primitives &gt; renders spinner and badge" time="0.005405501">
+        </testcase>
+        <testcase classname="tests/ui.test.jsx" name="ui primitives &gt; formats money" time="0.010696274">
+        </testcase>
+        <testcase classname="tests/ui.test.jsx" name="api client helpers &gt; builds query strings skipping empty values" time="0.004929354">
+        </testcase>
+    </testsuite>
+</testsuites>
