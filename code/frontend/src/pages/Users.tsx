@@ -18,7 +18,7 @@ export default function Users() {
     setActionError(null)
     try {
       await api.updateUser(u.id, patch)
-      reload()
+      void reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -74,7 +74,7 @@ export default function Users() {
           </Table>
         )}
       </Card>
-      {creating && <CreateUser onClose={() => setCreating(false)} onDone={() => { setCreating(false); reload() }} />}
+      {creating && <CreateUser onClose={() => setCreating(false)} onDone={() => { setCreating(false); void reload() }} />}
     </div>
   )
 }
