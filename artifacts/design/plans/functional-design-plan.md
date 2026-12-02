@@ -64,3 +64,7 @@ C) Leads converted to customers / leads created in the date range
 D) Other (please describe after [Answer]: tag below)
 
 [Answer]: A) Leads won / (leads won + leads lost) among leads closed in the date range
+
+
+## Completion
+All steps 1-6 completed; artifacts written under `design/functional-design/`.
