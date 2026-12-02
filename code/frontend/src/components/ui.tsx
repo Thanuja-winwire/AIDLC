@@ -20,7 +20,7 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
   }, deps)
 
   useEffect(() => {
-    run()
+    void run()
   }, [run])
 
   return { data, loading, error, reload: run }
@@ -125,7 +125,8 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onMouseDown={onClose}>
+    // Backdrop is a presentational click-away area; keyboard users close with Escape or the Close button.
+    <div role="presentation" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-label={title}
