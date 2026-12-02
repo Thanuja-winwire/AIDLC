@@ -22,7 +22,7 @@ export default function Vehicles() {
     setActionError(null)
     try {
       await api.deleteVehicle(v.id)
-      vehicles.reload()
+      void vehicles.reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -70,7 +70,7 @@ export default function Vehicles() {
           staff={staff}
           customers={customers.data ?? []}
           onClose={() => setOpen(false)}
-          onDone={() => { setOpen(false); vehicles.reload() }}
+          onDone={() => { setOpen(false); void vehicles.reload() }}
         />
       )}
     </div>
