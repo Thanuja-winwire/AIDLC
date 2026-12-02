@@ -20,8 +20,8 @@ export default function Areas() {
     setActionError(null)
     try {
       await fn()
-      areas.reload()
-      slots.reload()
+      void areas.reload()
+      void slots.reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -98,9 +98,9 @@ export default function Areas() {
           </Card>
         </div>
       )}
-      {areaModal && <AreaForm area={areaModal === 'new' ? null : areaModal} onClose={() => setAreaModal(null)} onDone={() => { setAreaModal(null); areas.reload() }} />}
+      {areaModal && <AreaForm area={areaModal === 'new' ? null : areaModal} onClose={() => setAreaModal(null)} onDone={() => { setAreaModal(null); void areas.reload() }} />}
       {slotModal && activeId && (
-        <SlotForm areaId={activeId} slot={slotModal === 'new' ? null : slotModal} onClose={() => setSlotModal(null)} onDone={() => { setSlotModal(null); slots.reload(); areas.reload() }} />
+        <SlotForm areaId={activeId} slot={slotModal === 'new' ? null : slotModal} onClose={() => setSlotModal(null)} onDone={() => { setSlotModal(null); void slots.reload(); void areas.reload() }} />
       )}
     </div>
   )
