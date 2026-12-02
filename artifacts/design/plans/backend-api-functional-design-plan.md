@@ -4,11 +4,11 @@
 Detailed business logic, domain entities and business rules for the backend-api unit (auth/users, areas/slots, vehicles, reservations, entry/exit sessions, fees/payments, violations, reports), based on `specs.md` and `app-architecture.md`.
 
 ## Steps
-- [ ] Step 1: Analyze unit context and story map
-- [ ] Step 2: Answer clarifying questions (below)
-- [ ] Step 3: Generate `domain-entities.md`
-- [ ] Step 4: Generate `business-rules.md`
-- [ ] Step 5: Generate `business-logic-model.md`
+- [x] Step 1: Analyze unit context and story map
+- [x] Step 2: Answer clarifying questions (below)
+- [x] Step 3: Generate `domain-entities.md`
+- [x] Step 4: Generate `business-rules.md`
+- [x] Step 5: Generate `business-logic-model.md`
 
 ## Questions
 
