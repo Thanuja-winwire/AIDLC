@@ -20,7 +20,7 @@ export default function Violations() {
     setActionError(null)
     try {
       await api.waiveViolation(v.id)
-      list.reload()
+      void list.reload()
     } catch (e) {
       setActionError((e as Error).message)
     }
@@ -64,8 +64,8 @@ export default function Violations() {
           </Table>
         )}
       </Card>
-      {logging && <LogForm onClose={() => setLogging(false)} onDone={() => { setLogging(false); list.reload() }} />}
-      {paying && <PayViolation violation={paying} onClose={() => setPaying(null)} onDone={() => { setPaying(null); list.reload() }} />}
+      {logging && <LogForm onClose={() => setLogging(false)} onDone={() => { setLogging(false); void list.reload() }} />}
+      {paying && <PayViolation violation={paying} onClose={() => setPaying(null)} onDone={() => { setPaying(null); void list.reload() }} />}
     </div>
   )
 }
