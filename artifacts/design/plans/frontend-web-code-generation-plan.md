@@ -10,9 +10,9 @@ Single source of truth for generating unit 2. Code lives in `code/frontend/`.
 - **Stories**: US-1 to US-17.
 
 ## Steps
-- [ ] **Step 1 - Foundation**: project config, API client, types, auth context, shared UI kit, layout and routing.
-- [ ] **Step 2 - Screens**: login/register, Admin screens (users, areas and slots, rates, reports), occupancy, and the role-aware vehicles, reservations, sessions and violations screens.
-- [ ] **Step 3 - Tests and documentation**: unit tests for formatting helpers, root README with whole-application start instructions.
+- [x] **Step 1 - Foundation**: project config, API client, types, auth context, shared UI kit, layout and routing.
+- [x] **Step 2 - Screens**: login/register, Admin screens (users, areas and slots, rates, reports), occupancy, and the role-aware vehicles, reservations, sessions and violations screens.
+- [x] **Step 3 - Tests and documentation**: unit tests for formatting helpers, root README with whole-application start instructions.
 
 ## File to User Story Map
 
