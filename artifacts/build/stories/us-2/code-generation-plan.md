@@ -5,7 +5,7 @@
 1. [x] Backend foundation — config, database, models (services, plus orders/order_items so price snapshots can be tested), schemas, JWT security with `require_roles`, app entry point, requirements, `.env.example`
 2. [x] Services API — `GET/POST /api/services`, `PATCH /api/services/{id}` in `routers/services.py`; price must be > 0 (400), `active_only` filter, price stored on order items so edits never change existing orders
 3. [x] Backend tests — tagged tests for every criterion
-4. [ ] Frontend — Vite/React foundation (manifest, config, entry, routing, API client, auth state, layout, styles, UI kit) and the admin Catalog screen (list, add, edit, activate/deactivate; loading, empty and error states) with tests
+4. [x] Frontend — Vite/React foundation (manifest, config, entry, routing, API client, auth state, layout, styles, UI kit) and the admin Catalog screen (list, add, edit, activate/deactivate; loading, empty and error states) with tests
 5. [ ] README — `## Setup`, `## Run`, `## Test`
 
 ## Tests
