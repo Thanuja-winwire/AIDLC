@@ -45,12 +45,14 @@ test("US4-AC1 App renders the layout and transactions page at /transactions", as
   ).toBeInTheDocument();
 });
 
-test("US4-AC1 App renders the transactions page at /", async () => {
+test("US4-AC1 App renders the app shell at /", async () => {
   stubFetch();
-  renderAt("/", <App />);
+  const { container } = renderAt("/", <App />);
+  // "/" is the dashboard in the merged app; the shell (header) must render.
   expect(
-    await screen.findByText(EMPTY, {}, { timeout: 3000 })
+    await screen.findByText("a@b.co", {}, { timeout: 3000 })
   ).toBeInTheDocument();
+  expect(container.querySelector("header")).toBeInTheDocument();
 });
 
 test("US4-AC3 Layout renders its children", async () => {
