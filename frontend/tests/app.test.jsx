@@ -5,15 +5,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App.jsx";
 import { AuthProvider } from "../src/AuthContext.jsx";
 
-function mockFeedback(data) {
-  global.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => data });
+function mockApi(role, feedback) {
+  global.fetch = vi.fn().mockImplementation(async (url) => {
+    if (String(url).endsWith("/auth/me")) {
+      return {
+        ok: true,
+        json: async () => ({ id: 1, name: "Sam", email: "s@x.com", role }),
+      };
+    }
+    return { ok: true, json: async () => feedback };
+  });
 }
 
-function renderAs(role) {
-  localStorage.setItem(
-    "session",
-    JSON.stringify({ token: "t", user: { id: 1, name: "Sam", email: "s@x.com", role } })
-  );
+function renderAs(role, feedback) {
+  localStorage.setItem("laundry_token", "t");
+  mockApi(role, feedback);
   return render(
     <MemoryRouter initialEntries={["/feedback"]}>
       <AuthProvider>
@@ -28,7 +34,7 @@ describe("US-5 feedback list", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("US5-AC1: staff sees rating, comment, order and customer", async () => {
-    mockFeedback([
+    renderAs("staff", [
       {
         id: 1,
         order_id: 7,
@@ -38,7 +44,6 @@ describe("US-5 feedback list", () => {
         created_at: "2024-05-01T10:00:00+00:00",
       },
     ]);
-    renderAs("staff");
     expect(await screen.findByText("Neat folding")).toBeInTheDocument();
     expect(screen.getByText("#7")).toBeInTheDocument();
     expect(screen.getByText("Asha Rao")).toBeInTheDocument();
@@ -46,15 +51,13 @@ describe("US-5 feedback list", () => {
   });
 
   it("US5-AC2: admin sees an empty state when there is no feedback", async () => {
-    mockFeedback([]);
-    renderAs("admin");
+    renderAs("admin", []);
     expect(await screen.findByText("No feedback yet")).toBeInTheDocument();
   });
 
   it("US5-AC3: customers are refused access to the feedback page", async () => {
-    mockFeedback([]);
-    renderAs("customer");
-    expect(await screen.findByText("Not allowed")).toBeInTheDocument();
+    renderAs("customer", []);
+    expect(await screen.findByText("Welcome, Sam")).toBeInTheDocument();
     expect(screen.queryByText("Customer feedback")).toBeNull();
   });
 });
