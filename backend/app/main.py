@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import models  # noqa: F401  (register tables)
 from app.config import settings
 from app.database import Base, engine
-from app.routers import auth, categories, expenses
+from app.routers import auth, categories, expenses, summary
 
 # Routers owned by other stories; register whichever are present.
 OPTIONAL_ROUTER_MODULES = ["categories", "expenses", "summary"]
@@ -39,6 +39,7 @@ def create_app() -> FastAPI:
         app.include_router(module.router)
     app.include_router(expenses.router)
     app.include_router(categories.router)
+    app.include_router(summary.router)
     return app
 
 
