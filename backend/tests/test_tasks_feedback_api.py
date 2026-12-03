@@ -13,7 +13,7 @@ def _seed_feedback(db):
     return order
 
 
-def test_staff_sees_rating_comment_order_and_customer(client, db, auth):
+def test_us5_ac1_staff_sees_rating_comment_order_and_customer(client, db, auth):
     order = _seed_feedback(db)
     res = client.get("/api/feedback", headers=auth("staff"))
     assert res.status_code == 200
@@ -24,17 +24,17 @@ def test_staff_sees_rating_comment_order_and_customer(client, db, auth):
     assert row["customer_name"] == "Asha Rao"
 
 
-def test_admin_sees_empty_list(client, auth):
+def test_us5_ac2_admin_sees_empty_list_when_no_feedback(client, auth):
     res = client.get("/api/feedback", headers=auth("admin"))
     assert res.status_code == 200
     assert res.json() == []
 
 
-def test_customer_is_refused(client, db, auth):
+def test_us5_ac3_customer_is_refused(client, db, auth):
     _seed_feedback(db)
     res = client.get("/api/feedback", headers=auth("customer"))
     assert res.status_code == 403
 
 
-def test_anonymous_is_unauthorized(client):
+def test_us5_ac3_anonymous_is_unauthorized(client):
     assert client.get("/api/feedback").status_code == 401
