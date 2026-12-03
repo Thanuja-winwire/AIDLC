@@ -1,24 +1,62 @@
 import React from "react";
 
-export function Button({ variant = "primary", className = "", ...props }) {
-  return <button className={`btn btn-${variant} ${className}`} {...props} />;
+export function Button({ variant = "primary", loading = false, className = "", children, ...rest }) {
+  return (
+    <button
+      className={`btn btn-${variant} ${className}`.trim()}
+      {...rest}
+      disabled={loading || rest.disabled}
+    >
+      {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
+      {children}
+    </button>
+  );
 }
 
-export function Card({ children, className = "" }) {
-  return <div className={`card ${className}`}>{children}</div>;
+export function Field({ label, id, error, children }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {error && <p className="field-error">{error}</p>}
+    </div>
+  );
 }
 
-export function Badge({ tone = "default", children }) {
-  const cls = tone === "default" ? "badge" : `badge badge-${tone}`;
-  return <span className={cls}>{children}</span>;
+export function Alert({ kind = "error", children }) {
+  if (!children) return null;
+  return (
+    <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
+      {children}
+    </div>
+  );
+}
+
+export function Badge({ tone = "neutral", children }) {
+  const t = tone === "default" ? "neutral" : tone;
+  return <span className={`badge badge-${t}`}>{children}</span>;
 }
 
 export function Spinner({ label = "Loading..." }) {
   return (
-    <div className="center" role="status" aria-live="polite">
-      <div className="spinner" />
-      <p>{label}</p>
+    <div className="center-block" role="status" aria-live="polite">
+      <span className="spinner" aria-hidden="true" />
+      {label && <span className="muted">{label}</span>}
     </div>
+  );
+}
+
+export function Card({ title, action, className = "", children }) {
+  return (
+    <section className={`card ${className}`.trim()}>
+      {(title || action) && (
+        <header className="card-header">
+          <h2>{title}</h2>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
   );
 }
 

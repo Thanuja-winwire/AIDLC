@@ -1,20 +1,24 @@
 # Laundry Management
 
-Backend (FastAPI) in `backend/`, frontend (React + Vite) in `frontend/`.
+FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
 
 ## Setup
 
 Prerequisites: Python 3.11+ and Node.js 18+.
 
+Backend:
+
 ```bash
-# backend
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env   # adjust values as needed
+```
 
-# frontend
-cd ../frontend
+Frontend:
+
+```bash
+cd frontend
 npm install
 ```
 
@@ -24,32 +28,29 @@ Environment variables (`backend/.env`):
 DATABASE_URL=sqlite:///./laundry.db
 SECRET_KEY=change-me-to-a-long-random-string
 TOKEN_EXPIRE_MINUTES=60
+ADMIN_NAME=Administrator
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=change-me-admin
+ADMIN_PASSWORD=Admin@12345
+CORS_ORIGINS=http://localhost:5173
 ```
 
 ## Run
 
+Start both together (the frontend proxies `/api` to the backend):
+
 ```bash
 # terminal 1: API on http://localhost:8000
-cd backend
-uvicorn app.main:app --reload --port 8000
-
-# terminal 2: web app on http://localhost:5173 (proxies /api to port 8000)
-cd frontend
-npm run dev
+cd backend && uvicorn app.main:app --port 8000 --reload
+# terminal 2: web app on http://localhost:5173
+cd frontend && npm run dev
 ```
 
-Sign in with the `ADMIN_EMAIL` / `ADMIN_PASSWORD` values above.
+On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
 
 ## Test
 
 ```bash
-# backend
-cd backend
-python -m pytest
-
-# frontend
-cd frontend
-npm test
+cd backend && python -m pytest --cov=app
+cd frontend && npm test
 ```

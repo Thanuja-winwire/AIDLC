@@ -1,39 +1,58 @@
 import React from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import { Button } from "./ui.jsx";
 
-const NAV = {
-  admin: [["/orders", "Orders"]],
-  staff: [["/orders", "Orders"]],
+const ROLE_LABELS = {
+  admin: "Admin",
+  staff: "Staff",
+  delivery_partner: "Delivery Partner",
+  customer: "Customer",
 };
 
-export default function Layout() {
+const linkClass = ({ isActive }) => (isActive ? "active" : "");
+
+export default function Layout({ children }) {
   const { user, logout } = useAuth();
-  const links = (user && NAV[user.role]) || [];
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
+  const canSeeOrders = user?.role === "admin" || user?.role === "staff";
+
   return (
     <div className="shell">
       <header className="topbar">
-        <span className="brand">🧺 Laundry</span>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">🧺</span>
+          <span>Laundry Management</span>
+        </div>
         <nav className="nav" aria-label="Main">
-          {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "active" : "")}>
-              {label}
+          {user?.role === "admin" && (
+            <NavLink to="/admin/users" className={linkClass}>
+              Users
             </NavLink>
-          ))}
+          )}
+          {canSeeOrders && (
+            <NavLink to="/orders" className={linkClass}>
+              Orders
+            </NavLink>
+          )}
         </nav>
-        {user && (
-          <div className="user-box">
-            <span>{user.name}</span>
-            <Button variant="secondary" onClick={logout}>
-              Log out
-            </Button>
+        <div className="user-box">
+          <div className="user-meta">
+            <strong>{user?.name}</strong>
+            <span className="muted">{ROLE_LABELS[user?.role] ?? user?.role}</span>
           </div>
-        )}
+          <Button variant="secondary" onClick={onLogout}>
+            Sign out
+          </Button>
+        </div>
       </header>
-      <main className="content">
-        <Outlet />
-      </main>
+      <main className="content">{children}</main>
     </div>
   );
 }

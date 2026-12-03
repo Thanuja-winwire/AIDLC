@@ -1,25 +1,39 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, Numeric, String, Text
-from sqlalchemy.orm import relationship
+from sqlalchemy import (
+    Boolean,
+    Column,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    Text,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from .database import Base
+from app.database import Base
+
+ROLES = ("admin", "staff", "delivery_partner", "customer")
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+now_iso = utc_now_iso
 
 
 class User(Base):
     __tablename__ = "users"
-    id = Column(Integer, primary_key=True)
-    name = Column(Text, nullable=False)
-    email = Column(String, unique=True, nullable=False)
-    phone = Column(Text)
-    password_hash = Column(Text, nullable=False)
-    role = Column(String, nullable=False)  # admin|staff|delivery_partner|customer
-    is_active = Column(Boolean, default=True, nullable=False)
-    created_at = Column(Text, default=now_iso)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    email: Mapped[str] = mapped_column(String, unique=True, nullable=False, index=True)
+    phone: Mapped[str] = mapped_column(String, nullable=False, default="")
+    password_hash: Mapped[str] = mapped_column(String, nullable=False)
+    role: Mapped[str] = mapped_column(String, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[str] = mapped_column(String, nullable=False, default=utc_now_iso)
 
 
 class Customer(Base):
