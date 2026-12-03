@@ -4,7 +4,7 @@
 ## Steps
 1. [x] Backend foundation: requirements, env example, config, database, `User` model, schemas, app factory (CORS with credentials, table creation), categories-free
 2. [x] Backend auth: password hashing (bcrypt), JWT in HttpOnly `access_token` cookie, `get_current_user`, `auth_service`, `/api/auth/register|login|logout|me`, with backend tests
-3. [ ] Frontend foundation and auth screens: Vite/React/Tailwind setup, API client (`credentials: "include"`), `AuthContext`, `ProtectedRoute` and routes in `App.jsx`, `Layout` (email + Log out), shared `ui.jsx` pieces, styled `LoginPage` / `RegisterPage` with loading and error states, with Vitest tests
+3. [x] Frontend foundation and auth screens: Vite/React/Tailwind setup, API client (`credentials: "include"`), `AuthContext`, `ProtectedRoute` and routes in `App.jsx`, `Layout` (email + Log out), shared `ui.jsx` pieces, styled `LoginPage` / `RegisterPage` with loading and error states, with Vitest tests
 4. [ ] README (`## Setup`, `## Run`, `## Test`) and `.gitignore`
 
 ## Tests
