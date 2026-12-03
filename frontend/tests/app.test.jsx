@@ -7,6 +7,7 @@ import App from "../src/App.jsx";
 import { AuthProvider } from "../src/AuthContext.jsx";
 
 const ADMIN = { id: 1, name: "Admin", email: "a@x.com", role: "admin" };
+const CUSTOMER = { id: 5, name: "Cathy", email: "c@x.com", role: "customer" };
 
 const ORDERS = [
   {
@@ -79,5 +80,48 @@ describe("US-4 orders list", () => {
     mockFetch(() => json([]));
     renderApp();
     expect(await screen.findByText("No orders found")).toBeTruthy();
+  });
+});
+
+describe("US-18 view payments", () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.restoreAllMocks());
+
+  function renderPayments(summary) {
+    localStorage.setItem("laundry_token", "t");
+    global.fetch = vi.fn((url) => {
+      if (url === "/api/auth/me") return json(CUSTOMER);
+      if (url === "/api/orders/7/payment-summary") return json(summary);
+      return json({ detail: "not found" }, false);
+    });
+    return render(
+      <MemoryRouter initialEntries={["/orders/7"]}>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+  }
+
+  it("US18-AC1 shows paid, balance and Partially Paid state with entries", async () => {
+    renderPayments({
+      order_id: 7, total: 100, paid_amount: 40, balance: 60, payment_state: "partial",
+      payments: [{ id: 1, order_id: 7, amount: 40, method: "cash", paid_at: "2024-05-01T10:00:00", reference: "R1" }],
+    });
+    expect(await screen.findByText("Partially Paid")).toBeTruthy();
+    expect(screen.getByTestId("pay-total").textContent).toBe("₹100.00");
+    expect(screen.getByTestId("pay-paid").textContent).toBe("₹40.00");
+    expect(screen.getByTestId("pay-balance").textContent).toBe("₹60.00");
+    expect(screen.getByText("cash")).toBeTruthy();
+    expect(screen.getByText("R1")).toBeTruthy();
+  });
+
+  it("US18-AC2 shows Unpaid state with empty payments message", async () => {
+    renderPayments({
+      order_id: 7, total: 80, paid_amount: 0, balance: 80, payment_state: "unpaid", payments: [],
+    });
+    expect(await screen.findByText("Unpaid")).toBeTruthy();
+    expect(screen.getByTestId("pay-balance").textContent).toBe("₹80.00");
+    expect(screen.getByText("No payments yet")).toBeTruthy();
   });
 });
