@@ -27,7 +27,7 @@ describe("Orders create form", () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it("computes the live total and posts the order", async () => {
+  it("US7-AC1: computes the live total and posts the order", async () => {
     const user = userEvent.setup();
     render(<Orders />);
 
@@ -50,13 +50,13 @@ describe("Orders create form", () => {
     });
   });
 
-  it("disables submit until a customer and item are chosen", async () => {
+  it("US7-AC2: disables submit until a customer and item are chosen", async () => {
     render(<Orders />);
     await screen.findByLabelText("Customer");
     expect(screen.getByRole("button", { name: "Create order" })).toBeDisabled();
   });
 
-  it("shows the server error when creation fails", async () => {
+  it("US7-AC3: shows the server error when creation fails", async () => {
     fetchMock.mockImplementation((url, opts = {}) => {
       if (url === "/api/customers") return jsonResponse(customers);
       if (url === "/api/services") return jsonResponse(services);
