@@ -1,6 +1,14 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, Numeric, String
+from sqlalchemy import (
+    Boolean,
+    Column,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    Text,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -15,6 +23,7 @@ def utc_now_iso() -> str:
 utcnow = utc_now_iso
 
 
+now_iso = utc_now_iso
 class User(Base):
     __tablename__ = "users"
 
@@ -65,3 +74,59 @@ class Feedback(Base):
     created_at = Column(String, default=utc_now_iso)
     order = relationship("Order")
     customer = relationship("Customer")
+    name = Column(Text, nullable=False)
+    email = Column(Text)
+    phone = Column(Text)
+    address = Column(Text)
+    created_at = Column(Text, default=now_iso)
+class Service(Base):
+    __tablename__ = "services"
+    name = Column(Text, nullable=False)
+    unit = Column(String, nullable=False)  # kg|item
+    price = Column(Numeric(10, 2), nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
+class TimeSlot(Base):
+    __tablename__ = "time_slots"
+    label = Column(Text, nullable=False)
+    start_time = Column(String, nullable=False)
+    end_time = Column(String, nullable=False)
+    is_active = Column(Boolean, default=True, nullable=False)
+    payment_state = Column(String, default="unpaid", nullable=False)  # unpaid|partial|paid
+    pickup_slot_id = Column(Integer, ForeignKey("time_slots.id"))
+    delivery_slot_id = Column(Integer, ForeignKey("time_slots.id"))
+    created_at = Column(Text, default=now_iso)
+    tasks = relationship("DeliveryTask", back_populates="order")
+class OrderItem(Base):
+    __tablename__ = "order_items"
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    service_id = Column(Integer, ForeignKey("services.id"), nullable=False)
+    service_name = Column(Text, nullable=False)
+    unit_price = Column(Numeric(10, 2), nullable=False)
+    quantity = Column(Numeric(10, 2), nullable=False)
+    line_total = Column(Numeric(10, 2), nullable=False)
+class OrderStatusHistory(Base):
+    __tablename__ = "order_status_history"
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    status = Column(String, nullable=False)
+    changed_by = Column(Integer, ForeignKey("users.id"))
+    note = Column(Text)
+    changed_at = Column(Text, default=now_iso)
+class DeliveryTask(Base):
+    __tablename__ = "delivery_tasks"
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    task_type = Column(String, nullable=False)  # pickup|delivery
+    partner_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    status = Column(String, default="pending", nullable=False)  # pending|assigned|done
+    updated_at = Column(Text, default=now_iso)
+    order = relationship("Order", back_populates="tasks")
+    partner = relationship("User")
+class Payment(Base):
+    __tablename__ = "payments"
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    amount = Column(Numeric(10, 2), nullable=False)
+    method = Column(String, nullable=False)  # cash|card|upi
+    paid_at = Column(Text, default=now_iso)
+    reference = Column(Text)
+    recorded_by = Column(Integer, ForeignKey("users.id"))
+    comment = Column(Text)
+    created_at = Column(Text, default=now_iso)

@@ -1,5 +1,7 @@
 import os
+import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 
 import pytest
@@ -8,6 +10,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app import models
 from app.database import Base, get_db
 from app.main import create_app
 from app.models import User
@@ -47,6 +50,12 @@ def db(session_factory):
 
 
 @pytest.fixture()
+def db_session(session_factory):
+    db = session_factory()
+    try:
+        yield db
+    finally:
+        db.close()
 def client(session_factory):
     app = create_app()
 
@@ -101,3 +110,19 @@ def auth(make_user):
         return {"Authorization": f"Bearer {create_access_token(user)}"}
 
     return _auth
+def make_user(db, role, email=None, name=None):
+    user = models.User(
+        name=name or role.title(),
+        email=email or f"{role}@example.com",
+        phone="000",
+        password_hash=hash_password("pw12345678"),
+        role=role,
+    )
+    db.add(user)
+    db.commit()
+    return user
+def make_headers(db_session):
+    def _make(role, email=None, name=None):
+        user = make_user(db_session, role, email, name)
+        token = create_access_token(user)
+        return user, {"Authorization": f"Bearer {token}"}

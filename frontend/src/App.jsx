@@ -6,8 +6,9 @@ import { Spinner } from "./components/ui.jsx";
 import Login from "./pages/Login.jsx";
 import Feedback from "./pages/Feedback.jsx";
 import Users from "./pages/admin/Users.jsx";
+import Orders from "./pages/staff/Orders.jsx";
 
-function RequireRole({ roles, children }) {
+export function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
   if (loading) return <Spinner label="Loading…" />;
   if (!user) return <Navigate to="/login" replace />;
@@ -50,6 +51,9 @@ export default function App() {
           </RequireRole>
         }
       />
+        path="/orders"
+          <RequireRole roles={["admin", "staff"]}>
+            <Orders />
       <Route path="/" element={<Home />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
