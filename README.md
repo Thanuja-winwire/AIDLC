@@ -21,9 +21,11 @@ Environment variables (`backend/.env`):
 |---|---|---|
 | `DATABASE_URL` | `sqlite:///./laundry.db` | Database connection |
 | `SECRET_KEY` | `change-me-to-a-long-random-string` | Signs sign-in tokens |
-| `TOKEN_EXPIRE_MINUTES` | `480` | Token lifetime |
+| `TOKEN_EXPIRE_MINUTES` | `60` | Token lifetime |
+| `ADMIN_NAME` | `Administrator` | Seeded admin name (optional) |
 | `ADMIN_EMAIL` | `admin@example.com` | Seeded admin (optional) |
 | `ADMIN_PASSWORD` | `Admin@12345` | Seeded admin password (optional) |
+| `CORS_ORIGINS` | `http://localhost:5173` | Allowed frontend origins |
 
 Frontend:
 
@@ -50,7 +52,8 @@ cd frontend && npm run dev     # http://localhost:5173
 ```
 
 Backend API: http://localhost:8000. On first start an Admin is seeded from
-`ADMIN_EMAIL` / `ADMIN_PASSWORD`. Change these outside local development.
+`ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults: `admin@example.com` / `Admin@12345`).
+Change these outside local development.
 
 ## Test
 
