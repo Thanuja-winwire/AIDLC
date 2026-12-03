@@ -1,4 +1,4 @@
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -62,3 +62,23 @@ class OrderListItem(BaseModel):
     pickup_date: Optional[str] = None
     delivery_date: Optional[str] = None
     created_at: Optional[str] = None
+
+
+class PaymentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    order_id: int
+    amount: float
+    method: str
+    paid_at: Optional[str] = None
+    reference: Optional[str] = None
+
+
+class PaymentSummary(BaseModel):
+    order_id: int
+    total: float
+    paid_amount: float
+    balance: float
+    payment_state: Literal["unpaid", "partial", "paid"]
+    payments: List[PaymentOut]
