@@ -1,15 +1,35 @@
-import os
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings:
-    """Settings read from environment variables, with local-dev defaults."""
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    def __init__(self) -> None:
-        self.secret_key = os.getenv("SECRET_KEY", "dev-secret-change-me")
-        self.token_expire_minutes = int(os.getenv("TOKEN_EXPIRE_MINUTES", "60"))
-        self.frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
-        self.database_url = os.getenv("DATABASE_URL", "sqlite:///./expenses.db")
+    database_url: str = "sqlite:///./app.db"
+    jwt_secret: str = "dev-only-secret-change-me"
+    jwt_expire_minutes: int = 60
+    cors_origins: str = "http://localhost:5173"
+    cookie_secure: bool = False
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    # Aliases kept for code written against the expense-story naming.
+    @property
+    def secret_key(self) -> str:
+        return self.jwt_secret
+
+    @property
+    def token_expire_minutes(self) -> int:
+        return self.jwt_expire_minutes
+
+    @property
+    def frontend_origin(self) -> str:
+        return self.cors_origin_list[0] if self.cors_origin_list else ""
+
+
+settings = Settings()
 
 
 def get_settings() -> Settings:
-    return Settings()
+    return settings

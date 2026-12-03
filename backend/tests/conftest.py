@@ -4,8 +4,9 @@ import tempfile
 from pathlib import Path
 
 # Must be set before the app is imported so the engine uses a temp database.
-_tmp = tempfile.mkdtemp()
-os.environ["DATABASE_URL"] = f"sqlite:///{Path(_tmp) / 'test.db'}"
+_db_dir = tempfile.mkdtemp()
+os.environ["DATABASE_URL"] = f"sqlite:///{_db_dir}/test.db"
+os.environ["JWT_SECRET"] = "test-secret"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest  # noqa: E402

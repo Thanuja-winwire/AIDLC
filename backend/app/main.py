@@ -3,25 +3,30 @@ import importlib
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app import models  # noqa: F401  (registers tables)
-from app.config import get_settings
+from app import models  # noqa: F401  (register tables)
+from app.config import settings
 from app.database import Base, engine
 
-# Routers are owned by different stories; register whichever are present.
-ROUTER_MODULES = ["auth", "categories", "expenses", "summary"]
+# Routers owned by other stories; register whichever are present.
+OPTIONAL_ROUTER_MODULES = ["categories", "expenses", "summary"]
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Expense Tracker")
+    app = FastAPI(title="Expense Tracker API")
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[get_settings().frontend_origin],
+        allow_origins=settings.cors_origin_list,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
     Base.metadata.create_all(bind=engine)
-    for name in ROUTER_MODULES:
+
+    from app.routers import auth
+
+    app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+
+    for name in OPTIONAL_ROUTER_MODULES:
         try:
             module = importlib.import_module(f"app.routers.{name}")
         except ModuleNotFoundError as exc:

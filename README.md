@@ -1,10 +1,13 @@
 # Expense Tracker
 
-FastAPI backend (SQLite) for tracking personal expenses. This story (US-3) covers editing and deleting an expense.
+FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
+This covers US-1 (register, log in and log out) and US-3 (edit and delete an expense).
 
 ## Setup
 
-Prerequisites: Python 3.11+.
+Prerequisites: Python 3.11+, Node.js 18+ and npm.
+
+Backend:
 
 ```bash
 cd backend
@@ -14,27 +17,51 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Environment variables (`backend/.env`):
+Environment variables (set in `backend/.env`):
 
 | Variable | Example | Purpose |
 |---|---|---|
-| `SECRET_KEY` | `change-me-to-a-long-random-string` | Signs login tokens |
-| `TOKEN_EXPIRE_MINUTES` | `60` | Login token lifetime |
-| `FRONTEND_ORIGIN` | `http://localhost:5173` | Allowed CORS origin |
-| `DATABASE_URL` | `sqlite:///./expenses.db` | Database connection |
+| `DATABASE_URL` | `sqlite:///./app.db` | SQLAlchemy database URL |
+| `JWT_SECRET` | `change-me-to-a-long-random-string` | Secret used to sign session tokens |
+| `JWT_EXPIRE_MINUTES` | `60` | Session lifetime in minutes |
+| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
+| `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+```
 
 ## Run
+
+Start the backend (http://localhost:8000, interactive docs at /docs):
 
 ```bash
 cd backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-API at http://localhost:8000 (interactive docs at http://localhost:8000/docs).
+Start the frontend in a second terminal (http://localhost:5173). Vite proxies `/api` to port 8000:
+
+```bash
+cd frontend
+npm run dev
+```
 
 ## Test
 
+Backend (from `backend/`):
+
 ```bash
 cd backend
-pytest
+python -m pytest tests -v
+```
+
+Frontend (from `frontend/`):
+
+```bash
+cd frontend
+npm test
 ```
