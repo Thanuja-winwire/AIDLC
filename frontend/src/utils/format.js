@@ -10,17 +10,16 @@ export function formatAmount(value) {
 
 export function formatCurrency(value) {
   const n = Number(value);
-  return currency.format(Number.isFinite(n) ? n : 0);
+  return Number.isFinite(n) ? currency.format(n) : "";
 }
 
 // Accepts "YYYY-MM" and returns e.g. "March 2024".
 export function formatMonth(value) {
   const [y, m] = String(value || "").split("-").map(Number);
-  if (!y || !m) return "";
+  if (!y || !m || m < 1 || m > 12) return "";
   return new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
-export const formatCurrency = formatAmount;
 // Accepts "YYYY-MM-DD" and formats without timezone shifting.
 export function formatDate(value) {
   if (!value) return "";
@@ -31,14 +30,6 @@ export function formatDate(value) {
     month: "short",
     day: "numeric",
   });
-}
-
-// Accepts "YYYY-MM" and returns e.g. "May 2024".
-export function formatMonth(value) {
-  if (!value) return "";
-  const [y, m] = String(value).slice(0, 7).split("-").map(Number);
-  if (!y || !m || m < 1 || m > 12) return "";
-  return new Date(y, m - 1, 1).toLocaleDateString("en-US", { year: "numeric", month: "short" });
 }
 
 export function todayISO() {
