@@ -1,27 +1,52 @@
-import { NavLink } from "react-router-dom";
+import React from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
+import { Button } from "./ui.jsx";
+
+const ROLE_LABELS = {
+  admin: "Admin",
+  staff: "Staff",
+  delivery_partner: "Delivery Partner",
+  customer: "Customer",
+};
 
 export default function Layout({ children }) {
-  const { isAuthenticated, signOut } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <div className="shell">
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            L
-          </span>
-          <span className="brand-name">Laundry Admin</span>
+          <span className="brand-mark" aria-hidden="true">🧺</span>
+          <span>Laundry Management</span>
         </div>
         <nav className="nav" aria-label="Main">
-          <NavLink to="/admin/catalog" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-            Service catalog
-          </NavLink>
+          {user?.role === "admin" && (
+            <>
+              <NavLink to="/admin/users" className={({ isActive }) => (isActive ? "active" : "")}>
+                Users
+              </NavLink>
+              <NavLink to="/admin/catalog" className={({ isActive }) => (isActive ? "active" : "")}>
+                Service catalog
+              </NavLink>
+            </>
+          )}
         </nav>
-        {isAuthenticated && (
-          <button type="button" className="btn btn-ghost" onClick={signOut}>
+        <div className="user-box">
+          <div className="user-meta">
+            <strong>{user?.name}</strong>
+            <span className="muted">{ROLE_LABELS[user?.role] ?? user?.role}</span>
+          </div>
+          <Button variant="secondary" onClick={onLogout}>
             Sign out
-          </button>
-        )}
+          </Button>
+        </div>
       </header>
       <main className="content">{children}</main>
     </div>

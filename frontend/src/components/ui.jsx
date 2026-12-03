@@ -1,17 +1,63 @@
-export function Button({ variant = "primary", className = "", ...props }) {
-  return <button type="button" className={`btn btn-${variant} ${className}`} {...props} />;
+import React from "react";
+
+export function Button({ variant = "primary", loading = false, className = "", children, ...rest }) {
+  return (
+    <button
+      className={`btn btn-${variant} ${className}`.trim()}
+      disabled={loading || rest.disabled}
+      {...rest}
+    >
+      {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
+      {children}
+    </button>
+  );
+}
+
+export function Field({ label, id, htmlFor, hint, error, children }) {
+  const target = id || htmlFor;
+  return (
+    <div className="field">
+      <label htmlFor={target}>{label}</label>
+      {children}
+      {hint && <small>{hint}</small>}
+      {error && <p className="field-error">{error}</p>}
+    </div>
+  );
+}
+
+export function Alert({ kind = "error", children }) {
+  if (!children) return null;
+  return (
+    <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
+      {children}
+    </div>
+  );
 }
 
 export function Badge({ tone = "neutral", children }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
 
-export function Spinner({ label = "Loading" }) {
+export function Spinner({ label }) {
   return (
-    <div className="state" role="status" aria-live="polite">
+    <div className="center-block" role="status">
       <span className="spinner" aria-hidden="true" />
-      <span>{label}…</span>
+      {label && <span className="muted">{label}</span>}
     </div>
+  );
+}
+
+export function Card({ title, action, children }) {
+  return (
+    <section className="card">
+      {(title || action) && (
+        <header className="card-header">
+          <h2>{title}</h2>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
   );
 }
 
@@ -38,16 +84,6 @@ export function ErrorBanner({ message, onRetry }) {
           Retry
         </Button>
       )}
-    </div>
-  );
-}
-
-export function Field({ label, htmlFor, hint, children }) {
-  return (
-    <div className="field">
-      <label htmlFor={htmlFor}>{label}</label>
-      {children}
-      {hint && <small>{hint}</small>}
     </div>
   );
 }

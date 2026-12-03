@@ -1,54 +1,44 @@
-# Laundry Service Catalog
+# Laundry Management
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
 
 ## Setup
 
-Prerequisites: Python 3.10+, Node.js 18+.
+Backend:
 
 ```bash
-# backend
 cd backend
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env   # adjust values as needed
+```
 
-# frontend
-cd ../frontend
+Frontend:
+
+```bash
+cd frontend
 npm install
 ```
 
-Environment variables (backend `.env`):
-
-| Variable | Example |
-|---|---|
-| `DATABASE_URL` | `sqlite:///./app.db` |
-| `JWT_SECRET` | `change-me-in-production` |
-| `JWT_ALGORITHM` | `HS256` |
-| `JWT_EXPIRE_MINUTES` | `60` |
-| `CORS_ORIGINS` | `http://localhost:5173` |
-
 ## Run
+
+Start both together (the frontend proxies `/api` to the backend):
 
 ```bash
 # terminal 1 - API on http://localhost:8000
-cd backend
-uvicorn app.main:app --reload --port 8000
-
-# terminal 2 - UI on http://localhost:5173 (proxies /api to port 8000)
-cd frontend
-npm run dev
+cd backend && uvicorn app.main:app --port 8000 --reload
+# terminal 2 - UI on http://localhost:5173
+cd frontend && npm run dev
 ```
+
+On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
+
+The admin Service Catalog is at `/admin/catalog`; the API is `/api/services`.
 
 ## Test
 
 ```bash
-# backend
-cd backend
-pytest
-
-# frontend
-cd frontend
-npm test
+cd backend && pytest --cov=app
+cd frontend && npm test
 ```
