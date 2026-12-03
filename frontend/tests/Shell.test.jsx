@@ -36,14 +36,20 @@ afterEach(() => {
 });
 
 describe("Layout", () => {
-  it("renders the brand and its children", () => {
+  it("renders the brand and its children", async () => {
+    stubFetch(200);
     render(
-      <Layout>
-        <p>Inside</p>
-      </Layout>
+      <MemoryRouter>
+        <AuthProvider>
+          <Layout>
+            <p>Inside</p>
+          </Layout>
+        </AuthProvider>
+      </MemoryRouter>
     );
     expect(screen.getByText("Expense Tracker")).toBeInTheDocument();
     expect(screen.getByText("Inside")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("user-email")).toHaveTextContent("a@b.com"));
   });
 });
 
@@ -73,13 +79,13 @@ describe("AuthContext", () => {
 
   it("throws when useAuth is used outside the provider", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(() => render(<Probe />)).toThrow("useAuth must be used within AuthProvider");
+    expect(() => render(<Probe />)).toThrow("useAuth must be used within an AuthProvider");
     spy.mockRestore();
   });
 });
 
 describe("App routing", () => {
-  it("sends an anonymous visitor to the sign-in placeholder", async () => {
+  it("sends an anonymous visitor to the sign-in page", async () => {
     stubFetch(401);
     render(
       <MemoryRouter initialEntries={["/transactions"]}>
@@ -88,13 +94,13 @@ describe("App routing", () => {
         </AuthProvider>
       </MemoryRouter>
     );
-    await waitFor(() => expect(screen.getByText("Sign in")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Welcome back")).toBeInTheDocument());
   });
 
   it("shows the transactions page to a signed-in user", async () => {
     stubFetch(200);
     render(
-      <MemoryRouter initialEntries={["/unknown"]}>
+      <MemoryRouter initialEntries={["/transactions"]}>
         <AuthProvider>
           <App />
         </AuthProvider>
