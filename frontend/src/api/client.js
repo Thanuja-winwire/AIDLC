@@ -1,5 +1,5 @@
 export class ApiError extends Error {
-  constructor(status, message, detail) {
+  constructor(message, status, detail) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -7,47 +7,59 @@ export class ApiError extends Error {
   }
 }
 
-function messageFromDetail(detail, fallback) {
+function extractMessage(data, fallback) {
+  if (!data) return fallback;
+  const { detail } = data;
   if (typeof detail === "string") return detail;
   if (Array.isArray(detail) && detail.length > 0) {
-    return detail.map((d) => d.msg || String(d)).join("; ");
+    const first = detail[0];
+    const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : null;
+    const msg = first.msg || fallback;
+    return field && field !== "body" ? `${field}: ${msg}` : msg;
   }
   return fallback;
 }
 
-async function request(method, path, body) {
-  const options = {
-    method,
-    credentials: "include",
-    headers: {},
-  };
-  if (body !== undefined) {
-    options.headers["Content-Type"] = "application/json";
-    options.body = JSON.stringify(body);
+export async function request(path, { method = "GET", body } = {}) {
+  let response;
+  try {
+    response = await fetch(path, {
+      method,
+      credentials: "include",
+      headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError("Unable to reach the server. Please try again.", 0);
   }
-  const res = await fetch(path, options);
+
+  if (response.status === 204) return null;
+
   let data = null;
   try {
-    data = await res.json();
+    data = await response.json();
   } catch {
     data = null;
   }
-  if (!res.ok) {
-    const detail = data && data.detail;
+
+  if (!response.ok) {
     throw new ApiError(
-      res.status,
-      messageFromDetail(detail, `Request failed (${res.status})`),
-      detail
+      extractMessage(data, "Something went wrong. Please try again."),
+      response.status,
+      data ? data.detail : undefined
     );
   }
   return data;
 }
 
 export const api = {
-  get: (path) => request("GET", path),
-  post: (path, body) => request("POST", path, body),
-  listExpenses: () => request("GET", "/api/expenses"),
-  createExpense: (payload) => request("POST", "/api/expenses", payload),
-  listCategories: () => request("GET", "/api/categories"),
-  me: () => request("GET", "/api/auth/me"),
+  get: (path) => request(path),
+  post: (path, body) => request(path, { method: "POST", body }),
+  register: (email, password) => request("/api/auth/register", { method: "POST", body: { email, password } }),
+  login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
+  logout: () => request("/api/auth/logout", { method: "POST" }),
+  me: () => request("/api/auth/me"),
+  listExpenses: () => request("/api/expenses"),
+  createExpense: (payload) => request("/api/expenses", { method: "POST", body: payload }),
+  listCategories: () => request("/api/categories"),
 };

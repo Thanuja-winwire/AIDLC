@@ -1,11 +1,14 @@
 # Expense Tracker
 
-A web app for tracking personal expenses. This slice (US-2) lets a logged-in user add an expense (amount, category, date) and see it appear at the top of their list straight away.
+FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
+This covers US-1 (register, log in and log out) and US-2 (add an expense with amount, category and date, and see it at the top of your list straight away).
 
-- **Backend**: FastAPI, SQLAlchemy, SQLite (`backend/`)
-- **Frontend**: React, Vite, Tailwind CSS (`frontend/`)
+- **Backend**: FastAPI, SQLAlchemy, SQLite
+- **Frontend**: React, Vite, Tailwind CSS
 
 ## Setup
+
+Prerequisites: Python 3.11+, Node.js 18+ and npm.
 
 Backend:
 
@@ -14,8 +17,20 @@ cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # then edit values as needed
+cp .env.example .env
 ```
+
+Environment variables (set in `backend/.env`):
+
+| Variable | Example | Purpose |
+|---|---|---|
+| `DATABASE_URL` | `sqlite:///./app.db` | SQLAlchemy database URL |
+| `JWT_SECRET` | `change-me-to-a-long-random-string` | Secret used to sign session tokens |
+| `JWT_ALGORITHM` | `HS256` | Token signing algorithm |
+| `JWT_EXPIRE_MINUTES` | `60` | Session lifetime in minutes |
+| `COOKIE_NAME` | `access_token` | Name of the session cookie |
+| `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
+| `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
 
 Frontend:
 
@@ -26,28 +41,32 @@ npm install
 
 ## Run
 
-Start both halves together. The frontend dev server proxies `/api` to the backend on port 8000.
+Start the backend (http://localhost:8000):
 
 ```bash
-# Terminal 1 - backend (http://localhost:8000)
 cd backend
 uvicorn app.main:app --reload --port 8000
+```
 
-# Terminal 2 - frontend (http://localhost:5173)
+Start the frontend in a second terminal (http://localhost:5173). Vite proxies `/api` to port 8000:
+
+```bash
 cd frontend
 npm run dev
 ```
 
-Login and registration belong to US-1. Until it is merged, `/login` is a placeholder and `/api/auth/me` is not available.
-
 ## Test
 
-```bash
-# Backend
-cd backend
-pytest
+Backend (from `backend/`):
 
-# Frontend
+```bash
+cd backend
+python -m pytest tests -v
+```
+
+Frontend (from `frontend/`):
+
+```bash
 cd frontend
 npm test
 ```

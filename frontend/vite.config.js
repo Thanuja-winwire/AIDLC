@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Dev server on 5173 proxies /api to the backend on 8000 (uvicorn default),
-// so the httpOnly auth cookie is same-origin and no CORS setup is needed locally.
+// The backend runs on port 8000 by default; /api is proxied so the
+// HttpOnly session cookie is same-origin during local development.
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -15,6 +15,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.js"],
+    include: ["tests/**/*.test.{js,jsx}"],
     css: false,
   },
 });

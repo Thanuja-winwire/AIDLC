@@ -4,8 +4,8 @@ import tempfile
 from pathlib import Path
 
 # Must be set before the app is imported: the engine is built at import time.
-_tmp_dir = tempfile.mkdtemp(prefix="expense-tests-")
-os.environ["DATABASE_URL"] = f"sqlite:///{Path(_tmp_dir) / 'test.db'}"
+_db_dir = tempfile.mkdtemp(prefix="expense-tests-")
+os.environ["DATABASE_URL"] = f"sqlite:///{Path(_db_dir) / 'test.db'}"
 os.environ["JWT_SECRET"] = "test-secret"
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -58,6 +58,7 @@ def auth_cookie():
     return _cookie
 
 
-@pytest.fixture
+@pytest.fixture()
 def client():
-    return TestClient(app)
+    with TestClient(app) as c:
+        yield c

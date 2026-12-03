@@ -1,42 +1,50 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import Layout from "./components/Layout";
+import { FullPageSpinner } from "./components/ui";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import TransactionsPage from "./pages/TransactionsPage";
 
-import Layout from "./components/Layout.jsx";
-import { Card, Spinner } from "./components/ui.jsx";
-import { useAuth } from "./context/AuthContext.jsx";
-import TransactionsPage from "./pages/TransactionsPage.jsx";
-
-function LoginPlaceholder() {
-  // Replaced by US-1's login page when it merges.
-  return (
-    <Card className="mx-auto max-w-md p-8 text-center">
-      <h1 className="text-lg font-semibold text-slate-900">Sign in</h1>
-      <p className="mt-1 text-slate-500">The sign-in page is coming soon.</p>
-    </Card>
-  );
+export function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <FullPageSpinner />;
+  if (!user) return <Navigate to="/login" replace />;
+  return <Layout>{children}</Layout>;
 }
 
-function RequireAuth({ children }) {
-  const { status } = useAuth();
-  if (status === "loading") return <Spinner label="Loading" />;
-  if (status === "anonymous") return <Navigate to="/login" replace />;
-  return children;
+function Home() {
+  // Placeholder until a later story adds the dashboard.
+  return (
+    <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-900/5">
+      <h1 className="text-xl font-semibold text-slate-900">Signed in</h1>
+      <p className="mt-2 text-sm text-slate-500">Your dashboard will appear here.</p>
+    </div>
+  );
 }
 
 export default function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/login" element={<LoginPlaceholder />} />
-        <Route
-          path="/transactions"
-          element={
-            <RequireAuth>
-              <TransactionsPage />
-            </RequireAuth>
-          }
-        />
-        <Route path="*" element={<Navigate to="/transactions" replace />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/transactions"
+        element={
+          <ProtectedRoute>
+            <TransactionsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
