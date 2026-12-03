@@ -1,7 +1,7 @@
 # Laundry Management
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
-This part covers time-slot configuration (US-03): admins add slots and activate/deactivate them.
+Includes user management (admin) and time-slot configuration (US-03): admins add slots and activate/deactivate them.
 
 ## Setup
 
@@ -11,7 +11,7 @@ Backend:
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env   # adjust values as needed
 ```
 
 Frontend:
@@ -23,19 +23,23 @@ npm install
 
 ## Run
 
-```bash
-# terminal 1 – API on http://localhost:8000
-cd backend && uvicorn app.main:app --reload --port 8000
+Start both together (the frontend proxies `/api` to the backend):
 
-# terminal 2 – UI on http://localhost:5173 (proxies /api to the backend)
-cd frontend && npm run dev
+```bash
+# terminal 1
+cd backend && uvicorn app.main:app --port 8000 --reload
+# terminal 2
+cd frontend && npm run dev     # http://localhost:5173
 ```
 
-The slot page is at `/admin/slots` and needs an admin token in `localStorage` (`laundry_token`).
+On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
+
+Sign in as the admin, then use **Users** (`/admin/users`) and **Time slots** (`/admin/slots`).
 
 ## Test
 
 ```bash
-cd backend && pytest
+cd backend && pytest --cov=app
 cd frontend && npm test
 ```

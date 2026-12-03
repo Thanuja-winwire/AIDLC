@@ -1,39 +1,57 @@
+import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { useAuth } from "./AuthContext.jsx";
+import { homePathFor, useAuth } from "./AuthContext.jsx";
 import Layout from "./components/Layout.jsx";
-import { Alert, EmptyState } from "./components/ui.jsx";
+import { Spinner } from "./components/ui.jsx";
+import Login from "./pages/Login.jsx";
+import Users from "./pages/admin/Users.jsx";
 import Slots from "./pages/admin/Slots.jsx";
 
-function AdminOnly({ children }) {
-  const { user } = useAuth();
-  if (!user) {
-    return (
-      <EmptyState icon="🔒" title="Sign in required">
-        Sign in with an administrator account to manage time slots.
-      </EmptyState>
-    );
-  }
-  if (user.role !== "admin") {
-    return <Alert tone="error">Only administrators can manage time slots.</Alert>;
-  }
-  return children;
+function RequireRole({ roles, children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner label="Loading…" />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!roles.includes(user.role)) return <Navigate to={homePathFor(user.role)} replace />;
+  return <Layout>{children}</Layout>;
+}
+
+function Home() {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner label="Loading…" />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "admin") return <Navigate to="/admin/users" replace />;
+  return (
+    <Layout>
+      <div className="empty">
+        <h2>Welcome, {user.name}</h2>
+        <p>Your workspace will appear here as more features are added.</p>
+      </div>
+    </Layout>
+  );
 }
 
 export default function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/" element={<Navigate to="/admin/slots" replace />} />
-        <Route
-          path="/admin/slots"
-          element={
-            <AdminOnly>
-              <Slots />
-            </AdminOnly>
-          }
-        />
-        <Route path="*" element={<Navigate to="/admin/slots" replace />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/admin/users"
+        element={
+          <RequireRole roles={["admin"]}>
+            <Users />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/admin/slots"
+        element={
+          <RequireRole roles={["admin"]}>
+            <Slots />
+          </RequireRole>
+        }
+      />
+      <Route path="/" element={<Home />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

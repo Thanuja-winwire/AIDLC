@@ -1,4 +1,5 @@
 // Thin fetch wrapper. All calls go to /api/... (proxied to the backend in dev).
+// Usable as api(path, {method, body}) and as api.get / api.post / api.patch.
 const TOKEN_KEY = "laundry_token";
 
 export const tokenStore = {
@@ -14,14 +15,14 @@ export class ApiError extends Error {
   }
 }
 
-function messageFrom(body, fallback) {
-  const detail = body && body.detail;
-  if (typeof detail === "string") return detail;
-  if (Array.isArray(detail) && detail.length) {
+function messageFrom(body, status) {
+  const d = body && body.detail;
+  if (typeof d === "string") return d;
+  if (Array.isArray(d) && d.length) {
     // FastAPI validation errors: [{msg: "Value error, ..."}]
-    return detail.map((d) => String(d.msg || "").replace(/^Value error, /, "")).join("; ");
+    return d.map((e) => String(e.msg || "").replace(/^Value error, /, "")).join("; ");
   }
-  return fallback;
+  return `Request failed (${status})`;
 }
 
 export async function request(path, { method = "GET", body } = {}) {
@@ -45,14 +46,14 @@ export async function request(path, { method = "GET", body } = {}) {
   try {
     data = await res.json();
   } catch {
-    /* empty body */
+    data = null;
   }
-  if (!res.ok) throw new ApiError(res.status, messageFrom(data, `Request failed (${res.status})`));
+  if (!res.ok) throw new ApiError(res.status, messageFrom(data, res.status));
   return data;
 }
 
-export const api = {
+export const api = Object.assign((path, opts) => request(path, opts), {
   get: (path) => request(path),
   post: (path, body) => request(path, { method: "POST", body }),
   patch: (path, body) => request(path, { method: "PATCH", body }),
-};
+});

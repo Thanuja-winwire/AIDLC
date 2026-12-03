@@ -1,36 +1,35 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { tokenStore } from "./api.js";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { api, tokenStore } from "./api.js";
 
 const AuthContext = createContext(null);
 
-// Reads the role from the JWT payload for UI gating only; the backend enforces access.
-function decode(token) {
-  if (!token) return null;
-  try {
-    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(atob(part));
-    if (payload.exp && payload.exp * 1000 < Date.now()) return null;
-    return { id: Number(payload.sub), role: payload.role };
-  } catch {
-    return null;
-  }
-}
-
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => tokenStore.get());
-  const user = useMemo(() => decode(token), [token]);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(Boolean(tokenStore.get()));
 
-  const signIn = useCallback((t) => {
-    tokenStore.set(t);
-    setToken(t);
+  useEffect(() => {
+    if (!tokenStore.get()) return;
+    api("/auth/me")
+      .then(setUser)
+      .catch(() => tokenStore.clear())
+      .finally(() => setLoading(false));
   }, []);
-  const signOut = useCallback(() => {
+
+  const login = useCallback(async (email, password) => {
+    const data = await api("/auth/login", { method: "POST", body: { email, password } });
+    tokenStore.set(data.access_token);
+    setUser(data.user);
+    return data.user;
+  }, []);
+
+  const logout = useCallback(() => {
     tokenStore.clear();
-    setToken(null);
+    setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, signIn, signOut }), [user, signIn, signOut]);
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
+  );
 }
 
 export function useAuth() {
@@ -38,3 +37,5 @@ export function useAuth() {
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 }
+
+export const homePathFor = (role) => (role === "admin" ? "/admin/users" : "/");
