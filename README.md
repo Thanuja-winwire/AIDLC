@@ -4,6 +4,8 @@ FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
 
 ## Setup
 
+Prerequisites: Python 3.11+ and Node.js 18+.
+
 Backend:
 
 ```bash
@@ -20,15 +22,27 @@ cd frontend
 npm install
 ```
 
+Environment variables (`backend/.env`):
+
+```
+DATABASE_URL=sqlite:///./laundry.db
+SECRET_KEY=change-me-to-a-long-random-string
+TOKEN_EXPIRE_MINUTES=60
+ADMIN_NAME=Administrator
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=Admin@12345
+CORS_ORIGINS=http://localhost:5173
+```
+
 ## Run
 
 Start both together (the frontend proxies `/api` to the backend):
 
 ```bash
-# terminal 1
+# terminal 1: API on http://localhost:8000
 cd backend && uvicorn app.main:app --port 8000 --reload
-# terminal 2
-cd frontend && npm run dev     # http://localhost:5173
+# terminal 2: web app on http://localhost:5173
+cd frontend && npm run dev
 ```
 
 On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
@@ -37,6 +51,6 @@ On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
 ## Test
 
 ```bash
-cd backend && pytest --cov=app
+cd backend && python -m pytest --cov=app
 cd frontend && npm test
 ```

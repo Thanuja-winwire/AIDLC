@@ -49,3 +49,16 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: AuthUser
+
+
+class OrderListItem(BaseModel):
+    id: int
+    customer_id: int
+    customer_name: str
+    status: str
+    total: float
+    payment_state: str
+    assigned_partner_name: Optional[str] = None
+    pickup_date: Optional[str] = None
+    delivery_date: Optional[str] = None
+    created_at: Optional[str] = None

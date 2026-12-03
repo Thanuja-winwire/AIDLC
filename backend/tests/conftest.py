@@ -1,5 +1,7 @@
 import os
+import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 os.environ.setdefault("DATABASE_URL", "sqlite://")
 
 import pytest
@@ -8,10 +10,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app import models
 from app.database import Base, get_db
 from app.main import create_app
 from app.models import User
-from app.security import hash_password
+from app.security import create_access_token, hash_password
 
 ADMIN_EMAIL = "admin@test.com"
 STAFF_EMAIL = "staff@test.com"
@@ -37,6 +40,15 @@ def session_factory():
         db.commit()
     yield factory
     engine.dispose()
+
+
+@pytest.fixture()
+def db_session(session_factory):
+    db = session_factory()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 @pytest.fixture()
@@ -68,3 +80,26 @@ def admin_headers(client):
 def staff_headers(client):
     token = login(client, STAFF_EMAIL).json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
+
+
+def make_user(db, role, email=None, name=None):
+    user = models.User(
+        name=name or role.title(),
+        email=email or f"{role}@example.com",
+        phone="000",
+        password_hash=hash_password("pw12345678"),
+        role=role,
+    )
+    db.add(user)
+    db.commit()
+    return user
+
+
+@pytest.fixture()
+def make_headers(db_session):
+    def _make(role, email=None, name=None):
+        user = make_user(db_session, role, email, name)
+        token = create_access_token(user)
+        return user, {"Authorization": f"Bearer {token}"}
+
+    return _make
