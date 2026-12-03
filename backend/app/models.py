@@ -20,6 +20,7 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+utcnow = utc_now_iso
 now_iso = utc_now_iso
 
 
@@ -78,7 +79,6 @@ class Order(Base):
     delivery_slot_id = Column(Integer, ForeignKey("time_slots.id"))
     created_by = Column(Integer, ForeignKey("users.id"))
     created_at = Column(Text, default=now_iso)
-
     customer = relationship("Customer")
     tasks = relationship("DeliveryTask", back_populates="order")
 
@@ -112,7 +112,6 @@ class DeliveryTask(Base):
     partner_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     status = Column(String, default="pending", nullable=False)  # pending|assigned|done
     updated_at = Column(Text, default=now_iso)
-
     order = relationship("Order", back_populates="tasks")
     partner = relationship("User")
 
@@ -136,3 +135,5 @@ class Feedback(Base):
     rating = Column(Integer, nullable=False)
     comment = Column(Text)
     created_at = Column(Text, default=now_iso)
+    order = relationship("Order")
+    customer = relationship("Customer")

@@ -21,6 +21,10 @@ STAFF_EMAIL = "staff@test.com"
 PASSWORD = "Passw0rd!"
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "us(id): acceptance criterion tag")
+
+
 @pytest.fixture()
 def session_factory():
     engine = create_engine(
@@ -43,12 +47,19 @@ def session_factory():
 
 
 @pytest.fixture()
+def db(session_factory):
+    session = session_factory()
+    yield session
+    session.close()
+
+
+@pytest.fixture()
 def db_session(session_factory):
-    db = session_factory()
+    session = session_factory()
     try:
-        yield db
+        yield session
     finally:
-        db.close()
+        session.close()
 
 
 @pytest.fixture()
@@ -56,11 +67,11 @@ def client(session_factory):
     app = create_app()
 
     def override_get_db():
-        db = session_factory()
+        session = session_factory()
         try:
-            yield db
+            yield session
         finally:
-            db.close()
+            session.close()
 
     app.dependency_overrides[get_db] = override_get_db
     return TestClient(app)
@@ -82,7 +93,7 @@ def staff_headers(client):
     return {"Authorization": f"Bearer {token}"}
 
 
-def make_user(db, role, email=None, name=None):
+def _create_user(session, role, email=None, name=None):
     user = models.User(
         name=name or role.title(),
         email=email or f"{role}@example.com",
@@ -90,16 +101,32 @@ def make_user(db, role, email=None, name=None):
         password_hash=hash_password("pw12345678"),
         role=role,
     )
-    db.add(user)
-    db.commit()
+    session.add(user)
+    session.commit()
     return user
+
+
+@pytest.fixture()
+def make_user(db):
+    def _make(role, email=None, name=None):
+        return _create_user(db, role, email, name)
+
+    return _make
+
+
+@pytest.fixture()
+def auth(make_user):
+    def _auth(role):
+        user = make_user(role)
+        return {"Authorization": f"Bearer {create_access_token(user)}"}
+
+    return _auth
 
 
 @pytest.fixture()
 def make_headers(db_session):
     def _make(role, email=None, name=None):
-        user = make_user(db_session, role, email, name)
-        token = create_access_token(user)
-        return user, {"Authorization": f"Bearer {token}"}
+        user = _create_user(db_session, role, email, name)
+        return user, {"Authorization": f"Bearer {create_access_token(user)}"}
 
     return _make

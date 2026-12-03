@@ -9,7 +9,7 @@ from app import models  # noqa: F401  (registers tables on Base.metadata)
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import User
-from app.routers import auth, orders, users
+from app.routers import auth, feedback, orders, users
 from app.security import hash_password
 
 
@@ -54,12 +54,13 @@ def create_app() -> FastAPI:
     )
     app.include_router(auth.router, prefix="/api")
     app.include_router(users.router, prefix="/api")
-    app.include_router(orders.router)
+    app.include_router(feedback.router)
 
     @app.get("/api/health")
     def health():
         return {"status": "ok"}
 
+    app.include_router(orders.router)
     return app
 
 

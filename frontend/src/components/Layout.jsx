@@ -21,7 +21,7 @@ export default function Layout({ children }) {
     navigate("/login");
   };
 
-  const canSeeOrders = user?.role === "admin" || user?.role === "staff";
+  const isStaffOrAdmin = user?.role === "admin" || user?.role === "staff";
 
   return (
     <div className="shell">
@@ -36,9 +36,14 @@ export default function Layout({ children }) {
               Users
             </NavLink>
           )}
-          {canSeeOrders && (
+          {isStaffOrAdmin && (
             <NavLink to="/orders" className={linkClass}>
               Orders
+            </NavLink>
+          )}
+          {isStaffOrAdmin && (
+            <NavLink to="/feedback" className={linkClass}>
+              Feedback
             </NavLink>
           )}
         </nav>
