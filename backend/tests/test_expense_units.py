@@ -1,14 +1,17 @@
+from datetime import date
+from decimal import Decimal
+
 import pytest
 from pydantic import ValidationError
 
 from app.database import SessionLocal
 from app.models import Expense, User
 from app.routers import expenses as expenses_router
-from app.schemas import ExpenseIn
+from app.schemas import ExpenseCreate
 from app.security import hash_password
 from app.services import expense_service
 
-VALID = {"amount": "12.50", "date": "2024-06-02", "category": "Bills", "description": "x"}
+VALID = {"amount": "12.50", "date": "2024-06-02", "category": "Housing", "note": "x"}
 
 
 def _user(email: str) -> int:
@@ -25,8 +28,8 @@ def _user(email: str) -> int:
 def _expense(user_id: int) -> int:
     db = SessionLocal()
     try:
-        e = Expense(user_id=user_id, amount_cents=1000, date="2024-05-01",
-                    category="Food", description="old")
+        e = Expense(user_id=user_id, amount=Decimal("10.00"), date=date(2024, 5, 1),
+                    category="Food", note="old")
         db.add(e)
         db.commit()
         return e.id
@@ -35,16 +38,16 @@ def _expense(user_id: int) -> int:
 
 
 def test_us3_ac3_schema_accepts_valid_and_rejects_invalid():
-    assert ExpenseIn(**VALID).category == "Bills"
+    assert ExpenseCreate(**VALID).category == "Housing"
     for bad in (
         {**VALID, "amount": "0"},
         {**VALID, "amount": "1.234"},
         {**VALID, "date": "nope"},
         {**VALID, "category": "Nope"},
-        {**VALID, "description": "x" * 201},
+        {**VALID, "note": "x" * 501},
     ):
         with pytest.raises(ValidationError):
-            ExpenseIn(**bad)
+            ExpenseCreate(**bad)
 
 
 def test_us3_ac1_service_update_changes_fields_in_cents():
@@ -52,10 +55,11 @@ def test_us3_ac1_service_update_changes_fields_in_cents():
     eid = _expense(uid)
     db = SessionLocal()
     try:
-        updated = expense_service.update_expense(db, uid, eid, ExpenseIn(**VALID))
-        assert updated.amount_cents == 1250
-        out = expense_service.to_out(updated)
-        assert out.amount == 12.5 and out.category == "Bills"
+        updated = expense_service.update_expense(db, uid, eid, ExpenseCreate(**VALID))
+        assert updated.amount == Decimal("12.50")
+        assert updated.category == "Housing"
+        assert updated.date == date(2024, 6, 2)
+        assert updated.note == "x"
     finally:
         db.close()
 
@@ -66,7 +70,7 @@ def test_us3_ac3_service_is_scoped_to_owner():
     eid = _expense(owner)
     db = SessionLocal()
     try:
-        assert expense_service.update_expense(db, other, eid, ExpenseIn(**VALID)) is None
+        assert expense_service.update_expense(db, other, eid, ExpenseCreate(**VALID)) is None
         assert expense_service.delete_expense(db, other, eid) is False
         assert expense_service.get_owned(db, owner, eid) is not None
     finally:

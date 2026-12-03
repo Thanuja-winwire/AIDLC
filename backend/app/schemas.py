@@ -24,59 +24,30 @@ class UserOut(BaseModel):
     email: EmailStr
 
 
-class ExpenseIn(BaseModel):
+class ExpenseCreate(BaseModel):
     amount: Decimal
-    date: str
     category: str
-    description: str | None = None
+    date: date_type
+    note: str | None = None
 
     @field_validator("amount")
     @classmethod
-    def _amount(cls, v: Decimal) -> Decimal:
+    def amount_positive(cls, v: Decimal) -> Decimal:
         if v <= 0:
-            raise ValueError("Amount must be greater than 0")
+            raise ValueError("Amount must be greater than zero")
         if v.as_tuple().exponent < -2:
             raise ValueError("Amount can have at most 2 decimal places")
         return v
 
-    @field_validator("date")
-    @classmethod
-    def _date(cls, v: str) -> str:
-        try:
-            date_type.fromisoformat(v)
-        except ValueError:
-            raise ValueError("Date must be a valid YYYY-MM-DD date")
-        return v
-
     @field_validator("category")
     @classmethod
-    def _category(cls, v: str) -> str:
-        if v not in CATEGORIES:
-            raise ValueError("Unknown category")
-        return v
-
-    @field_validator("description")
-    @classmethod
-    def _description(cls, v: str | None) -> str | None:
-        if v is not None and len(v) > 200:
-            raise ValueError("Description must be 200 characters or fewer")
-        return v
-
-
-class ExpenseOut(BaseModel):
-    id: int
-    amount: float
-    date: str
-    category: str
-    description: str | None = None
-class ExpenseCreate(BaseModel):
-    date: date_type
-    note: str | None = None
-    def amount_positive(cls, v: Decimal) -> Decimal:
-            raise ValueError("Amount must be greater than zero")
     def category_valid(cls, v: str) -> str:
+        if v not in CATEGORIES:
             raise ValueError("Category must be one of: " + ", ".join(CATEGORIES))
+        return v
+
     @field_validator("note")
+    @classmethod
     def note_clean(cls, v: str | None) -> str | None:
         if v is None:
             return None
@@ -84,7 +55,14 @@ class ExpenseCreate(BaseModel):
         if len(v) > 500:
             raise ValueError("Note must be at most 500 characters")
         return v or None
+
+
+class ExpenseOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    amount: Decimal
+    category: str
     date: date_type
     note: str | None
     created_at: datetime
