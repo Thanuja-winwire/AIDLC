@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { vi, beforeEach } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import App from "../src/App.jsx";
 import { AuthProvider, useAuth } from "../src/AuthContext.jsx";
 
@@ -23,14 +23,14 @@ function renderApp(path = "/") {
   );
 }
 
-test("US2_AC1 app shell redirects to the admin catalog and shows navigation", async () => {
+test("US2-AC1: app shell redirects to the admin catalog and shows navigation", async () => {
   renderApp("/unknown");
   expect(screen.getByText("Laundry Admin")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Service catalog" })).toBeInTheDocument();
   expect(await screen.findByText(/no services/i)).toBeInTheDocument();
 });
 
-test("US2_AC1 sign out is shown only when a token exists and clears it", async () => {
+test("US2-AC1: sign out is shown only when a token exists and clears it", async () => {
   localStorage.setItem("access_token", "tok");
   renderApp("/admin/catalog");
   await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
@@ -38,12 +38,10 @@ test("US2_AC1 sign out is shown only when a token exists and clears it", async (
   expect(screen.queryByRole("button", { name: "Sign out" })).not.toBeInTheDocument();
 });
 
-test("US2_AC1 AuthProvider signIn stores the token", async () => {
+test("US2-AC1: AuthProvider signIn stores the token", async () => {
   function Probe() {
     const { isAuthenticated, signIn } = useAuth();
-    return (
-      <button onClick={() => signIn("abc")}>{isAuthenticated ? "in" : "out"}</button>
-    );
+    return <button onClick={() => signIn("abc")}>{isAuthenticated ? "in" : "out"}</button>;
   }
   render(
     <AuthProvider>
