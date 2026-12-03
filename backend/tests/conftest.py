@@ -41,8 +41,11 @@ def session_factory():
 
 @pytest.fixture()
 def db_session(session_factory):
-    with session_factory() as db:
+    db = session_factory()
+    try:
         yield db
+    finally:
+        db.close()
 
 
 @pytest.fixture()
