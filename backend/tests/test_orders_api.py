@@ -3,7 +3,23 @@ from decimal import Decimal
 from app.models import Order, OrderStatusHistory, Service
 
 
-def test_create_order_computes_totals_and_history(client, staff_headers, customer, wash, db):
+def test_us7_ac1_two_kg_at_50_creates_placed_order_total_100(client, staff_headers, customer, wash, db):
+    svc = db.get(Service, wash.id)
+    svc.price = 50
+    db.commit()
+    r = client.post(
+        "/api/orders",
+        headers=staff_headers,
+        json={"customer_id": customer.id, "items": [{"service_id": wash.id, "quantity": 2}]},
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["id"]
+    assert body["status"] == "placed"
+    assert Decimal(str(body["total"])) == Decimal("100")
+
+
+def test_us7_ac1_create_order_computes_totals_and_history(client, staff_headers, customer, wash, db):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -19,7 +35,7 @@ def test_create_order_computes_totals_and_history(client, staff_headers, custome
     assert db.query(OrderStatusHistory).count() == 1
 
 
-def test_price_is_snapshotted(client, staff_headers, customer, wash, db):
+def test_us7_ac1_price_is_snapshotted(client, staff_headers, customer, wash, db):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -34,7 +50,7 @@ def test_price_is_snapshotted(client, staff_headers, customer, wash, db):
     assert Decimal(str(order.total)) == Decimal("5.00")
 
 
-def test_optional_pickup_and_delivery_are_stored(client, staff_headers, customer, wash):
+def test_us7_ac1_optional_pickup_and_delivery_are_stored(client, staff_headers, customer, wash):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -50,14 +66,14 @@ def test_optional_pickup_and_delivery_are_stored(client, staff_headers, customer
     assert r.json()["delivery_date"] == "2030-01-03"
 
 
-def test_no_items_is_400(client, staff_headers, customer):
+def test_us7_ac2_no_items_is_400(client, staff_headers, customer):
     r = client.post(
         "/api/orders", headers=staff_headers, json={"customer_id": customer.id, "items": []}
     )
     assert r.status_code == 400
 
 
-def test_missing_customer_id_is_400(client, staff_headers, wash):
+def test_us7_ac2_missing_customer_id_is_400(client, staff_headers, wash):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -66,7 +82,7 @@ def test_missing_customer_id_is_400(client, staff_headers, wash):
     assert r.status_code == 400
 
 
-def test_unknown_customer_is_400(client, staff_headers, wash):
+def test_us7_ac2_unknown_customer_is_400(client, staff_headers, wash):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -75,7 +91,7 @@ def test_unknown_customer_is_400(client, staff_headers, wash):
     assert r.status_code == 400
 
 
-def test_inactive_service_is_400(client, staff_headers, customer, inactive_service):
+def test_us7_ac3_inactive_service_is_400(client, staff_headers, customer, inactive_service):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -84,7 +100,7 @@ def test_inactive_service_is_400(client, staff_headers, customer, inactive_servi
     assert r.status_code == 400
 
 
-def test_unknown_service_is_400(client, staff_headers, customer):
+def test_us7_ac3_unknown_service_is_400(client, staff_headers, customer):
     r = client.post(
         "/api/orders",
         headers=staff_headers,
@@ -93,7 +109,7 @@ def test_unknown_service_is_400(client, staff_headers, customer):
     assert r.status_code == 400
 
 
-def test_requires_authentication(client, customer, wash):
+def test_us7_requires_authentication(client, customer, wash):
     r = client.post(
         "/api/orders",
         json={"customer_id": customer.id, "items": [{"service_id": wash.id, "quantity": 1}]},
@@ -101,7 +117,7 @@ def test_requires_authentication(client, customer, wash):
     assert r.status_code == 401
 
 
-def test_customer_role_is_forbidden(client, customer_headers, customer, wash):
+def test_us7_customer_role_is_forbidden(client, customer_headers, customer, wash):
     r = client.post(
         "/api/orders",
         headers=customer_headers,
