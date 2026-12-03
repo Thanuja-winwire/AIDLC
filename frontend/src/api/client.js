@@ -52,6 +52,15 @@ export async function request(path, { method = "GET", body } = {}) {
   return data;
 }
 
+/** Builds /api/expenses with optional category and month (YYYY-MM) filters. */
+function expensesPath({ category, month } = {}) {
+  const query = new URLSearchParams();
+  if (category) query.set("category", category);
+  if (month) query.set("month", month);
+  const qs = query.toString();
+  return `/api/expenses${qs ? `?${qs}` : ""}`;
+}
+
 export const api = {
   get: (path) => request(path),
   post: (path, body) => request(path, { method: "POST", body }),
@@ -59,7 +68,7 @@ export const api = {
   login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
   logout: () => request("/api/auth/logout", { method: "POST" }),
   me: () => request("/api/auth/me"),
-  listExpenses: () => request("/api/expenses"),
+  listExpenses: (filters) => request(expensesPath(filters)),
   createExpense: (payload) => request("/api/expenses", { method: "POST", body: payload }),
   listCategories: () => request("/api/categories"),
   summary: () => request("/api/summary"),
@@ -68,3 +77,6 @@ export const api = {
   getCategoryTotals: (month) =>
     request(month ? `/api/summary/by-category?month=${encodeURIComponent(month)}` : "/api/summary/by-category"),
 };
+
+export const listExpenses = api.listExpenses;
+export const listCategories = api.listCategories;

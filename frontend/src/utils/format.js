@@ -38,3 +38,17 @@ export function todayISO() {
   const dd = String(now.getDate()).padStart(2, "0");
   return `${now.getFullYear()}-${mm}-${dd}`;
 }
+
+/** Last `count` months, newest first, as {value: 'YYYY-MM', label: 'May 2024'}. */
+export function monthOptions(count = 12, now = new Date()) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    out.push({
+      value,
+      label: d.toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+    });
+  }
+  return out;
+}
