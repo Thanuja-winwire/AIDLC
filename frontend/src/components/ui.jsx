@@ -1,17 +1,30 @@
-export function Button({ variant = "primary", className = "", ...props }) {
-  return <button className={`btn btn-${variant} ${className}`} {...props} />;
+import React from "react";
+
+export function Button({ variant = "primary", loading = false, className = "", children, ...rest }) {
+  return (
+    <button
+      className={`btn btn-${variant} ${className}`.trim()}
+      disabled={loading || rest.disabled}
+      {...rest}
+    >
+      {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
+      {children}
+    </button>
+  );
 }
 
-export function Card({ title, children, className = "" }) {
+export function Field({ label, id, error, children }) {
   return (
-    <section className={`card ${className}`}>
-      {title && <h2 className="card-title">{title}</h2>}
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
       {children}
-    </section>
+      {error && <p className="field-error">{error}</p>}
+    </div>
   );
 }
 
 export function Alert({ kind = "error", children }) {
+  if (!children) return null;
   return (
     <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
       {children}
@@ -19,12 +32,30 @@ export function Alert({ kind = "error", children }) {
   );
 }
 
-export function Spinner({ label = "Loading…" }) {
+export function Badge({ tone = "neutral", children }) {
+  return <span className={`badge badge-${tone}`}>{children}</span>;
+}
+
+export function Spinner({ label }) {
   return (
-    <div className="spinner-wrap" role="status">
+    <div className="center-block" role="status">
       <span className="spinner" aria-hidden="true" />
-      <span>{label}</span>
+      {label && <span className="muted">{label}</span>}
     </div>
+  );
+}
+
+export function Card({ title, action, children, className = "" }) {
+  return (
+    <section className={`card ${className}`.trim()}>
+      {(title || action) && (
+        <header className="card-header">
+          <h2>{title}</h2>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
   );
 }
 

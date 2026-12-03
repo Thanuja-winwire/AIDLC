@@ -1,5 +1,7 @@
 # Laundry Management
 
+FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
+
 ## Create orders (US-7)
 
 `POST /api/orders` (staff/admin only) creates a priced order with status `placed`.
@@ -17,8 +19,9 @@ Backend:
 
 ```bash
 cd backend
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env   # adjust values as needed
 ```
 
 Frontend:
@@ -38,25 +41,23 @@ Environment variables (backend, read from the process environment; defaults show
 
 ## Run
 
-Backend, at http://localhost:8000:
+Start both together (the frontend proxies `/api` to the backend):
 
 ```bash
-cd backend
-uvicorn app.main:app --port 8000
+# terminal 1
+cd backend && uvicorn app.main:app --port 8000 --reload
+# terminal 2
+cd frontend && npm run dev     # http://localhost:5173
 ```
 
-Frontend, at http://localhost:5173 (proxies `/api` to port 8000):
-
-```bash
-cd frontend
-npm run dev
-```
+On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
 
 ## Test
 
 ```bash
-cd backend && pytest
+cd backend && pytest --cov=app
 cd frontend && npm test
 ```
 
-Backend tests use a staff token fixture in `tests/conftest.py`; real login comes from US-1 and US-14.
+Order tests log in as the seeded staff user from US-1 (`tests/conftest.py`).
