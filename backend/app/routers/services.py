@@ -14,8 +14,8 @@ router = APIRouter(prefix="/api/services", tags=["services"])
 _admin = require_roles("admin")
 
 
-def _validate_price(price: Decimal) -> None:
-    if price <= 0:
+def _validate_price(price: Decimal | None) -> None:
+    if price is None or price <= 0:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Price must be greater than 0")
 
 
@@ -53,8 +53,6 @@ def update_service(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Service not found")
     changes = body.model_dump(exclude_unset=True)
     if "price" in changes:
-        if changes["price"] is None:
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Price must be greater than 0")
         _validate_price(changes["price"])
     # Order items hold their own unit_price snapshot, so editing the catalog never alters existing orders.
     for field, value in changes.items():
