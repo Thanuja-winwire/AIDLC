@@ -2,7 +2,7 @@
 **Goal**: Alex can fix or remove an expense and every total, summary and chart reflects it · **Already in place**: nothing yet (the main has no code), so foundation files are created at the code map's paths if missing
 
 ## Steps
-1. [ ] **Backend foundation (shared, unlinked, only if missing)** — `requirements.txt`, `.env.example`, `config`, `database`, `models` (User, Expense), `security` (cookie auth), `categories`, `main.py`, `conftest.py`, `__init__` files
+1. [x] **Backend foundation (shared, unlinked, only if missing)** — `requirements.txt`, `.env.example`, `config`, `database`, `models` (User, Expense), `security` (cookie auth), `categories`, `main.py`, `conftest.py`, `__init__` files
 2. [ ] **Backend edit/delete** — `PUT /api/expenses/{id}` and `DELETE /api/expenses/{id}`; same validation as adding (shared expense schema); lookup filtered by the signed-in user so another user's expense returns 404; amount stored as `amount_cents`; the existing summary queries read the same table, so totals update with no extra code. Tests for edit, delete, validation, ownership and totals
 3. [ ] **Frontend foundation (shared, unlinked, only if missing)** — `package.json` (vitest, jsdom, Testing Library), vite/tailwind/postcss config, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `api/client.js` (add `updateExpense`, `deleteExpense`), `ui.jsx`, `format.js`
 4. [ ] **Frontend edit/delete** — `ExpenseForm` (edit mode, pre-filled, same checks as add), `ConfirmDialog` (delete asks first; Cancel keeps the expense), edit/delete buttons in `ExpenseTable`, with tests; `README.md` Setup/Run/Test kept complete
