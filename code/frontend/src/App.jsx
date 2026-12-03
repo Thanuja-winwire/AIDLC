@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import { FullPageSpinner } from "./components/ui";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import TransactionsPage from "./pages/TransactionsPage";
 
 export function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -13,11 +14,11 @@ export function ProtectedRoute({ children }) {
 }
 
 function Home() {
-  // Placeholder until later stories add the dashboard and transactions pages.
+  // Placeholder until a later story adds the dashboard.
   return (
     <div className="rounded-2xl bg-white p-10 text-center shadow-sm ring-1 ring-slate-900/5">
       <h1 className="text-xl font-semibold text-slate-900">Signed in</h1>
-      <p className="mt-2 text-sm text-slate-500">Your dashboard and transactions will appear here.</p>
+      <p className="mt-2 text-sm text-slate-500">Your dashboard will appear here.</p>
     </div>
   );
 }
@@ -32,6 +33,14 @@ export default function App() {
         element={
           <ProtectedRoute>
             <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/transactions"
+        element={
+          <ProtectedRoute>
+            <TransactionsPage />
           </ProtectedRoute>
         }
       />
