@@ -3,7 +3,7 @@ from sqlalchemy import func
 from app.categories import CATEGORIES
 from app.database import SessionLocal
 from app.models import Expense, User
-from app.security import COOKIE_NAME, create_access_token
+from app.security import COOKIE_NAME
 
 
 def _add(email: str, cents: int = 1000, category: str = "Food") -> int:
