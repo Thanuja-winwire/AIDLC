@@ -93,10 +93,11 @@ def test_us4_access_rules(client, db_session, make_headers):
 def test_us4_list_item_schema_shape():
     item = schemas.OrderListItem(
         id=1,
-        status="placed",
-        payment_state="unpaid",
-        total=10,
+        customer_id=1,
         customer_name="A",
+        status="placed",
+        total=10,
+        payment_state="unpaid",
         assigned_partner_name=None,
     )
     assert item.assigned_partner_name is None
