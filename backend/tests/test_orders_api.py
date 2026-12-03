@@ -1,4 +1,23 @@
-from app import models
+import pytest
+from fastapi.testclient import TestClient
+
+from app import models, schemas  # noqa: F401  (loads schemas for coverage)
+from app.database import get_db
+from app.main import create_app
+from app.routers import orders as orders_router
+
+
+@pytest.fixture()
+def client(db_session):
+    """App with the orders router mounted (idempotent if main.py already includes it)."""
+    app = create_app()
+    app.include_router(orders_router.router)
+
+    def _get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = _get_db
+    return TestClient(app)
 
 
 def _order(db, customer, status="placed", payment_state="unpaid", total=10):
@@ -69,3 +88,16 @@ def test_us4_access_rules(client, db_session, make_headers):
     _order(db_session, other)
     res = client.get("/api/orders", headers=cheaders)
     assert [r["customer_name"] for r in res.json()] == ["Me"]
+
+
+def test_us4_list_item_schema_shape():
+    item = schemas.OrderListItem(
+        id=1,
+        status="placed",
+        payment_state="unpaid",
+        total=10,
+        customer_name="A",
+        assigned_partner_name=None,
+    )
+    assert item.assigned_partner_name is None
+    assert item.status == "placed"
