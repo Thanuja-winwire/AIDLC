@@ -1,8 +1,18 @@
+from datetime import date
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import Expense, User
 from app.schemas import ExpenseCreate
+
+
+def month_range(month: str) -> tuple[date, date]:
+    """Return [start, next_month_start) for a 'YYYY-MM' string."""
+    year, mon = (int(p) for p in month.split("-"))
+    start = date(year, mon, 1)
+    end = date(year + 1, 1, 1) if mon == 12 else date(year, mon + 1, 1)
+    return start, end
 
 
 def create_expense(db: Session, user: User, data: ExpenseCreate) -> Expense:
@@ -19,12 +29,20 @@ def create_expense(db: Session, user: User, data: ExpenseCreate) -> Expense:
     return expense
 
 
-def list_expenses(db: Session, user: User) -> list[Expense]:
-    stmt = (
-        select(Expense)
-        .where(Expense.user_id == user.id)
-        .order_by(Expense.date.desc(), Expense.id.desc())
-    )
+def list_expenses(
+    db: Session,
+    user: User,
+    category: str | None = None,
+    month: str | None = None,
+) -> list[Expense]:
+    """The user's expenses, newest first, optionally filtered."""
+    stmt = select(Expense).where(Expense.user_id == user.id)
+    if category:
+        stmt = stmt.where(Expense.category == category)
+    if month:
+        start, end = month_range(month)
+        stmt = stmt.where(Expense.date >= start, Expense.date < end)
+    stmt = stmt.order_by(Expense.date.desc(), Expense.id.desc())
     return list(db.scalars(stmt))
 
 

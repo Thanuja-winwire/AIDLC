@@ -1,7 +1,7 @@
 # Expense Tracker
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
-This covers US-1 (register, log in and log out), US-2 (add an expense with amount, category and date, and see it at the top of your list straight away) and US-3 (edit and delete an expense).
+This covers US-1 (register, log in and log out), US-2 (add an expense with amount, category and date, and see it at the top of your list straight away), US-3 (edit and delete an expense) and US-4 (browse your transaction history, newest first, filtered by category and month).
 
 - **Backend**: FastAPI, SQLAlchemy, SQLite
 - **Frontend**: React, Vite, Tailwind CSS
@@ -54,6 +54,13 @@ Start the frontend in a second terminal (http://localhost:5173). Vite proxies `/
 cd frontend
 npm run dev
 ```
+
+## API (expenses)
+
+All routes need the login cookie.
+
+- `GET /api/expenses` returns your expenses, newest first. Optional filters: `category` (one of the categories) and `month` (`YYYY-MM`). An unknown category or a bad month returns 422.
+- `GET /api/categories` returns the category list.
 
 ## Test
 

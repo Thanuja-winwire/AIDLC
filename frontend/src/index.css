@@ -8,6 +8,6 @@
     @apply bg-slate-50 text-slate-900;
   }
   body {
-    @apply bg-slate-50 font-sans text-sm leading-6 text-slate-900;
+    @apply bg-slate-50 font-sans text-sm leading-6 text-slate-900 antialiased;
   }
 }

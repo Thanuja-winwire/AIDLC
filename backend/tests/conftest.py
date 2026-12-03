@@ -1,6 +1,8 @@
 import os
 import sys
 import tempfile
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 
 # Must be set before the app is imported: the engine is built at import time.
@@ -15,7 +17,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from app.config import get_settings  # noqa: E402
 from app.database import Base, SessionLocal, engine  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import User  # noqa: E402
+from app.models import Expense, User  # noqa: E402
 from app.security import COOKIE_NAME, create_access_token, hash_password  # noqa: E402
 
 
@@ -61,6 +63,33 @@ def auth_cookie():
 def client():
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture()
+def auth(client):
+    """Sign the shared test client in as the given user."""
+
+    def _auth(user: User):
+        client.cookies.set(COOKIE_NAME, create_access_token(user.id))
+
+    return _auth
+
+
+@pytest.fixture()
+def add_expense(db):
+    def _add(user, d, category="Food", amount="10.00", description=""):
+        e = Expense(
+            user_id=user.id,
+            amount=Decimal(amount),
+            category=category,
+            note=description,
+            date=date.fromisoformat(d),
+        )
+        db.add(e)
+        db.commit()
+        return e
+
+    return _add
 
 
 def _make_user_id(email: str = "alex@example.com") -> int:

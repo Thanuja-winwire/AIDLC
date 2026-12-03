@@ -1,9 +1,13 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import TransactionsPage from "../src/pages/TransactionsPage.jsx";
 import { api } from "../src/api/client.js";
+
+const sample = [
+  { id: 1, date: "2024-05-20", category: "Food", note: "Lunch", amount: 12.5 },
+];
 
 describe("TransactionsPage", () => {
   beforeEach(() => {
@@ -33,5 +37,34 @@ describe("TransactionsPage", () => {
     vi.spyOn(api, "listExpenses").mockRejectedValue(new Error("nope"));
     render(<TransactionsPage />);
     expect(await screen.findByText("nope")).toBeInTheDocument();
+  });
+
+  it("US4-AC2 changing filters refetches with category and month", async () => {
+    const list = vi.spyOn(api, "listExpenses").mockResolvedValue(sample);
+    render(<TransactionsPage />);
+    await screen.findByText("Lunch");
+    await userEvent.selectOptions(await screen.findByLabelText("Category"), "Food");
+    await waitFor(() =>
+      expect(list).toHaveBeenLastCalledWith({ category: "Food", month: "" })
+    );
+    const monthSelect = screen.getByLabelText("Month");
+    const target = monthSelect.querySelectorAll("option")[1].value;
+    await userEvent.selectOptions(monthSelect, target);
+    await waitFor(() =>
+      expect(list).toHaveBeenLastCalledWith({ category: "Food", month: target })
+    );
+  });
+
+  it("US4-AC3 shows an empty state when there are no transactions", async () => {
+    vi.spyOn(api, "listExpenses").mockResolvedValue([]);
+    render(<TransactionsPage />);
+    expect(await screen.findByText("No expenses yet")).toBeInTheDocument();
+  });
+
+  it("US4-AC3 shows a loading state, then an error state on failure", async () => {
+    vi.spyOn(api, "listExpenses").mockRejectedValue(new Error("boom"));
+    render(<TransactionsPage />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent("boom");
   });
 });
