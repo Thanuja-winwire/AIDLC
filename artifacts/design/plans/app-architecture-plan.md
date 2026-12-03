@@ -3,13 +3,13 @@
 Scope: single unit `expense-tracker` (FastAPI + SQLite backend, React frontend), covering US-1 to US-6 and FR-1 to FR-8.
 
 ## Plan Checklist
-- [ ] Generate components.md
-- [ ] Generate component-methods.md
-- [ ] Generate services.md
-- [ ] Generate component-dependency.md
-- [ ] Generate code-map.md
-- [ ] Generate app-architecture.md (consolidated)
-- [ ] Validate design completeness and consistency
+- [x] Generate components.md
+- [x] Generate component-methods.md
+- [x] Generate services.md
+- [x] Generate component-dependency.md
+- [x] Generate code-map.md
+- [x] Generate app-architecture.md (consolidated)
+- [x] Validate design completeness and consistency
 
 ## Questions
 
