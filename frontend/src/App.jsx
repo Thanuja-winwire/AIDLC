@@ -5,6 +5,7 @@ import Layout from "./components/Layout.jsx";
 import { Spinner } from "./components/ui.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import Feedback from "./pages/Feedback.jsx";
 import Users from "./pages/admin/Users.jsx";
 import Profile from "./pages/customer/Profile.jsx";
 import Orders from "./pages/staff/Orders.jsx";
@@ -50,6 +51,14 @@ export default function App() {
         element={
           <RequireRole roles={["admin"]}>
             <Users />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/feedback"
+        element={
+          <RequireRole roles={["staff", "admin"]}>
+            <Feedback />
           </RequireRole>
         }
       />
