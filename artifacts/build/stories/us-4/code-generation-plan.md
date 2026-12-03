@@ -28,3 +28,18 @@ Shared/unlinked foundation files (not in map): backend `requirements.txt`, `.env
 ## Questions
 - `GET /api/expenses` needs a logged-in user (cookie, US-1). I'll add only the minimal `get_current_user` cookie dependency in `security.py` and a minimal `/api/auth/me` is NOT built here; US-1 owns login/register. Tests will authenticate by issuing a token directly. Is that OK?
 - Edit/delete buttons are rendered per row and call handlers passed as props; the add/edit form and delete confirmation are US-2/US-3. OK?
+
+## Map additions (files missed by the original map)
+| File | Story |
+|---|---|
+| `code/frontend/src/api/transactions.js` | US-4: Browse transaction history |
+| `code/frontend/src/utils/transactions.js` | US-4: Browse transaction history |
+
+Reason: US-1's shared `client.js`, `format.js` and `ui.jsx` export different names than the plan assumed, so US-4 uses its own small modules for the list/categories calls and the formatting helpers (`formatCurrency`, `formatTransactionDate`, `monthOptions`). The `format.test.js` helper tests now cover `utils/transactions.js`.
+
+## Progress
+- [x] Step 1 Backend foundation
+- [x] Step 2 Backend list logic and tests
+- [x] Step 3 Frontend foundation
+- [x] Step 4 Frontend transactions and tests
+- [x] Step 5 README and .gitignore
