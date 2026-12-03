@@ -1,7 +1,10 @@
 # Expense Tracker
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
-This covers US-1 (register, log in and log out) and US-3 (edit and delete an expense).
+This covers US-1 (register, log in and log out), US-2 (add an expense with amount, category and date, and see it at the top of your list straight away) and US-3 (edit and delete an expense).
+
+- **Backend**: FastAPI, SQLAlchemy, SQLite
+- **Frontend**: React, Vite, Tailwind CSS
 
 ## Setup
 
@@ -23,7 +26,9 @@ Environment variables (set in `backend/.env`):
 |---|---|---|
 | `DATABASE_URL` | `sqlite:///./app.db` | SQLAlchemy database URL |
 | `JWT_SECRET` | `change-me-to-a-long-random-string` | Secret used to sign session tokens |
+| `JWT_ALGORITHM` | `HS256` | Token signing algorithm |
 | `JWT_EXPIRE_MINUTES` | `60` | Session lifetime in minutes |
+| `COOKIE_NAME` | `access_token` | Name of the session cookie |
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated allowed origins |
 | `COOKIE_SECURE` | `false` | Set `true` when served over HTTPS |
 

@@ -1,8 +1,8 @@
 CATEGORIES = [
     "Food",
     "Transport",
-    "Bills",
-    "Shopping",
+    "Housing",
+    "Utilities",
     "Entertainment",
     "Health",
     "Other",

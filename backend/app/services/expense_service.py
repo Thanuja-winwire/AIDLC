@@ -1,38 +1,50 @@
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Expense
-from app.schemas import ExpenseIn, ExpenseOut
+from app.models import Expense, User
+from app.schemas import ExpenseCreate
 
 
-def to_out(expense: Expense) -> ExpenseOut:
-    return ExpenseOut(
-        id=expense.id,
-        amount=expense.amount_cents / 100,
-        date=expense.date,
-        category=expense.category,
-        description=expense.description,
+def create_expense(db: Session, user: User, data: ExpenseCreate) -> Expense:
+    expense = Expense(
+        user_id=user.id,
+        amount=data.amount,
+        category=data.category,
+        date=data.date,
+        note=data.note,
     )
+    db.add(expense)
+    db.commit()
+    db.refresh(expense)
+    return expense
+
+
+def list_expenses(db: Session, user: User) -> list[Expense]:
+    stmt = (
+        select(Expense)
+        .where(Expense.user_id == user.id)
+        .order_by(Expense.date.desc(), Expense.id.desc())
+    )
+    return list(db.scalars(stmt))
 
 
 def get_owned(db: Session, user_id: int, expense_id: int) -> Expense | None:
     """Return the expense only if it belongs to the user."""
-    return (
-        db.query(Expense)
-        .filter(Expense.id == expense_id, Expense.user_id == user_id)
-        .first()
-    )
+    return db.scalars(
+        select(Expense).where(Expense.id == expense_id, Expense.user_id == user_id)
+    ).first()
 
 
 def update_expense(
-    db: Session, user_id: int, expense_id: int, data: ExpenseIn
+    db: Session, user_id: int, expense_id: int, data: ExpenseCreate
 ) -> Expense | None:
     expense = get_owned(db, user_id, expense_id)
     if expense is None:
         return None
-    expense.amount_cents = int(data.amount * 100)
+    expense.amount = data.amount
     expense.date = data.date
     expense.category = data.category
-    expense.description = data.description
+    expense.note = data.note
     db.commit()
     db.refresh(expense)
     return expense

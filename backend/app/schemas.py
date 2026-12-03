@@ -1,4 +1,5 @@
 from datetime import date as date_type
+from datetime import datetime
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
@@ -68,3 +69,22 @@ class ExpenseOut(BaseModel):
     date: str
     category: str
     description: str | None = None
+class ExpenseCreate(BaseModel):
+    date: date_type
+    note: str | None = None
+    def amount_positive(cls, v: Decimal) -> Decimal:
+            raise ValueError("Amount must be greater than zero")
+    def category_valid(cls, v: str) -> str:
+            raise ValueError("Category must be one of: " + ", ".join(CATEGORIES))
+    @field_validator("note")
+    def note_clean(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        v = v.strip()
+        if len(v) > 500:
+            raise ValueError("Note must be at most 500 characters")
+        return v or None
+    model_config = ConfigDict(from_attributes=True)
+    date: date_type
+    note: str | None
+    created_at: datetime
