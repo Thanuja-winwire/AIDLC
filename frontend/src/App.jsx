@@ -51,9 +51,14 @@ export default function App() {
           </RequireRole>
         }
       />
+      <Route
         path="/orders"
+        element={
           <RequireRole roles={["admin", "staff"]}>
             <Orders />
+          </RequireRole>
+        }
+      />
       <Route path="/" element={<Home />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

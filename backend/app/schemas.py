@@ -57,9 +57,13 @@ class FeedbackOut(BaseModel):
     customer_name: str
     rating: int
     comment: Optional[str] = None
-    created_at: str
+    created_at: Optional[str] = None
+
+
 class OrderListItem(BaseModel):
+    id: int
     customer_id: int
+    customer_name: str = ""
     status: str
     total: float
     payment_state: str
