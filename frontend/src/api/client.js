@@ -1,8 +1,9 @@
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status, detail) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.detail = detail;
   }
 }
 
@@ -42,14 +43,25 @@ export async function request(path, { method = "GET", body } = {}) {
   }
 
   if (!response.ok) {
-    throw new ApiError(extractMessage(data, "Something went wrong. Please try again."), response.status);
+    throw new ApiError(
+      extractMessage(data, "Something went wrong. Please try again."),
+      response.status,
+      data ? data.detail : undefined
+    );
   }
   return data;
 }
 
 export const api = {
+  get: (path) => request(path),
+  post: (path, body) => request(path, { method: "POST", body }),
   register: (email, password) => request("/api/auth/register", { method: "POST", body: { email, password } }),
   login: (email, password) => request("/api/auth/login", { method: "POST", body: { email, password } }),
   logout: () => request("/api/auth/logout", { method: "POST" }),
   me: () => request("/api/auth/me"),
+  listExpenses: () => request("/api/expenses"),
+  createExpense: (payload) => request("/api/expenses", { method: "POST", body: payload }),
+  listCategories: () => request("/api/categories"),
+  summary: () => request("/api/summary"),
+  monthly: () => request("/api/summary/monthly"),
 };
