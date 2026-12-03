@@ -62,4 +62,7 @@ export const api = {
   listExpenses: () => request("/api/expenses"),
   createExpense: (payload) => request("/api/expenses", { method: "POST", body: payload }),
   listCategories: () => request("/api/categories"),
+  getMonthlyTotals: () => request("/api/summary/monthly"),
+  getCategoryTotals: (month) =>
+    request(month ? `/api/summary/by-category?month=${encodeURIComponent(month)}` : "/api/summary/by-category"),
 };

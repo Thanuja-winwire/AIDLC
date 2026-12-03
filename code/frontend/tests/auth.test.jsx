@@ -48,14 +48,16 @@ describe("auth UI", () => {
     expect(await screen.findByRole("heading", { name: /welcome back/i })).toBeInTheDocument();
   });
 
-  it("US1-AC3: login succeeds and shows the signed-in page with the user's email", async () => {
+  it("US1-AC3: login succeeds and shows the dashboard with the user's email", async () => {
     routes["POST /api/auth/login"] = () => jsonResponse(200, { id: 1, email: "alex@example.com" });
+    routes["GET /api/summary/monthly"] = () => jsonResponse(200, []);
+    routes["GET /api/summary/by-category"] = () => jsonResponse(200, []);
     renderApp("/login");
     const user = userEvent.setup();
     await user.type(await screen.findByLabelText("Email"), "alex@example.com");
     await user.type(screen.getByLabelText("Password"), "password123");
     await user.click(screen.getByRole("button", { name: /log in/i }));
-    expect(await screen.findByRole("heading", { name: /signed in/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
     expect(screen.getByTestId("user-email")).toHaveTextContent("alex@example.com");
     const call = globalThis.fetch.mock.calls.find(([u]) => u === "/api/auth/login");
     expect(call[1].credentials).toBe("include");
@@ -74,12 +76,14 @@ describe("auth UI", () => {
 
   it("US1-AC1: registering signs the user in", async () => {
     routes["POST /api/auth/register"] = () => jsonResponse(201, { id: 2, email: "new@example.com" });
+    routes["GET /api/summary/monthly"] = () => jsonResponse(200, []);
+    routes["GET /api/summary/by-category"] = () => jsonResponse(200, []);
     renderApp("/register");
     const user = userEvent.setup();
     await user.type(await screen.findByLabelText("Email"), "new@example.com");
     await user.type(screen.getByLabelText("Password"), "password123");
     await user.click(screen.getByRole("button", { name: /create account/i }));
-    expect(await screen.findByRole("heading", { name: /signed in/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Dashboard" })).toBeInTheDocument();
   });
 
   it("US1-AC2: duplicate email shows the server error", async () => {
@@ -105,6 +109,8 @@ describe("auth UI", () => {
   it("US1-AC5: logging out returns to the login page", async () => {
     routes["GET /api/auth/me"] = () => jsonResponse(200, { id: 1, email: "alex@example.com" });
     routes["POST /api/auth/logout"] = () => jsonResponse(204, null);
+    routes["GET /api/summary/monthly"] = () => jsonResponse(200, []);
+    routes["GET /api/summary/by-category"] = () => jsonResponse(200, []);
     renderApp("/");
     const user = userEvent.setup();
     await user.click(await screen.findByRole("button", { name: /log out/i }));
