@@ -16,6 +16,19 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
+    # Aliases kept for code written against the expense-story naming.
+    @property
+    def secret_key(self) -> str:
+        return self.jwt_secret
+
+    @property
+    def token_expire_minutes(self) -> int:
+        return self.jwt_expire_minutes
+
+    @property
+    def frontend_origin(self) -> str:
+        return self.cors_origin_list[0] if self.cors_origin_list else ""
+
 
 settings = Settings()
 

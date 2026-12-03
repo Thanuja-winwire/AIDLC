@@ -1,3 +1,5 @@
+import importlib
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -6,6 +8,9 @@ from app.config import settings
 from app.database import Base, engine
 from app.routers import auth, categories, expenses, summary
 from app.routers import auth, categories, expenses
+
+# Routers owned by other stories; register whichever are present.
+OPTIONAL_ROUTER_MODULES = ["categories", "expenses", "summary"]
 
 
 def create_app() -> FastAPI:
@@ -24,6 +29,15 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+
+    for name in OPTIONAL_ROUTER_MODULES:
+        try:
+            module = importlib.import_module(f"app.routers.{name}")
+        except ModuleNotFoundError as exc:
+            if exc.name != f"app.routers.{name}":
+                raise
+            continue
+        app.include_router(module.router)
     app.include_router(expenses.router)
     app.include_router(categories.router)
     app.include_router(summary.router)

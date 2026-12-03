@@ -1,7 +1,7 @@
 # Expense Tracker
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
-This covers US-1 (register, log in and log out), US-2 (add an expense with amount, category and date, and see it at the top of your list straight away) and US-5 (dashboard with all-time and this-month totals, a monthly summary and recent transactions).
+This covers US-1 (register, log in and log out), US-2 (add an expense with amount, category and date, and see it at the top of your list straight away), US-3 (edit and delete an expense) and US-5 (dashboard with all-time and this-month totals, a monthly summary and recent transactions).
 
 - **Backend**: FastAPI, SQLAlchemy, SQLite
 - **Frontend**: React, Vite, Tailwind CSS
@@ -41,7 +41,7 @@ npm install
 
 ## Run
 
-Start the backend (http://localhost:8000):
+Start the backend (http://localhost:8000, interactive docs at /docs):
 
 ```bash
 cd backend

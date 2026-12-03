@@ -34,5 +34,4 @@ class Expense(Base):
     date: Mapped[date] = mapped_column(Date, index=True)
     note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-
     user: Mapped["User"] = relationship(back_populates="expenses")
