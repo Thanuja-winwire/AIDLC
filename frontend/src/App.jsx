@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { homePathFor, useAuth } from "./AuthContext.jsx";
 import Layout from "./components/Layout.jsx";
 import { Spinner } from "./components/ui.jsx";
+import Feedback from "./pages/Feedback.jsx";
 import Login from "./pages/Login.jsx";
 import Users from "./pages/admin/Users.jsx";
 import Orders from "./pages/staff/Orders.jsx";
@@ -47,6 +48,14 @@ export default function App() {
         element={
           <RequireRole roles={["admin", "staff"]}>
             <Orders />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/feedback"
+        element={
+          <RequireRole roles={["customer"]}>
+            <Feedback />
           </RequireRole>
         }
       />
