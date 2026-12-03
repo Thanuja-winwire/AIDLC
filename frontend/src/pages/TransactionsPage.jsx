@@ -1,63 +1,78 @@
-import { AlertCircle, Loader2, ReceiptText } from "lucide-react";
 import { useEffect, useState } from "react";
-import { listCategories, listExpenses } from "../api/transactions.js";
+import { Plus } from "lucide-react";
+
+import { api } from "../api/client.js";
+import ExpenseForm from "../components/ExpenseForm.jsx";
 import ExpenseTable from "../components/ExpenseTable.jsx";
-import { monthOptions } from "../utils/transactions.js";
-
-const SELECT =
-  "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
-
-function FilterSelect({ id, label, ...props }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-slate-600">
-        {label}
-      </label>
-      <select id={id} className={SELECT} {...props} />
-    </div>
-  );
-}
+import { Button, Card, ErrorBanner, Select, Spinner } from "../components/ui.jsx";
+import { monthOptions } from "../utils/format.js";
 
 export default function TransactionsPage({ onEdit, onDelete }) {
+  const [expenses, setExpenses] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [category, setCategory] = useState("");
   const [month, setMonth] = useState("");
-  const [categories, setCategories] = useState([]);
-  const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
+  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    listCategories().then(setCategories).catch(() => setCategories([]));
+    let cancelled = false;
+    Promise.resolve(api.listCategories())
+      .then((cats) => !cancelled && setCategories(cats))
+      .catch(() => !cancelled && setCategories([]));
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    setError(null);
-    listExpenses({ category, month })
-      .then((data) => !cancelled && setExpenses(data))
-      .catch(
-        () =>
-          !cancelled &&
-          setError("Could not load your transactions. Please try again.")
-      )
-      .finally(() => !cancelled && setLoading(false));
+    setError("");
+    api
+      .listExpenses({ category, month })
+      .then((list) => {
+        if (!cancelled) setExpenses(list);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message || "Could not load your expenses.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
   }, [category, month]);
 
+  function handleSaved(saved) {
+    // Show the new expense immediately, without waiting for a refetch.
+    setExpenses((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)]);
+    setShowForm(false);
+  }
+
   const filtered = Boolean(category || month);
 
+  const addButton = (
+    <Button onClick={() => setShowForm(true)}>
+      <Plus className="h-4 w-4" aria-hidden="true" />
+      Add expense
+    </Button>
+  );
+
   return (
-    <section className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Transactions</h1>
-        <p className="mt-1 text-sm text-slate-500">Your expenses, newest first.</p>
+    <div className="space-y-6">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Transactions</h1>
+          <p className="mt-1 text-slate-500">Your expenses, newest first.</p>
+        </div>
+        {!showForm && !loading && expenses.length > 0 && addButton}
       </div>
 
-      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <FilterSelect
+      <Card className="flex flex-wrap items-end gap-4 p-4">
+        <Select
           id="category-filter"
           label="Category"
           value={category}
@@ -69,8 +84,8 @@ export default function TransactionsPage({ onEdit, onDelete }) {
               {c}
             </option>
           ))}
-        </FilterSelect>
-        <FilterSelect
+        </Select>
+        <Select
           id="month-filter"
           label="Month"
           value={month}
@@ -82,7 +97,7 @@ export default function TransactionsPage({ onEdit, onDelete }) {
               {m.label}
             </option>
           ))}
-        </FilterSelect>
+        </Select>
         {filtered && (
           <button
             type="button"
@@ -95,45 +110,37 @@ export default function TransactionsPage({ onEdit, onDelete }) {
             Clear filters
           </button>
         )}
-      </div>
+      </Card>
 
-      {error && (
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-        >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{error}</span>
-        </div>
+      <ErrorBanner message={error} />
+
+      {showForm && (
+        <Card className="p-6">
+          <h2 className="mb-4 text-lg font-semibold text-slate-900">New expense</h2>
+          <ExpenseForm
+            categories={categories}
+            onSaved={handleSaved}
+            onCancel={() => setShowForm(false)}
+          />
+        </Card>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        {loading ? (
-          <div
-            role="status"
-            className="flex items-center justify-center gap-2 py-16 text-slate-500"
-          >
-            <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
-            <span className="text-sm">Loading transactions…</span>
-          </div>
-        ) : error ? null : expenses.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 px-6 py-16 text-center">
-            <div className="rounded-full bg-indigo-50 p-3 text-indigo-600">
-              <ReceiptText className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <h3 className="text-base font-semibold text-slate-900">
-              {filtered ? "No matching transactions" : "No transactions yet"}
-            </h3>
-            <p className="max-w-sm text-sm text-slate-500">
-              {filtered
-                ? "Try a different category or month."
-                : "Expenses you add will show up here."}
-            </p>
-          </div>
-        ) : (
-          <ExpenseTable expenses={expenses} onEdit={onEdit} onDelete={onDelete} />
-        )}
-      </div>
-    </section>
+      {loading ? (
+        <Spinner label="Loading expenses" />
+      ) : error ? null : (
+        <ExpenseTable
+          expenses={expenses}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          action={showForm || filtered ? null : addButton}
+          emptyTitle={filtered ? "No matching transactions" : "No expenses yet"}
+          emptyDescription={
+            filtered
+              ? "Try a different category or month."
+              : "Add your first expense and it will show up here."
+          }
+        />
+      )}
+    </div>
   );
 }

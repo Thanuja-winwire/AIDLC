@@ -1,10 +1,9 @@
-CATEGORIES: list[str] = [
+CATEGORIES = [
     "Food",
     "Transport",
     "Housing",
     "Utilities",
-    "Health",
     "Entertainment",
-    "Shopping",
+    "Health",
     "Other",
 ]

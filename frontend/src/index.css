@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    @apply bg-slate-50 text-slate-900;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-sm leading-6 text-slate-900 antialiased;
+  }
 }
