@@ -55,7 +55,7 @@ describe("auth UI", () => {
     await user.type(await screen.findByLabelText("Email"), "alex@example.com");
     await user.type(screen.getByLabelText("Password"), "password123");
     await user.click(screen.getByRole("button", { name: /log in/i }));
-    expect(await screen.findByRole("heading", { name: /signed in/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /dashboard/i })).toBeInTheDocument();
     expect(screen.getByTestId("user-email")).toHaveTextContent("alex@example.com");
     const call = globalThis.fetch.mock.calls.find(([u]) => u === "/api/auth/login");
     expect(call[1].credentials).toBe("include");
@@ -79,7 +79,7 @@ describe("auth UI", () => {
     await user.type(await screen.findByLabelText("Email"), "new@example.com");
     await user.type(screen.getByLabelText("Password"), "password123");
     await user.click(screen.getByRole("button", { name: /create account/i }));
-    expect(await screen.findByRole("heading", { name: /signed in/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /dashboard/i })).toBeInTheDocument();
   });
 
   it("US1-AC2: duplicate email shows the server error", async () => {
