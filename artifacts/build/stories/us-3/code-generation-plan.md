@@ -2,8 +2,8 @@
 **Goal**: Admin defines the pickup/delivery slots customers can book; only active slots are offered · **Already in place**: nothing yet (foundation files are created here as shared files, at the code map's paths)
 
 ## Steps
-1. [ ] Backend foundation (shared, unlinked): `requirements.txt`, `.env.example`, `config.py`, `database.py`, `security.py` (JWT + `require_roles`), `models.py` (all code-map tables), `main.py` (app factory, registers the slots router), package `__init__` files
-2. [ ] Slots API: `TimeSlot` schemas, `routers/slots.py` — `GET /api/slots?active_only=`, `POST /api/slots` (admin), `PATCH /api/slots/{id}` (admin; deactivating never touches orders, so existing orders keep their slot)
+1. [x] Backend foundation (shared, unlinked): `requirements.txt`, `.env.example`, `config.py`, `database.py`, `security.py` (JWT + `require_roles`), `models.py` (all code-map tables), `main.py` (app factory, registers the slots router), package `__init__` files
+2. [x] Slots API: `TimeSlot` schemas, `routers/slots.py` — `GET /api/slots?active_only=`, `POST /api/slots` (admin), `PATCH /api/slots/{id}` (admin; deactivating never touches orders, so existing orders keep their slot)
 3. [ ] Frontend foundation (shared, unlinked): `package.json`, `vite.config.js` (proxy `/api` → `localhost:8000`), `index.html`, `main.jsx`, `App.jsx` (route to the slot page), `api.js`, `AuthContext.jsx`, `styles.css`, `components/ui.jsx`, `components/Layout.jsx`
 4. [ ] Admin slot screen `pages/admin/Slots.jsx` (list, add, activate/deactivate; loading, empty and error states) and `README.md` with Setup / Run / Test
 
