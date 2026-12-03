@@ -1,22 +1,42 @@
-# Laundry Management App
+# Laundry Management
 
 FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
 
 ## Setup
+
+Backend:
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # adjust values as needed
 ```
-cd backend && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-cp .env.example .env
-cd ../frontend && npm install
+
+Frontend:
+
+```bash
+cd frontend
+npm install
 ```
 
 ## Run
-```
-cd backend && uvicorn app.main:app --reload --port 8000
-cd frontend && npm run dev     # http://localhost:5173, proxies /api to port 8000
+
+Start both together (the frontend proxies `/api` to the backend):
+
+```bash
+# terminal 1
+cd backend && uvicorn app.main:app --port 8000 --reload
+# terminal 2
+cd frontend && npm run dev     # http://localhost:5173
 ```
 
+On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+(defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
+
 ## Test
-```
-cd backend && pytest
+
+```bash
+cd backend && pytest --cov=app
 cd frontend && npm test
 ```

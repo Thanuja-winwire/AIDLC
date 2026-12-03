@@ -1,27 +1,41 @@
-import React, { createContext, useContext, useState } from "react";
-import { loadSession, saveSession } from "./api.js";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { api, tokenStore } from "./api.js";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(loadSession);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(Boolean(tokenStore.get()));
 
-  const signIn = (next) => {
-    saveSession(next);
-    setSession(next);
-  };
-  const signOut = () => {
-    saveSession(null);
-    setSession(null);
-  };
+  useEffect(() => {
+    if (!tokenStore.get()) return;
+    api("/auth/me")
+      .then(setUser)
+      .catch(() => tokenStore.clear())
+      .finally(() => setLoading(false));
+  }, []);
+
+  const login = useCallback(async (email, password) => {
+    const data = await api("/auth/login", { method: "POST", body: { email, password } });
+    tokenStore.set(data.access_token);
+    setUser(data.user);
+    return data.user;
+  }, []);
+
+  const logout = useCallback(() => {
+    tokenStore.clear();
+    setUser(null);
+  }, []);
 
   return (
-    <AuthContext.Provider value={{ session, user: session?.user || null, signIn, signOut }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={{ user, loading, login, logout }}>{children}</AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  return useContext(AuthContext);
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
+  return ctx;
 }
+
+export const homePathFor = (role) => (role === "admin" ? "/admin/users" : "/");

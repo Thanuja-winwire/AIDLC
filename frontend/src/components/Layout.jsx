@@ -1,25 +1,52 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../AuthContext.jsx";
 import { Button } from "./ui.jsx";
 
+const ROLE_LABELS = {
+  admin: "Admin",
+  staff: "Staff",
+  delivery_partner: "Delivery Partner",
+  customer: "Customer",
+};
+
 export default function Layout({ children }) {
-  const { user, signOut } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
   return (
     <div className="shell">
       <header className="topbar">
-        <span className="brand">🧺 Laundry</span>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true">🧺</span>
+          <span>Laundry Management</span>
+        </div>
         <nav className="nav">
-          {(user?.role === "staff" || user?.role === "admin") && (
-            <NavLink to="/feedback">Feedback</NavLink>
+          {user?.role === "admin" && (
+            <NavLink to="/admin/users" className={({ isActive }) => (isActive ? "active" : "")}>
+              Users
+            </NavLink>
           )}
-          {user && <span className="user-chip">{user.name} · {user.role}</span>}
-          {user && (
-            <Button variant="secondary" onClick={signOut}>
-              Sign out
-            </Button>
+          {(user?.role === "staff" || user?.role === "admin") && (
+            <NavLink to="/feedback" className={({ isActive }) => (isActive ? "active" : "")}>
+              Feedback
+            </NavLink>
           )}
         </nav>
+        <div className="user-box">
+          <div className="user-meta">
+            <strong>{user?.name}</strong>
+            <span className="muted">{ROLE_LABELS[user?.role] ?? user?.role}</span>
+          </div>
+          <Button variant="secondary" onClick={onLogout}>
+            Sign out
+          </Button>
+        </div>
       </header>
       <main className="content">{children}</main>
     </div>

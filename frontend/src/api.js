@@ -1,34 +1,41 @@
-const SESSION_KEY = "session";
+const TOKEN_KEY = "laundry_token";
 
-export function loadSession() {
-  try {
-    return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
-  } catch {
-    return null;
+export const tokenStore = {
+  get: () => localStorage.getItem(TOKEN_KEY),
+  set: (t) => localStorage.setItem(TOKEN_KEY, t),
+  clear: () => localStorage.removeItem(TOKEN_KEY),
+};
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
   }
 }
 
-export function saveSession(session) {
-  if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  else localStorage.removeItem(SESSION_KEY);
+function messageFrom(body, status) {
+  const d = body && body.detail;
+  if (typeof d === "string") return d;
+  if (Array.isArray(d) && d.length) return d.map((e) => e.msg).join("; ");
+  return `Request failed (${status})`;
 }
 
-export async function api(path, options = {}) {
-  const session = loadSession();
-  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-  if (session?.token) headers.Authorization = `Bearer ${session.token}`;
-  const res = await fetch(`/api${path}`, { ...options, headers });
-  let body = null;
+export async function api(path, { method = "GET", body } = {}) {
+  const headers = {};
+  const token = tokenStore.get();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`/api${path}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  let data = null;
   try {
-    body = await res.json();
+    data = await res.json();
   } catch {
-    body = null;
+    data = null;
   }
-  if (!res.ok) {
-    const message = typeof body?.detail === "string" ? body.detail : "Something went wrong";
-    const err = new Error(message);
-    err.status = res.status;
-    throw err;
-  }
-  return body;
+  if (!res.ok) throw new ApiError(res.status, messageFrom(data, res.status));
+  return data;
 }

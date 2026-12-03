@@ -1,67 +1,56 @@
 import React from "react";
 
-export function Button({ variant = "primary", children, ...props }) {
+export function Button({ variant = "primary", loading = false, children, ...rest }) {
   return (
-    <button className={`btn btn-${variant}`} {...props}>
+    <button className={`btn btn-${variant}`} disabled={loading || rest.disabled} {...rest}>
+      {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
       {children}
     </button>
   );
 }
 
-export function Card({ flush = false, children }) {
-  return <div className={`card${flush ? " flush" : ""}`}>{children}</div>;
+export function Field({ label, id, error, children }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {error && <p className="field-error">{error}</p>}
+    </div>
+  );
 }
 
-export function Badge({ tone = "success", children }) {
+export function Alert({ kind = "error", children }) {
+  if (!children) return null;
+  return (
+    <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
+      {children}
+    </div>
+  );
+}
+
+export function Badge({ tone = "neutral", children }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
 
-export function Spinner() {
+export function Spinner({ label }) {
   return (
-    <div className="spinner-wrap" role="status" aria-label="Loading">
-      <div className="spinner" />
+    <div className="center-block" role="status">
+      <span className="spinner" aria-hidden="true" />
+      {label && <span className="muted">{label}</span>}
     </div>
   );
 }
 
-export function EmptyState({ icon = "📭", title, message }) {
+export function Card({ title, action, children }) {
   return (
-    <div className="empty">
-      <div className="icon" aria-hidden="true">{icon}</div>
-      <h2>{title}</h2>
-      <p>{message}</p>
-    </div>
-  );
-}
-
-export function ErrorBanner({ message }) {
-  return (
-    <div className="error-banner" role="alert">
-      <span aria-hidden="true">⚠️</span>
-      <div>{message}</div>
-    </div>
-  );
-}
-
-export function Table({ columns, rows, rowKey }) {
-  return (
-    <table className="table">
-      <thead>
-        <tr>
-          {columns.map((c) => (
-            <th key={c.key}>{c.label}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row[rowKey]}>
-            {columns.map((c) => (
-              <td key={c.key}>{c.render ? c.render(row) : row[c.key]}</td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <section className="card">
+      {(title || action) && (
+        <header className="card-header">
+          <h2>{title}</h2>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
   );
 }
