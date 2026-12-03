@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -25,3 +25,27 @@ def list_expenses(
     user: User = Depends(get_current_user),
 ):
     return expense_service.list_expenses(db, user)
+
+
+@router.put("/{expense_id}", response_model=ExpenseOut)
+def edit_expense(
+    expense_id: int,
+    data: ExpenseCreate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    expense = expense_service.update_expense(db, user.id, expense_id, data)
+    if expense is None:
+        raise HTTPException(status_code=404, detail="Expense not found")
+    return expense
+
+
+@router.delete("/{expense_id}", status_code=204)
+def remove_expense(
+    expense_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    if not expense_service.delete_expense(db, user.id, expense_id):
+        raise HTTPException(status_code=404, detail="Expense not found")
+    return Response(status_code=204)
