@@ -48,6 +48,14 @@ cd frontend && npm run dev
 On first start an Admin is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`
 (defaults: `admin@example.com` / `Admin@12345`). Change these outside local development.
 
+## Pickup and delivery slots
+
+`POST /api/orders` takes `pickup_date`, `pickup_slot_id`, `delivery_date`, `delivery_slot_id`
+(plus `customer_id` for staff/admin). Dates must be valid `YYYY-MM-DD`, not in the past, delivery
+not before pickup, and both slots must exist and be active; otherwise it returns 400 `{detail}`.
+The reusable `SlotPicker` component (`frontend/src/components/SlotPicker.jsx`) loads active slots
+from `GET /api/slots?active_only=true` and reports the chosen schedule through `onChange`.
+
 ## Test
 
 ```bash
