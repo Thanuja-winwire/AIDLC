@@ -57,6 +57,23 @@ export function TextField({ label, id, ...props }) {
   );
 }
 
+export function Select({ label, id, children, ...props }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor={id} className="text-xs font-medium text-slate-600">
+        {label}
+      </label>
+      <select
+        id={id}
+        className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:opacity-50"
+        {...props}
+      >
+        {children}
+      </select>
+    </div>
+  );
+}
+
 export function ErrorAlert({ message }) {
   if (!message) return null;
   return (
@@ -136,7 +153,8 @@ export function ErrorBanner({ message }) {
   );
 }
 
-export function EmptyState({ icon: Icon, title, description, action }) {
+export function EmptyState({ icon: Icon, title, description, message, action }) {
+  const text = description ?? message;
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
       {Icon && (
@@ -145,7 +163,7 @@ export function EmptyState({ icon: Icon, title, description, action }) {
         </div>
       )}
       <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      {description && <p className="mt-1 max-w-sm text-slate-500">{description}</p>}
+      {text && <p className="mt-1 max-w-sm text-slate-500">{text}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

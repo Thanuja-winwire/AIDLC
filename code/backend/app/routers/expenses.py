@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
+from app.categories import CATEGORIES
 from app.database import get_db
 from app.models import User
 from app.schemas import ExpenseCreate, ExpenseOut
@@ -21,10 +22,14 @@ def create_expense(
 
 @router.get("", response_model=list[ExpenseOut])
 def list_expenses(
+    category: str | None = None,
+    month: str | None = Query(default=None, pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    return expense_service.list_expenses(db, user)
+    if category and category not in CATEGORIES:
+        raise HTTPException(status_code=422, detail="Unknown category")
+    return expense_service.list_expenses(db, user, category, month)
 
 
 @router.put("/{expense_id}", response_model=ExpenseOut)
