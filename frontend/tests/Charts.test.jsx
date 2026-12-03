@@ -70,7 +70,7 @@ describe("MonthlyBarChart", () => {
     render(<MonthlyBarChart />);
     const list = await screen.findByRole("list", { name: "Monthly totals" });
     const items = within(list).getAllByRole("listitem");
-    expect(items.map((i) => i.textContent)).toEqual(["Apr 2024: $20.00", "May 2024: $10.50"]);
+    expect(items.map((i) => i.textContent)).toEqual(["April 2024: $20.00", "May 2024: $10.50"]);
   });
 
   it("US6-AC3: refetches when the refresh key changes", async () => {
