@@ -4,9 +4,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session, joinedload
 
 from ..database import get_db
-from ..models import Customer, Order, User
-from ..schemas import OrderListItem
+from ..models import Customer, Order, OrderItem, Service, User
+from ..schemas import ActiveService, OrderCreate, OrderCreated, OrderItemOut, OrderListItem
 from ..security import require_roles
+from ..services import order_service
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
@@ -49,3 +50,32 @@ def list_orders(
         query = query.filter(Order.status == status)
     orders = query.order_by(Order.id.desc()).all()
     return [_to_item(o) for o in orders]
+
+
+@router.get("/services", response_model=List[ActiveService])
+def orderable_services(
+    user: User = Depends(require_roles("admin", "staff", "customer")),
+    db: Session = Depends(get_db),
+):
+    """Active services a customer can put in an order."""
+    return (
+        db.query(Service).filter(Service.is_active.is_(True)).order_by(Service.name).all()
+    )
+
+
+@router.post("", response_model=OrderCreated, status_code=201)
+def create_order(
+    payload: OrderCreate,
+    user: User = Depends(require_roles("admin", "staff", "customer")),
+    db: Session = Depends(get_db),
+):
+    order = order_service.create_order(db, user, payload)
+    items = db.query(OrderItem).filter(OrderItem.order_id == order.id).all()
+    return OrderCreated(
+        id=order.id,
+        customer_id=order.customer_id,
+        status=order.status,
+        total=float(order.total),
+        payment_state=order.payment_state,
+        items=[OrderItemOut.model_validate(i) for i in items],
+    )
