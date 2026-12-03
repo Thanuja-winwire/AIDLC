@@ -64,4 +64,7 @@ export const api = {
   listCategories: () => request("/api/categories"),
   summary: () => request("/api/summary"),
   monthly: () => request("/api/summary/monthly"),
+  getMonthlyTotals: () => request("/api/summary/monthly"),
+  getCategoryTotals: (month) =>
+    request(month ? `/api/summary/by-category?month=${encodeURIComponent(month)}` : "/api/summary/by-category"),
 };

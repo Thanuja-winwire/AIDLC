@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Receipt } from "lucide-react";
 
 import { api } from "../api/client.js";
+import CategoryPieChart from "../components/CategoryPieChart.jsx";
 import ExpenseTable from "../components/ExpenseTable.jsx";
+import MonthlyBarChart from "../components/MonthlyBarChart.jsx";
 import SummaryCards from "../components/SummaryCards.jsx";
 import { Card, EmptyState, ErrorBanner, Spinner } from "../components/ui.jsx";
 import { formatCurrency, formatMonth } from "../utils/format.js";
@@ -13,25 +15,43 @@ export default function DashboardPage() {
   const [months, setMonths] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // Bumping this key makes the charts and page data refetch. It changes whenever
+  // the user returns to the tab, so expenses changed elsewhere show up.
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") setRefreshKey((k) => k + 1);
+    };
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+
+  const load = useCallback(async (isActive) => {
+    try {
+      const [s, m] = await Promise.all([api.summary(), api.monthly()]);
+      if (!isActive()) return;
+      setSummary(s);
+      setMonths(m);
+      setError("");
+    } catch (err) {
+      if (isActive()) setError(err.message || "Could not load your dashboard.");
+    } finally {
+      if (isActive()) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
-    (async () => {
-      try {
-        const [s, m] = await Promise.all([api.summary(), api.monthly()]);
-        if (!active) return;
-        setSummary(s);
-        setMonths(m);
-      } catch (err) {
-        if (active) setError(err.message || "Could not load your dashboard.");
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
+    load(() => active);
     return () => {
       active = false;
     };
-  }, []);
+  }, [load, refreshKey]);
 
   const isEmpty = summary && summary.recent.length === 0 && months.length === 0;
 
@@ -70,6 +90,11 @@ export default function DashboardPage() {
             totalThisMonth={summary.total_this_month}
           />
 
+          <section aria-label="Spending charts" className="grid gap-6 lg:grid-cols-2">
+            <CategoryPieChart refreshKey={refreshKey} />
+            <MonthlyBarChart refreshKey={refreshKey} />
+          </section>
+
           <section aria-labelledby="monthly-heading" className="space-y-3">
             <h2 id="monthly-heading" className="text-lg font-semibold text-slate-900">
               Monthly summary
@@ -103,7 +128,12 @@ export default function DashboardPage() {
             <ExpenseTable expenses={summary.recent} />
           </section>
         </>
-      ) : null}
+      ) : (
+        <section aria-label="Spending charts" className="grid gap-6 lg:grid-cols-2">
+          <CategoryPieChart refreshKey={refreshKey} />
+          <MonthlyBarChart refreshKey={refreshKey} />
+        </section>
+      )}
     </div>
   );
 }
