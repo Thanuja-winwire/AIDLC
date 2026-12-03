@@ -1,3 +1,6 @@
-# aidlc/user-story-git
+# Laundry Management
 
-Branch 'aidlc/us1' for this AI-DLC project's code.
+Backend (FastAPI) in `backend/`, frontend (React + Vite) in `frontend/`.
+
+## Setup
+_Filled in at the end of US-4._
