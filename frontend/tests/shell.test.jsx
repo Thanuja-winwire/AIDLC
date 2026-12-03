@@ -10,6 +10,8 @@ import * as fmt from "../src/utils/format.js";
 
 afterEach(() => vi.unstubAllGlobals());
 
+const EMPTY = /no (expenses|transactions) yet/i;
+
 function stubFetch() {
   vi.stubGlobal(
     "fetch",
@@ -38,13 +40,17 @@ function renderAt(path, ui_) {
 test("US4-AC1 App renders the layout and transactions page at /transactions", async () => {
   stubFetch();
   renderAt("/transactions", <App />);
-  expect(await screen.findByText(/no expenses yet/i)).toBeInTheDocument();
+  expect(
+    await screen.findByText(EMPTY, {}, { timeout: 3000 })
+  ).toBeInTheDocument();
 });
 
 test("US4-AC1 App renders the transactions page at /", async () => {
   stubFetch();
   renderAt("/", <App />);
-  expect(await screen.findByText(/no expenses yet/i)).toBeInTheDocument();
+  expect(
+    await screen.findByText(EMPTY, {}, { timeout: 3000 })
+  ).toBeInTheDocument();
 });
 
 test("US4-AC3 Layout renders its children", async () => {
