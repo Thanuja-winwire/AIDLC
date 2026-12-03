@@ -22,7 +22,7 @@ describe("Catalog screen", () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => vi.restoreAllMocks());
 
-  it("shows a loading state then the services", async () => {
+  it("US2-AC1: shows a loading state then the services", async () => {
     mockFetch(() => json([wash]));
     renderCatalog();
     expect(screen.getByRole("status")).toBeInTheDocument();
@@ -30,20 +30,20 @@ describe("Catalog screen", () => {
     expect(screen.getByText("50.00")).toBeInTheDocument();
   });
 
-  it("shows an empty state when there are no services", async () => {
+  it("US2-AC1: shows an empty state when there are no services", async () => {
     mockFetch(() => json([]));
     renderCatalog();
     expect(await screen.findByText("No services yet")).toBeInTheDocument();
   });
 
-  it("shows an error with retry when loading fails", async () => {
+  it("US2-AC1: shows an error with retry when loading fails", async () => {
     mockFetch(() => json({ detail: "Not authenticated" }, 401));
     renderCatalog();
     expect(await screen.findByRole("alert")).toHaveTextContent("Not authenticated");
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
   });
 
-  it("rejects a price of 0 or less without calling the API", async () => {
+  it("US2-AC3: rejects a price of 0 or less without calling the API", async () => {
     mockFetch(() => json([wash]));
     renderCatalog();
     await screen.findByText("Wash");
@@ -55,7 +55,7 @@ describe("Catalog screen", () => {
     expect(global.fetch.mock.calls.some(([, o]) => o.method === "POST")).toBe(false);
   });
 
-  it("creates a service and reloads the list", async () => {
+  it("US2-AC1: creates a service and reloads the list", async () => {
     let services = [wash];
     mockFetch((url, opts) => {
       if (opts.method === "POST") {
@@ -73,7 +73,7 @@ describe("Catalog screen", () => {
     expect(await screen.findByText("Iron")).toBeInTheDocument();
   });
 
-  it("edits a price via PATCH", async () => {
+  it("US2-AC2: edits a price via PATCH", async () => {
     mockFetch((url, opts) => (opts.method === "PATCH" ? json({ ...wash, price: "80.00" }) : json([wash])));
     renderCatalog();
     await screen.findByText("Wash");
@@ -89,7 +89,7 @@ describe("Catalog screen", () => {
     });
   });
 
-  it("deactivates a service", async () => {
+  it("US2-AC4: deactivates a service", async () => {
     mockFetch((url, opts) => (opts.method === "PATCH" ? json({ ...wash, active: false }) : json([wash])));
     renderCatalog();
     await screen.findByText("Wash");
