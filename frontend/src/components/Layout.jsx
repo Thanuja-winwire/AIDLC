@@ -10,6 +10,8 @@ const ROLE_LABELS = {
   customer: "Customer",
 };
 
+const linkClass = ({ isActive }) => (isActive ? "active" : "");
+
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -19,6 +21,8 @@ export default function Layout({ children }) {
     navigate("/login");
   };
 
+  const isStaffOrAdmin = user?.role === "admin" || user?.role === "staff";
+
   return (
     <div className="shell">
       <header className="topbar">
@@ -26,15 +30,25 @@ export default function Layout({ children }) {
           <span className="brand-mark" aria-hidden="true">🧺</span>
           <span>Laundry Management</span>
         </div>
-        <nav className="nav">
-          {(user?.role === "staff" || user?.role === "admin") && (
-            <NavLink to="/staff/customers" className={({ isActive }) => (isActive ? "active" : "")}>
+        <nav className="nav" aria-label="Main">
+          {isStaffOrAdmin && (
+            <NavLink to="/staff/customers" className={linkClass}>
               Customers
             </NavLink>
           )}
           {user?.role === "admin" && (
-            <NavLink to="/admin/users" className={({ isActive }) => (isActive ? "active" : "")}>
+            <NavLink to="/admin/users" className={linkClass}>
               Users
+            </NavLink>
+          )}
+          {isStaffOrAdmin && (
+            <NavLink to="/orders" className={linkClass}>
+              Orders
+            </NavLink>
+          )}
+          {isStaffOrAdmin && (
+            <NavLink to="/feedback" className={linkClass}>
+              Feedback
             </NavLink>
           )}
         </nav>

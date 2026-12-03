@@ -6,6 +6,9 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
+export const getToken = () => tokenStore.get();
+export const setToken = (t) => (t ? tokenStore.set(t) : tokenStore.clear());
+
 export class ApiError extends Error {
   constructor(status, message) {
     super(message);

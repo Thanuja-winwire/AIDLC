@@ -4,7 +4,7 @@ FastAPI backend (`backend/`) and React + Vite frontend (`frontend/`).
 
 ## Setup
 
-Prerequisites: Python 3.11+, Node.js 18+.
+Prerequisites: Python 3.11+ and Node.js 18+.
 
 Backend:
 
@@ -45,10 +45,10 @@ npm install
 Start both together (the frontend proxies `/api` to the backend):
 
 ```bash
-# terminal 1
+# terminal 1: API on http://localhost:8000
 cd backend && uvicorn app.main:app --port 8000 --reload
-# terminal 2
-cd frontend && npm run dev     # http://localhost:5173
+# terminal 2: web app on http://localhost:5173
+cd frontend && npm run dev
 ```
 
 Backend API: http://localhost:8000. On first start an Admin is seeded from
@@ -59,7 +59,7 @@ Change these outside local development.
 
 ```bash
 # backend
-cd backend && pytest --cov=app
+cd backend && python -m pytest --cov=app
 # frontend
 cd frontend && npm test
 # frontend, from the repository root

@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    include: ["tests/**/*.test.jsx"],
     setupFiles: ["./tests/setup.js"],
     coverage: { provider: "v8", include: ["src/**/*.{js,jsx}"], reporter: ["text", "json-summary"] },
   },
