@@ -2,7 +2,7 @@
 **Goal**: Admin maintains a priced service catalog without affecting existing orders · **Already in place**: nothing yet (empty code tree) — foundation files are created at the code-map paths as shared, unlinked files.
 
 ## Steps
-1. [ ] Backend foundation — config, database, models (services, plus orders/order_items so price snapshots can be tested), schemas, JWT security with `require_roles`, app entry point, requirements, `.env.example`
+1. [x] Backend foundation — config, database, models (services, plus orders/order_items so price snapshots can be tested), schemas, JWT security with `require_roles`, app entry point, requirements, `.env.example`
 2. [ ] Services API — `GET/POST /api/services`, `PATCH /api/services/{id}` in `routers/services.py`; price must be > 0 (400), `active_only` filter, price stored on order items so edits never change existing orders
 3. [ ] Backend tests — tagged tests for every criterion
 4. [ ] Frontend — Vite/React foundation (manifest, config, entry, routing, API client, auth state, layout, styles, UI kit) and the admin Catalog screen (list, add, edit, activate/deactivate; loading, empty and error states) with tests
@@ -24,3 +24,4 @@ Shared foundation files (unlinked, normal approval): `backend/requirements.txt`,
 ## Questions
 - Login (`/api/auth/login`, the Login page) belongs to US-14/US-1, so this story does not build it. Tests authenticate with tokens made directly from `security.py`; in the running app the Catalog needs an admin token from that story. Is that OK?
   A) Yes, keep login out of this story · B) Add a minimal login here · C) Other
+  — Answered: A
