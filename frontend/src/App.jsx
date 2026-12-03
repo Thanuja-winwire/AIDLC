@@ -4,9 +4,12 @@ import { homePathFor, useAuth } from "./AuthContext.jsx";
 import Layout from "./components/Layout.jsx";
 import { Spinner } from "./components/ui.jsx";
 import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
 import Users from "./pages/admin/Users.jsx";
+import Profile from "./pages/customer/Profile.jsx";
+import Orders from "./pages/staff/Orders.jsx";
 
-function RequireRole({ roles, children }) {
+export function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
   if (loading) return <Spinner label="Loading…" />;
   if (!user) return <Navigate to="/login" replace />;
@@ -33,11 +36,28 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/profile"
+        element={
+          <RequireRole roles={["customer"]}>
+            <Profile />
+          </RequireRole>
+        }
+      />
       <Route
         path="/admin/users"
         element={
           <RequireRole roles={["admin"]}>
             <Users />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/orders"
+        element={
+          <RequireRole roles={["admin", "staff"]}>
+            <Orders />
           </RequireRole>
         }
       />
