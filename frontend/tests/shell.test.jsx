@@ -1,59 +1,70 @@
 import "@testing-library/jest-dom/vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "../src/App.jsx";
+import { AuthProvider } from "../src/context/AuthContext.jsx";
 import Layout from "../src/components/Layout.jsx";
 import * as ui from "../src/components/ui.jsx";
 import * as fmt from "../src/utils/format.js";
 
 afterEach(() => vi.unstubAllGlobals());
 
-function stubEmptyFetch() {
+function stubFetch() {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => [] })
+    vi.fn().mockImplementation(async (url) => {
+      const body = String(url).includes("/auth/me")
+        ? { id: 1, email: "a@b.co" }
+        : [];
+      return {
+        ok: true,
+        status: 200,
+        json: async () => body,
+        text: async () => JSON.stringify(body),
+      };
+    })
+  );
+}
+
+function renderAt(path, ui_) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AuthProvider>{ui_}</AuthProvider>
+    </MemoryRouter>
   );
 }
 
 test("US4-AC1 App renders the layout and transactions page at /transactions", async () => {
-  stubEmptyFetch();
-  render(
-    <MemoryRouter initialEntries={["/transactions"]}>
-      <App />
-    </MemoryRouter>
-  );
-  expect(await screen.findByText("No transactions yet")).toBeInTheDocument();
+  stubFetch();
+  renderAt("/transactions", <App />);
+  expect(await screen.findByText(/no expenses yet/i)).toBeInTheDocument();
 });
 
 test("US4-AC1 App renders the transactions page at /", async () => {
-  stubEmptyFetch();
-  render(
-    <MemoryRouter initialEntries={["/"]}>
-      <App />
-    </MemoryRouter>
-  );
-  expect(await screen.findByText("No transactions yet")).toBeInTheDocument();
+  stubFetch();
+  renderAt("/", <App />);
+  expect(await screen.findByText(/no expenses yet/i)).toBeInTheDocument();
 });
 
-test("US4-AC3 Layout renders its children", () => {
-  render(
-    <MemoryRouter>
-      <Layout>
-        <p>child</p>
-      </Layout>
-    </MemoryRouter>
+test("US4-AC3 Layout renders its children", async () => {
+  stubFetch();
+  renderAt(
+    "/",
+    <Layout>
+      <p>child</p>
+    </Layout>
   );
-  expect(screen.getByText("child")).toBeInTheDocument();
+  expect(await screen.findByText("child")).toBeInTheDocument();
 });
 
 test("US4-AC3 ui components render without crashing", () => {
-  const Spinner = ui.Spinner;
-  render(<Spinner />);
-  expect(screen.getByRole("status")).toBeInTheDocument();
+  const { Spinner } = ui;
+  const { container } = render(<Spinner label="Loading" />);
+  expect(container.querySelector("svg")).toBeInTheDocument();
 });
 
 test("US4-AC1 format helpers format dates and amounts", () => {
   expect(fmt.formatDate("2024-05-20")).toMatch(/2024/);
-  const amountFn = fmt.formatAmount || fmt.formatCurrency;
-  expect(String(amountFn(12.5))).toMatch(/12\.50/);
+  expect(String(fmt.formatAmount(12.5))).toMatch(/12\.50/);
 });
