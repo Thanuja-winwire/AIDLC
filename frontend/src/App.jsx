@@ -1,19 +1,57 @@
+import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { homePathFor, useAuth } from "./AuthContext.jsx";
+import Layout from "./components/Layout.jsx";
+import { Spinner } from "./components/ui.jsx";
+import Login from "./pages/Login.jsx";
+import Users from "./pages/admin/Users.jsx";
 import OrderDetail from "./pages/staff/OrderDetail.jsx";
+
+function RequireRole({ roles, children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner label="Loading…" />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!roles.includes(user.role)) return <Navigate to={homePathFor(user.role)} replace />;
+  return <Layout>{children}</Layout>;
+}
+
+function Home() {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner label="Loading…" />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "admin") return <Navigate to="/admin/users" replace />;
+  return (
+    <Layout>
+      <div className="empty">
+        <h2>Welcome, {user.name}</h2>
+        <p>Your workspace will appear here as more features are added.</p>
+      </div>
+    </Layout>
+  );
+}
 
 export default function App() {
   return (
-    <div className="shell">
-      <header className="topbar">
-        <span className="brand">Laundry Service</span>
-        <span className="muted">Staff</span>
-      </header>
-      <main className="container">
-        <Routes>
-          <Route path="/staff/orders/:orderId" element={<OrderDetail />} />
-          <Route path="*" element={<Navigate to="/staff/orders/1" replace />} />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route
+        path="/admin/users"
+        element={
+          <RequireRole roles={["admin"]}>
+            <Users />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/staff/orders/:orderId"
+        element={
+          <RequireRole roles={["staff", "admin"]}>
+            <OrderDetail />
+          </RequireRole>
+        }
+      />
+      <Route path="/" element={<Home />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }

@@ -1,7 +1,6 @@
 import os
-import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+os.environ.setdefault("DATABASE_URL", "sqlite://")
 
 import pytest
 from fastapi.testclient import TestClient
@@ -10,31 +9,86 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
-from app.main import app
+from app.main import create_app
 from app.models import DeliveryTask, Order, User
-from app.security import create_token
+from app.security import create_token, hash_password
+
+ADMIN_EMAIL = "admin@test.com"
+STAFF_EMAIL = "staff@test.com"
+PASSWORD = "Passw0rd!"
 
 
 @pytest.fixture()
-def db():
+def session_factory():
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
     Base.metadata.create_all(bind=engine)
-    session = sessionmaker(bind=engine)()
+    factory = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+    with factory() as db:
+        db.add(
+            User(name="Admin", email=ADMIN_EMAIL, phone="1", role="admin",
+                 password_hash=hash_password(PASSWORD), is_active=True)
+        )
+        db.add(
+            User(name="Staff", email=STAFF_EMAIL, phone="2", role="staff",
+                 password_hash=hash_password(PASSWORD), is_active=True)
+        )
+        db.commit()
+    yield factory
+    engine.dispose()
+
+
+@pytest.fixture()
+def client(session_factory):
+    app = create_app()
+
+    def override_get_db():
+        db = session_factory()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    return TestClient(app)
+
+
+def login(client, email, password=PASSWORD):
+    return client.post("/api/auth/login", json={"email": email, "password": password})
+
+
+@pytest.fixture()
+def admin_headers(client):
+    token = login(client, ADMIN_EMAIL).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture()
+def staff_headers(client):
+    token = login(client, STAFF_EMAIL).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+# --- fixtures for delivery-partner assignment (US-10) ---
+
+
+@pytest.fixture()
+def db(session_factory):
+    session = session_factory()
     yield session
     session.close()
 
 
-@pytest.fixture()
-def client(db):
-    app.dependency_overrides[get_db] = lambda: db
-    yield TestClient(app)
-    app.dependency_overrides.clear()
-
-
 def make_user(db, email, role, active=True):
-    u = User(email=email, name=email.split("@")[0], role=role, is_active=active)
+    u = User(
+        email=email,
+        name=email.split("@")[0],
+        phone="0",
+        role=role,
+        is_active=active,
+        password_hash=hash_password(PASSWORD),
+    )
     db.add(u)
     db.commit()
     return u

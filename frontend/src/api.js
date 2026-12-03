@@ -1,38 +1,49 @@
-const TOKEN_KEY = "token";
+const TOKEN_KEY = "laundry_token";
 
-export function getToken() {
-  return localStorage.getItem(TOKEN_KEY);
+export const tokenStore = {
+  get: () => localStorage.getItem(TOKEN_KEY),
+  set: (t) => localStorage.setItem(TOKEN_KEY, t),
+  clear: () => localStorage.removeItem(TOKEN_KEY),
+};
+
+export const getToken = () => tokenStore.get();
+export const setToken = (t) => (t ? tokenStore.set(t) : tokenStore.clear());
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
 }
 
-export function setToken(token) {
-  if (token) localStorage.setItem(TOKEN_KEY, token);
-  else localStorage.removeItem(TOKEN_KEY);
+function messageFrom(body, status) {
+  const d = body && body.detail;
+  if (typeof d === "string") return d;
+  if (Array.isArray(d) && d.length) return d.map((e) => e.msg).join("; ");
+  return `Request failed (${status})`;
 }
 
-async function request(method, path, body) {
-  const headers = { "Content-Type": "application/json" };
-  const token = getToken();
+export async function api(path, { method = "GET", body } = {}) {
+  const headers = {};
+  const token = tokenStore.get();
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(path, {
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`/api${path}`, {
     method,
     headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   let data = null;
   try {
     data = await res.json();
   } catch {
-    /* empty body */
+    data = null;
   }
-  if (!res.ok) {
-    const err = new Error((data && data.detail) || `Request failed (${res.status})`);
-    err.status = res.status;
-    throw err;
-  }
+  if (!res.ok) throw new ApiError(res.status, messageFrom(data, res.status));
   return data;
 }
 
-export const api = {
-  get: (path) => request("GET", path),
-  post: (path, body) => request("POST", path, body),
-};
+// Convenience helpers; a leading "/api" is accepted and stripped.
+const strip = (p) => p.replace(/^\/api(?=\/)/, "");
+api.get = (path) => api(strip(path));
+api.post = (path, body) => api(strip(path), { method: "POST", body });

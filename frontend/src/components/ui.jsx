@@ -1,26 +1,26 @@
-export function Card({ title, children, action }) {
-  return (
-    <section className="card">
-      {(title || action) && (
-        <div className="card-head">
-          <h2>{title}</h2>
-          {action}
-        </div>
-      )}
-      {children}
-    </section>
-  );
-}
+import React from "react";
 
-export function Button({ variant = "primary", children, ...rest }) {
+export function Button({ variant = "primary", loading = false, children, ...rest }) {
   return (
-    <button className={`btn btn-${variant}`} {...rest}>
+    <button className={`btn btn-${variant}`} disabled={loading || rest.disabled} {...rest}>
+      {loading && <span className="spinner spinner-sm" aria-hidden="true" />}
       {children}
     </button>
   );
 }
 
+export function Field({ label, id, error, children }) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {error && <p className="field-error">{error}</p>}
+    </div>
+  );
+}
+
 export function Alert({ kind = "error", children }) {
+  if (!children) return null;
   return (
     <div className={`alert alert-${kind}`} role={kind === "error" ? "alert" : "status"}>
       {children}
@@ -28,12 +28,30 @@ export function Alert({ kind = "error", children }) {
   );
 }
 
-export function Spinner({ label = "Loading…" }) {
+export function Badge({ tone = "neutral", children }) {
+  return <span className={`badge badge-${tone}`}>{children}</span>;
+}
+
+export function Spinner({ label }) {
   return (
-    <div className="spinner-row" role="status">
+    <div className="center-block" role="status">
       <span className="spinner" aria-hidden="true" />
-      {label}
+      {label && <span className="muted">{label}</span>}
     </div>
+  );
+}
+
+export function Card({ title, action, children }) {
+  return (
+    <section className="card">
+      {(title || action) && (
+        <header className="card-header">
+          <h2>{title}</h2>
+          {action}
+        </header>
+      )}
+      {children}
+    </section>
   );
 }
 
