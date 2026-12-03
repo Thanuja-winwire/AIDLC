@@ -1,8 +1,32 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { api } from "../../api.js";
-import { Alert, Badge, Button, Card, Field, Spinner } from "../../components/ui.jsx";
+import { Alert, Button, Card, Field, Spinner } from "../../components/ui.jsx";
 
 const EMPTY_FORM = { name: "", email: "", phone: "", address: "" };
+
+function CustomerRow({ customer, onEdit }) {
+  const email = customer.email || "No email";
+  const phone = customer.phone || "-";
+  const edit = () => onEdit(customer);
+  return React.createElement(
+    "tr",
+    { "data-testid": "customer-row" },
+    React.createElement("td", null, customer.name),
+    React.createElement("td", null, email),
+    React.createElement("td", null, phone),
+    React.createElement(
+      "td",
+      null,
+      React.createElement(Button, { type: "button", variant: "secondary", onClick: edit }, "Edit")
+    )
+  );
+}
+
+function fetchCustomers(q) {
+  const term = q.trim();
+  const path = term ? "/customers?q=" + encodeURIComponent(term) : "/customers";
+  return api(path);
+}
 
 export default function Customers() {
   const [query, setQuery] = useState("");
@@ -15,32 +39,38 @@ export default function Customers() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const load = useCallback(async (q) => {
+  function load(q) {
     setLoading(true);
     setLoadError("");
-    try {
-      const term = q.trim();
-      const path = term ? `/customers?q=${encodeURIComponent(term)}` : "/customers";
-      setCustomers(await api(path));
-    } catch (e) {
-      setLoadError(e.message || "Could not load customers");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    return fetchCustomers(q)
+      .then((rows) => {
+        setCustomers(rows);
+      })
+      .catch((e) => {
+        setLoadError(e.message || "Could not load customers");
+      })
+      .then(() => {
+        setLoading(false);
+      });
+  }
 
   useEffect(() => {
     load("");
-  }, [load]);
+  }, []);
 
-  const onSearch = (e) => {
+  function onSearch(e) {
     e.preventDefault();
     load(query);
-  };
+  }
 
-  const setField = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  function setField(key) {
+    return (e) => {
+      const value = e.target.value;
+      setForm((f) => ({ ...f, [key]: value }));
+    };
+  }
 
-  const startEdit = (c) => {
+  function startEdit(c) {
     setEditingId(c.id);
     setForm({
       name: c.name || "",
@@ -50,15 +80,15 @@ export default function Customers() {
     });
     setFormError("");
     setNotice("");
-  };
+  }
 
-  const reset = () => {
+  function reset() {
     setEditingId(null);
     setForm(EMPTY_FORM);
     setFormError("");
-  };
+  }
 
-  const onSubmit = async (e) => {
+  function onSubmit(e) {
     e.preventDefault();
     setFormError("");
     setNotice("");
@@ -67,28 +97,66 @@ export default function Customers() {
       return;
     }
     setSaving(true);
-    try {
-      const body = {
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        address: form.address,
-      };
-      if (editingId) {
-        await api(`/customers/${editingId}`, { method: "PATCH", body });
-        setNotice("Customer updated");
-      } else {
-        await api("/customers", { method: "POST", body });
-        setNotice("Customer registered");
-      }
-      reset();
-      await load(query);
-    } catch (err) {
-      setFormError(err.message || "Could not save customer");
-    } finally {
-      setSaving(false);
-    }
-  };
+    const body = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      address: form.address,
+    };
+    const request = editingId
+      ? api("/customers/" + editingId, { method: "PATCH", body })
+      : api("/customers", { method: "POST", body });
+    const message = editingId ? "Customer updated" : "Customer registered";
+    request
+      .then(() => {
+        setNotice(message);
+        reset();
+        return load(query);
+      })
+      .catch((err) => {
+        setFormError(err.message || "Could not save customer");
+      })
+      .then(() => {
+        setSaving(false);
+      });
+  }
+
+  const emptyHint = query.trim() ? "Try a different search." : "Register your first customer above.";
+  const rows = customers.map((c) => <CustomerRow key={c.id} customer={c} onEdit={startEdit} />);
+
+  let results = null;
+  if (loading) {
+    results = <Spinner label="Loading customers..." />;
+  } else if (loadError) {
+    results = <Alert kind="error">{loadError}</Alert>;
+  } else if (customers.length === 0) {
+    results = (
+      <div className="empty" data-testid="customers-empty">
+        <h3>No customers found</h3>
+        <p>{emptyHint}</p>
+      </div>
+    );
+  } else {
+    results = (
+      <table className="table" data-testid="customers-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th aria-label="Actions"></th>
+          </tr>
+        </thead>
+        <tbody>{rows}</tbody>
+      </table>
+    );
+  }
+
+  const cancel = editingId ? (
+    <Button type="button" variant="secondary" onClick={reset}>
+      Cancel
+    </Button>
+  ) : null;
 
   return (
     <div className="page" data-testid="customers-page">
@@ -114,11 +182,7 @@ export default function Customers() {
             <Button type="submit" loading={saving}>
               {editingId ? "Save changes" : "Register customer"}
             </Button>
-            {editingId && (
-              <Button type="button" variant="secondary" onClick={reset}>
-                Cancel
-              </Button>
-            )}
+            {cancel}
           </div>
         </form>
       </Card>
@@ -136,42 +200,7 @@ export default function Customers() {
             Search
           </Button>
         </form>
-
-        {loading ? (
-          <Spinner label="Loading customers…" />
-        ) : loadError ? (
-          <Alert kind="error">{loadError}</Alert>
-        ) : customers.length === 0 ? (
-          <div className="empty" data-testid="customers-empty">
-            <h3>No customers found</h3>
-            <p>{query.trim() ? "Try a different search." : "Register your first customer above."}</p>
-          </div>
-        ) : (
-          <table className="table" data-testid="customers-table">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th aria-label="Actions" />
-              </tr>
-            </thead>
-            <tbody>
-              {customers.map((c) => (
-                <tr key={c.id} data-testid="customer-row">
-                  <td>{c.name}</td>
-                  <td>{c.email || <Badge>No email</Badge>}</td>
-                  <td>{c.phone || "—"}</td>
-                  <td>
-                    <Button type="button" variant="secondary" onClick={() => startEdit(c)}>
-                      Edit
-                    </Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+        {results}
       </Card>
     </div>
   );
