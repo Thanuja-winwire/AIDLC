@@ -19,6 +19,17 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
+  const refresh = useCallback(async () => {
+    try {
+      const u = await api.me();
+      setUser(u);
+    } catch {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const login = useCallback(async (email, password) => {
     const u = await api.login(email, password);
     setUser(u);
@@ -39,9 +50,12 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  // status: "loading" | "authenticated" | "anonymous"
+  const status = loading ? "loading" : user ? "authenticated" : "anonymous";
+
   const value = useMemo(
-    () => ({ user, loading, login, register, logout }),
-    [user, loading, login, register, logout]
+    () => ({ user, loading, status, refresh, login, register, logout }),
+    [user, loading, status, refresh, login, register, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

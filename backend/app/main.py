@@ -5,6 +5,7 @@ from app import models  # noqa: F401  (register tables)
 from app.config import settings
 from app.database import Base, engine
 from app.routers import auth, categories, expenses, summary
+from app.routers import auth, categories, expenses
 
 
 def create_app() -> FastAPI:
