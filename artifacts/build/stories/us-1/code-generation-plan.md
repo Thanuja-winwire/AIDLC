@@ -3,7 +3,7 @@
 
 ## Steps
 1. [x] Backend foundation: requirements, env example, config, database, `User` model, schemas, app factory (CORS with credentials, table creation), categories-free
-2. [ ] Backend auth: password hashing (bcrypt), JWT in HttpOnly `access_token` cookie, `get_current_user`, `auth_service`, `/api/auth/register|login|logout|me`, with backend tests
+2. [x] Backend auth: password hashing (bcrypt), JWT in HttpOnly `access_token` cookie, `get_current_user`, `auth_service`, `/api/auth/register|login|logout|me`, with backend tests
 3. [ ] Frontend foundation and auth screens: Vite/React/Tailwind setup, API client (`credentials: "include"`), `AuthContext`, `ProtectedRoute` and routes in `App.jsx`, `Layout` (email + Log out), shared `ui.jsx` pieces, styled `LoginPage` / `RegisterPage` with loading and error states, with Vitest tests
 4. [ ] README (`## Setup`, `## Run`, `## Test`) and `.gitignore`
 
@@ -23,7 +23,7 @@
 | `code/frontend/src/context/AuthContext.jsx` | US-1: Register, log in and log out |
 | `code/frontend/tests/auth.test.jsx` | US-1: Register, log in and log out |
 
-Shared foundation files (not linked to a story, normal approval): `backend/requirements.txt`, `backend/.env.example`, `backend/app/__init__.py`, `app/main.py`, `app/config.py`, `app/database.py`, `app/security.py`, `app/models.py` (User only), `app/services/__init__.py`, `app/routers/__init__.py`, `backend/tests/conftest.py`, `frontend/package.json`, `vite.config.js`, `index.html`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/App.jsx`, `src/index.css`, `src/api/client.js`, `src/components/Layout.jsx`, `src/components/ui.jsx`, `README.md`, `.gitignore`.
+Shared foundation files (not linked to a story, normal approval): `backend/requirements.txt`, `backend/.env.example`, `backend/app/__init__.py`, `app/main.py`, `app/config.py`, `app/database.py`, `app/security.py`, `app/models.py` (User only), `app/services/__init__.py`, `app/routers/__init__.py`, `backend/tests/__init__.py`, `backend/tests/conftest.py`, `frontend/package.json`, `vite.config.js`, `index.html`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/App.jsx`, `src/index.css`, `src/api/client.js`, `src/components/Layout.jsx`, `src/components/ui.jsx`, `README.md`, `.gitignore`.
 
 ## Questions
 - Resolved: `/` shows a simple "Signed in" placeholder until later stories add pages.
