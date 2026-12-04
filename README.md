@@ -1,6 +1,10 @@
-# Password Reset (US-2)
+# Expense Tracker
 
-A FastAPI backend that lets a user request a password-reset link by email and set a new password with a secure, single-use token that is valid for 1 hour.
+FastAPI backend + React (Vite, Tailwind) frontend. Includes registration, login, and password reset (US-2).
+
+## Password reset (US-2)
+
+A user can request a password-reset link by email and set a new password with a secure, single-use token that is valid for 1 hour.
 
 Endpoints:
 
@@ -9,21 +13,27 @@ Endpoints:
 
 ## Setup
 
-Prerequisites: Python 3.11 or newer.
+Prerequisites: Python 3.11 or newer, Node.js.
 
 ```bash
 cd backend
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env             # Windows: copy .env.example .env
+cp .env.example .env             # Windows: copy .env.example .env; set JWT_SECRET
+
+cd ../frontend
+npm install
 ```
 
 Environment variables (in `backend/.env`):
 
 | Variable | Example | Purpose |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///./app.db` | Database connection string |
+| `DATABASE_URL` | `sqlite:///./expenses.db` | Database connection string |
+| `JWT_SECRET` | long random string | Signs login tokens |
+| `JWT_EXPIRE_MINUTES` | `60` | Login token lifetime |
+| `CORS_ORIGINS` | `http://localhost:5173` | Extra allowed CORS origins (comma separated) |
 | `FRONTEND_ORIGIN` | `http://localhost:5173` | CORS origin, and the base of the reset link |
 | `RESET_TOKEN_TTL_MINUTES` | `60` | How long a reset link is valid |
 | `SMTP_HOST` | `smtp.example.com` | SMTP server. When empty, the reset link is logged to the console |
@@ -35,15 +45,16 @@ Environment variables (in `backend/.env`):
 ## Run
 
 ```bash
-cd backend
-uvicorn app.main:app --reload --port 8000
-```
+# terminal 1 — API on http://localhost:8000 (docs at /docs)
+cd backend && uvicorn app.main:app --reload --port 8000
 
-The API is served at http://localhost:8000. Interactive docs are at http://localhost:8000/docs.
+# terminal 2 — UI on http://localhost:5173 (proxies /api to port 8000)
+cd frontend && npm run dev
+```
 
 ## Test
 
 ```bash
-cd backend
-python -m pytest tests -v
+cd backend && python -m pytest tests -v
+cd frontend && npm test
 ```
