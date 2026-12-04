@@ -3,11 +3,22 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User
-from app.schemas import LoginRequest, RegisterRequest, TokenOut, UserOut
+from app.schemas import (
+    ForgotPasswordRequest,
+    LoginRequest,
+    MessageResponse,
+    RegisterRequest,
+    ResetPasswordRequest,
+    TokenOut,
+    UserOut,
+)
 from app.security import create_access_token, get_current_user
 from app.services import auth_service
 
-router = APIRouter(prefix="/api/auth", tags=["auth"])
+# Mounted with prefix "/api/auth" in app.main.
+router = APIRouter()
+
+NEUTRAL_MESSAGE = "If an account exists for that email, a password reset link has been sent."
 
 
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
@@ -30,3 +41,18 @@ def login(body: LoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)):
     return user
+
+
+@router.post("/forgot-password", response_model=MessageResponse)
+def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    auth_service.request_password_reset(db, payload.email)
+    return MessageResponse(detail=NEUTRAL_MESSAGE)
+
+
+@router.post("/reset-password", response_model=MessageResponse)
+def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db)):
+    try:
+        auth_service.reset_password(db, payload.token, payload.new_password)
+    except auth_service.InvalidResetTokenError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+    return MessageResponse(detail="Your password has been updated. You can now sign in.")

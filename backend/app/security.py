@@ -1,3 +1,5 @@
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
@@ -6,7 +8,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.config import settings
+from app.config import get_settings
 from app.database import get_db
 from app.models import User
 
@@ -24,11 +26,21 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
+def generate_reset_token() -> str:
+    """Random URL-safe token sent to the user; never stored in plain text."""
+    return secrets.token_urlsafe(32)
+
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
 def create_access_token(user_id: int, expires_delta: timedelta | None = None) -> str:
-    delta = expires_delta or timedelta(minutes=settings.jwt_expire_minutes)
+    s = get_settings()
+    delta = expires_delta or timedelta(minutes=s.jwt_expire_minutes)
     now = datetime.now(timezone.utc)
     payload = {"sub": str(user_id), "iat": now, "exp": now + delta}
-    return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+    return jwt.encode(payload, s.jwt_secret, algorithm=s.jwt_algorithm)
 
 
 def _unauthorized() -> HTTPException:
@@ -46,10 +58,9 @@ def get_current_user(
     """401 on missing, invalid or expired token. Every data endpoint depends on this."""
     if creds is None:
         raise _unauthorized()
+    s = get_settings()
     try:
-        payload = jwt.decode(
-            creds.credentials, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
-        )
+        payload = jwt.decode(creds.credentials, s.jwt_secret, algorithms=[s.jwt_algorithm])
         user_id = int(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         raise _unauthorized()

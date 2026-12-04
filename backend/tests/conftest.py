@@ -1,28 +1,42 @@
-import pytest
-from fastapi import Depends, HTTPException
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
+import os
+import tempfile
 
-from app.database import Base, get_db
-from app.main import app
-from app.models import Expense, User
-from app.security import get_current_user
+_db_dir = tempfile.mkdtemp()
+os.environ["DATABASE_URL"] = f"sqlite:///{_db_dir}/test.db"
+os.environ["FRONTEND_ORIGIN"] = "http://localhost:5173"
+os.environ["SMTP_HOST"] = ""
+
+import pytest  # noqa: E402
+from fastapi import Depends, HTTPException  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy.orm import Session  # noqa: E402
+
+from app.database import Base, SessionLocal, engine, get_db  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models import Expense, User  # noqa: E402
+from app.security import get_current_user, hash_password  # noqa: E402
+from app.services import email_service  # noqa: E402
 
 
-@pytest.fixture()
-def db_session():
-    engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
+@pytest.fixture(autouse=True)
+def fresh_db():
+    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
-    session = sessionmaker(bind=engine, autoflush=False)()
+    yield
+
+
+@pytest.fixture
+def db():
+    session = SessionLocal()
     try:
         yield session
     finally:
         session.close()
-        engine.dispose()
+
+
+@pytest.fixture
+def db_session(db):
+    return db
 
 
 def _register_test_only_route():
@@ -57,10 +71,22 @@ def _register_test_only_route():
         return {"deleted": True}
 
 
-@pytest.fixture()
-def client(db_session):
+@pytest.fixture
+def client():
     _register_test_only_route()
-    app.dependency_overrides[get_db] = lambda: db_session
-    with TestClient(app) as c:
-        yield c
-    app.dependency_overrides.clear()
+    return TestClient(app)
+
+
+@pytest.fixture
+def user(db):
+    u = User(email="alex@example.com", password_hash=hash_password("OldPassword1"))
+    db.add(u)
+    db.commit()
+    return u
+
+
+@pytest.fixture
+def sent_emails(monkeypatch):
+    sent = []
+    monkeypatch.setattr(email_service, "send_reset_email", lambda to, token: sent.append((to, token)))
+    return sent
