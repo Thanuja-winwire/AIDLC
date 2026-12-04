@@ -72,25 +72,42 @@ Restart=always
 WantedBy=multi-user.target
 UNIT
 
-cat > /etc/nginx/conf.d/foodrescue.conf <<'NGINX'
-server {
-    listen 80 default_server;
-    server_name _;
-    root /opt/foodrescue/current/frontend-dist;
-    index index.html;
+# Write a complete, minimal nginx.conf (no stock default server) so ours answers on port 80.
+cat > /etc/nginx/nginx.conf <<'NGINX'
+user nginx;
+worker_processes auto;
+error_log /var/log/nginx/error.log notice;
+pid /run/nginx.pid;
 
-    location /api/ {
-        proxy_pass http://127.0.0.1:8000/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $remote_addr;
-    }
-    location / {
-        try_files $uri /index.html;
+events {
+    worker_connections 1024;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+    access_log /var/log/nginx/access.log;
+    sendfile on;
+    keepalive_timeout 65;
+
+    server {
+        listen 80 default_server;
+        server_name _;
+        root /opt/foodrescue/current/frontend-dist;
+        index index.html;
+
+        location /api/ {
+            proxy_pass http://127.0.0.1:8000/;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+        }
+        location / {
+            try_files $uri /index.html;
+        }
     }
 }
 NGINX
-# Remove the stock default server so ours answers on port 80.
-sed -i '/^\s*server {/,/^\s*}/d' /etc/nginx/nginx.conf 2>/dev/null || true
+rm -f /etc/nginx/conf.d/foodrescue.conf
 nginx -t
 
 systemctl daemon-reload
