@@ -2,7 +2,7 @@
 **Goal**: Alex can set a new password via a secure, single-use, 1-hour link · **Already in place**: nothing yet (empty code tree on the main; foundation is created here at the code-map paths)
 
 ## Steps
-1. [ ] Backend foundation (shared, unlinked): `requirements.txt`, `.env.example`, `config.py`, `database.py`, `models.py` (User, PasswordResetToken), `schemas.py`, `security.py` (bcrypt hashing, token hashing), `main.py` app factory + CORS
+1. [x] Backend foundation (shared, unlinked): `requirements.txt`, `.env.example`, `config.py`, `database.py`, `models.py` (User, PasswordResetToken), `schemas.py`, `security.py` (bcrypt hashing, token hashing), `main.py` app factory + CORS
 2. [ ] Reset logic and API: `email_service.py` (SMTP send, or log link to console when SMTP is not set), `auth_service.py` (request reset, reset password), `routers/auth.py` (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`) with backend tests
 3. [ ] Frontend: package/build/test foundation (shared, unlinked), `api/client.js`, `ForgotPasswordPage.jsx`, `ResetPasswordPage.jsx`, routes in `App.jsx`/`main.jsx`, `index.css`/`ui.jsx` styling basics, with component tests
 4. [ ] `README.md` (Setup / Run / Test), `.gitignore`
