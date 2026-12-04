@@ -3,7 +3,7 @@
 
 ## Steps
 1. [x] Backend foundation (shared, unlinked): `requirements.txt`, `.env.example`, `config.py`, `database.py`, `models.py` (User, PasswordResetToken), `schemas.py`, `security.py` (bcrypt hashing, token hashing), `main.py` app factory + CORS
-2. [ ] Reset logic and API: `email_service.py` (SMTP send, or log link to console when SMTP is not set), `auth_service.py` (request reset, reset password), `routers/auth.py` (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`) with backend tests
+2. [x] Reset logic and API: `email_service.py` (SMTP send, or log link to console when SMTP is not set), `auth_service.py` (request reset, reset password), `routers/auth.py` (`POST /api/auth/forgot-password`, `POST /api/auth/reset-password`) with backend tests
 3. [ ] Frontend: package/build/test foundation (shared, unlinked), `api/client.js`, `ForgotPasswordPage.jsx`, `ResetPasswordPage.jsx`, routes in `App.jsx`/`main.jsx`, `index.css`/`ui.jsx` styling basics, with component tests
 4. [ ] `README.md` (Setup / Run / Test), `.gitignore`
 
@@ -23,13 +23,15 @@
 | `code/backend/app/routers/auth.py` | US-2: Password Reset |
 | `code/backend/app/services/auth_service.py` | US-2: Password Reset |
 | `code/backend/app/services/email_service.py` | US-2: Password Reset |
+| `code/backend/app/schemas.py` | US-2: Password Reset |
+| `code/backend/app/security.py` | US-2: Password Reset |
 | `code/backend/tests/test_auth_api.py` | US-2: Password Reset |
 | `code/frontend/src/pages/ForgotPasswordPage.jsx` | US-2: Password Reset |
 | `code/frontend/src/pages/ResetPasswordPage.jsx` | US-2: Password Reset |
 | `code/frontend/tests/forgotPassword.test.jsx` | US-2: Password Reset |
 | `code/frontend/tests/resetPassword.test.jsx` | US-2: Password Reset |
 
-Shared foundation files (left unlinked, normal approval): `backend/requirements.txt`, `backend/.env.example`, `backend/app/__init__.py`, `main.py`, `config.py`, `database.py`, `models.py`, `schemas.py`, `security.py`, `routers/__init__.py`, `services/__init__.py`, `backend/tests/conftest.py`, `frontend/package.json`, `index.html`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/index.css`, `src/App.jsx`, `src/api/client.js`, `src/components/ui.jsx`, `README.md`, `.gitignore`.
+Shared foundation files (left unlinked, normal approval): `backend/requirements.txt`, `backend/.env.example`, `backend/app/__init__.py`, `main.py`, `config.py`, `database.py`, `models.py`, `routers/__init__.py`, `services/__init__.py`, `backend/tests/conftest.py`, `frontend/package.json`, `index.html`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `src/main.jsx`, `src/index.css`, `src/App.jsx`, `src/api/client.js`, `src/components/ui.jsx`, `README.md`, `.gitignore`.
 
 ## Questions
 - The "Forgot password?" link on the login screen lives in `LoginPage.jsx` (US-1's file). I will not touch it; the reset pages are reachable at `/forgot-password` and `/reset-password`. Should US-1 add the link, or do you want me to ask for that one-line change here?
