@@ -1,0 +1,42 @@
+{
+  "app_secret_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "foodrescue-90c28-app"
+  },
+  "app_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://3.92.155.73"
+  },
+  "db_host": {
+    "sensitive": false,
+    "type": "string",
+    "value": "foodrescue-90c28-db.cbqmuee3itpm.us-east-1.rds.amazonaws.com"
+  },
+  "health_check_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://3.92.155.73/api/health"
+  },
+  "instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-00ae5920384f65c7e"
+  },
+  "public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "3.92.155.73"
+  },
+  "releases_bucket": {
+    "sensitive": false,
+    "type": "string",
+    "value": "foodrescue-90c28-releases-eths8"
+  },
+  "vpc_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "vpc-0e8e6c818a5c4483b"
+  }
+}
