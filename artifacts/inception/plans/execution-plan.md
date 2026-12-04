@@ -51,4 +51,4 @@ We'll develop this as a single unit:
 - [x] Quality Assurance — `verify:quality_assurance` — required — run tests and coverage
 
 ### Release
-- [ ] Operations — `release:operations` — optional — deployment plan and runbook
+- [x] Operations — `release:operations` — optional — deployment plan and runbook
