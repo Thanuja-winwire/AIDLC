@@ -49,4 +49,4 @@ We'll develop this as a single unit (one codebase, React frontend plus FastAPI b
 - [x] Quality Assurance — `verify:quality_assurance` — required — run tests and report coverage
 
 ### Release
-- [ ] Operations — `release:operations` — optional — no deployment target requested
+- [x] Operations — `release:operations` — optional — no deployment target requested
