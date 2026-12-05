@@ -1,0 +1,42 @@
+{
+  "admin_email": {
+    "sensitive": false,
+    "type": "string",
+    "value": "admin@example.com"
+  },
+  "admin_secret_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "marketplace-admin-7f4d7-o0r3b"
+  },
+  "app_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://52.20.67.9"
+  },
+  "health_check_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://52.20.67.9/api/health"
+  },
+  "instance_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "i-059ab29b53425fa6c"
+  },
+  "jwt_secret_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "marketplace-jwt-7f4d7-o0r3b"
+  },
+  "package_bucket": {
+    "sensitive": false,
+    "type": "string",
+    "value": "marketplace-pkg-7f4d7-o0r3b"
+  },
+  "public_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "52.20.67.9"
+  }
+}
