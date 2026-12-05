@@ -25,7 +25,7 @@ resource "random_string" "rand" {
   special = false
 }
 
-# ---------- Network ----------
+# ---------- Network (uses the account's default VPC: the account's VPC limit is reached) ----------
 data "aws_ec2_instance_type_offerings" "az" {
   filter {
     name   = "instance-type"
@@ -34,44 +34,29 @@ data "aws_ec2_instance_type_offerings" "az" {
   location_type = "availability-zone"
 }
 
-resource "aws_vpc" "main" {
-  cidr_block           = "10.42.0.0/16"
-  enable_dns_hostnames = true
-  enable_dns_support   = true
-  tags                 = merge(local.tags, { Name = "marketplace-vpc-${var.name_suffix}" })
+data "aws_vpc" "default" {
+  default = true
 }
 
-resource "aws_internet_gateway" "main" {
-  vpc_id = aws_vpc.main.id
-  tags   = merge(local.tags, { Name = "marketplace-igw-${var.name_suffix}" })
-}
-
-resource "aws_subnet" "public" {
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.42.1.0/24"
-  availability_zone       = sort(data.aws_ec2_instance_type_offerings.az.locations)[0]
-  map_public_ip_on_launch = true
-  tags                    = merge(local.tags, { Name = "marketplace-public-${var.name_suffix}" })
-}
-
-resource "aws_route_table" "public" {
-  vpc_id = aws_vpc.main.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.main.id
+data "aws_subnets" "public" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
   }
-  tags = merge(local.tags, { Name = "marketplace-rt-${var.name_suffix}" })
-}
-
-resource "aws_route_table_association" "public" {
-  subnet_id      = aws_subnet.public.id
-  route_table_id = aws_route_table.public.id
+  filter {
+    name   = "availability-zone"
+    values = data.aws_ec2_instance_type_offerings.az.locations
+  }
+  filter {
+    name   = "default-for-az"
+    values = ["true"]
+  }
 }
 
 resource "aws_security_group" "app" {
   name        = "marketplace-sg-${var.name_suffix}"
   description = "HTTP access to the marketplace"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description = "HTTP"
@@ -192,11 +177,12 @@ data "aws_ssm_parameter" "al2023" {
 }
 
 resource "aws_instance" "app" {
-  ami                    = data.aws_ssm_parameter.al2023.value
-  instance_type          = var.instance_type
-  subnet_id              = aws_subnet.public.id
-  vpc_security_group_ids = [aws_security_group.app.id]
-  iam_instance_profile   = aws_iam_instance_profile.ec2.name
+  ami                         = data.aws_ssm_parameter.al2023.value
+  instance_type               = var.instance_type
+  subnet_id                   = sort(data.aws_subnets.public.ids)[0]
+  vpc_security_group_ids      = [aws_security_group.app.id]
+  iam_instance_profile        = aws_iam_instance_profile.ec2.name
+  associate_public_ip_address = true
 
   root_block_device {
     volume_size = 20
@@ -219,16 +205,13 @@ resource "aws_instance" "app" {
 
   tags = merge(local.tags, { Name = "marketplace-app-${var.name_suffix}" })
 
-  depends_on = [aws_route_table_association.public]
-
   lifecycle {
     ignore_changes = [ami]
   }
 }
 
 resource "aws_eip" "app" {
-  domain     = "vpc"
-  instance   = aws_instance.app.id
-  tags       = merge(local.tags, { Name = "marketplace-eip-${var.name_suffix}" })
-  depends_on = [aws_internet_gateway.main]
+  domain   = "vpc"
+  instance = aws_instance.app.id
+  tags     = merge(local.tags, { Name = "marketplace-eip-${var.name_suffix}" })
 }
