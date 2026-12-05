@@ -122,3 +122,13 @@ Source of truth for Code Generation. Inputs: approved specs, stories, unit-of-wo
 |-----------|--------------|
 | code/README.md | US-1: Register an account (FR-1); US-2: Log in and view my profile (FR-1) |
 | code/.gitignore | US-1: Register an account (FR-1) |
+
+---
+
+## Progress (Code Generation complete)
+- [x] Step 1 - Foundation (backend)
+- [x] Step 2 - Business logic and API (backend)
+- [x] Step 3 - Frontend
+- [x] Step 4 - Documentation
+
+All files in the File to User Story Map above were created, plus `code/backend/tests/conftest.py` setup and `build/marketplace-platform/docs/code-summary.md`.
