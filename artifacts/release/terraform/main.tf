@@ -25,7 +25,7 @@ resource "random_string" "rand" {
   special = false
 }
 
-# ---------- Network (uses the account's default VPC: the account's VPC limit is reached) ----------
+# ---------- Network (reuses an existing VPC: the account's VPC limit is reached and it has no default VPC) ----------
 data "aws_ec2_instance_type_offerings" "az" {
   filter {
     name   = "instance-type"
@@ -34,29 +34,28 @@ data "aws_ec2_instance_type_offerings" "az" {
   location_type = "availability-zone"
 }
 
-data "aws_vpc" "default" {
-  default = true
-}
+data "aws_vpcs" "all" {}
 
+# Public subnets (auto-assign public IP) in any existing VPC, in an AZ that offers the instance type.
 data "aws_subnets" "public" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.default.id]
-  }
   filter {
     name   = "availability-zone"
     values = data.aws_ec2_instance_type_offerings.az.locations
   }
   filter {
-    name   = "default-for-az"
+    name   = "map-public-ip-on-launch"
     values = ["true"]
   }
+}
+
+data "aws_subnet" "chosen" {
+  id = sort(data.aws_subnets.public.ids)[0]
 }
 
 resource "aws_security_group" "app" {
   name        = "marketplace-sg-${var.name_suffix}"
   description = "HTTP access to the marketplace"
-  vpc_id      = data.aws_vpc.default.id
+  vpc_id      = data.aws_subnet.chosen.vpc_id
 
   ingress {
     description = "HTTP"
@@ -179,7 +178,7 @@ data "aws_ssm_parameter" "al2023" {
 resource "aws_instance" "app" {
   ami                         = data.aws_ssm_parameter.al2023.value
   instance_type               = var.instance_type
-  subnet_id                   = sort(data.aws_subnets.public.ids)[0]
+  subnet_id                   = data.aws_subnet.chosen.id
   vpc_security_group_ids      = [aws_security_group.app.id]
   iam_instance_profile        = aws_iam_instance_profile.ec2.name
   associate_public_ip_address = true
