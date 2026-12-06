@@ -5,12 +5,29 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import PasswordResetToken, User, utcnow
-from app.security import generate_reset_token, hash_password, hash_token
+from app.security import (
+    generate_reset_token,
+    hash_password,
+    hash_token,
+    verify_password,
+)
 from app.services import email_service
+
+
+class EmailAlreadyRegistered(Exception):
+    pass
+
+
+class InvalidCredentials(Exception):
+    pass
 
 
 class InvalidResetTokenError(Exception):
     """Raised when a reset token is unknown, already used, or expired."""
+
+
+def normalize_email(email: str) -> str:
+    return email.strip().lower()
 
 
 def _as_utc(value: datetime) -> datetime:
@@ -18,9 +35,27 @@ def _as_utc(value: datetime) -> datetime:
     return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
+def register_user(db: Session, email: str, password: str) -> User:
+    email = normalize_email(email)
+    if db.scalar(select(User).where(User.email == email)):
+        raise EmailAlreadyRegistered()
+    user = User(email=email, password_hash=hash_password(password))
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+
+def authenticate(db: Session, email: str, password: str) -> User:
+    user = db.scalar(select(User).where(User.email == normalize_email(email)))
+    if user is None or not verify_password(password, user.password_hash):
+        raise InvalidCredentials()
+    return user
+
+
 def request_password_reset(db: Session, email: str) -> None:
     """Create a single-use token and email it. Does nothing observable for unknown emails."""
-    user = db.scalar(select(User).where(User.email == email.strip().lower()))
+    user = db.scalar(select(User).where(User.email == normalize_email(email)))
     if user is None:
         return
 
