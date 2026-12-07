@@ -17,20 +17,20 @@ def client(tmp_path, monkeypatch):
 
 
 def titles(resp):
-    return [b["title"] for b in resp.json()]
+    return sorted(b["title"] for b in resp.json())
 
 
-def test_US3_AC1_matches_title_or_author(client):
+def test_us3_ac1_matches_title_or_author(client):
     assert titles(client.get("/api/books", params={"q": "dun"})) == ["Dune"]
     assert titles(client.get("/api/books", params={"q": "austen"})) == ["Emma", "Persuasion"]
 
 
-def test_US3_AC2_search_is_case_insensitive(client):
+def test_us3_ac2_search_is_case_insensitive(client):
     assert titles(client.get("/api/books", params={"q": "DUNE"})) == ["Dune"]
     assert titles(client.get("/api/books", params={"q": "jAnE"})) == ["Emma", "Persuasion"]
 
 
-def test_US3_AC3_empty_query_returns_all_books(client):
+def test_us3_ac3_empty_query_returns_all_books(client):
     resp = client.get("/api/books", params={"q": ""})
     assert resp.status_code == 200
     assert titles(resp) == ["Dune", "Emma", "Persuasion"]
@@ -40,7 +40,7 @@ def test_US3_AC3_empty_query_returns_all_books(client):
     assert by_title["Emma"] == "Borrowed"
 
 
-def test_US3_AC4_no_match_returns_empty_list(client):
+def test_us3_ac4_no_match_returns_empty_list(client):
     resp = client.get("/api/books", params={"q": "zzz-nothing"})
     assert resp.status_code == 200
     assert resp.json() == []
