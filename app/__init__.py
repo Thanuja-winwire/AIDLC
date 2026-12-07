@@ -1,0 +1,1 @@
+"""Library catalogue application package."""
