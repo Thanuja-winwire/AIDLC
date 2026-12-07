@@ -31,9 +31,10 @@ beforeEach(() => {
 
 describe("US1-AC2 login lands on role home", () => {
   it("sends an instructor to their courses after login", async () => {
-    client.post.mockResolvedValue({
-      data: { access_token: "tok", user: { id: 1, name: "Ina", email: "i@x.com", role: "instructor" } },
-    });
+    const instructor = { id: 1, name: "Ina", email: "i@x.com", role: "instructor" };
+    client.post.mockResolvedValue({ data: { access_token: "tok", user: instructor } });
+    // After login the token changes and AuthContext re-reads /auth/me.
+    client.get.mockResolvedValue({ data: instructor });
     renderAt("/login");
     await userEvent.type(screen.getByLabelText("Email"), "i@x.com");
     await userEvent.type(screen.getByLabelText("Password"), "password123");
