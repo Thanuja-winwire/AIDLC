@@ -1,40 +1,34 @@
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import Course, Enrollment, User
 from app.security import decode_access_token
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
+bearer = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    token: str | None = Depends(oauth2_scheme), db: Session = Depends(get_db)
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: Session = Depends(get_db),
 ) -> User:
-    """Resolve the bearer token to an active user, or answer 401."""
-    unauthorized = HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Not authenticated",
-        headers={"WWW-Authenticate": "Bearer"},
-    )
-    if not token:
-        raise unauthorized
-    payload = decode_access_token(token)
-    if not payload or "sub" not in payload:
-        raise unauthorized
-    user = db.get(User, int(payload["sub"]))
+    """Validates the JWT and re-reads the user (and role) from the database (BR-A5)."""
+    if creds is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    user_id = decode_access_token(creds.credentials)
+    if user_id is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+    user = db.get(User, user_id)
     if user is None or not user.is_active:
-        raise unauthorized
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
     return user
 
 
 def require_roles(*roles: str):
-    """Dependency factory: allow only users whose role is in `roles` (403 otherwise)."""
-
     def checker(user: User = Depends(get_current_user)) -> User:
         if user.role not in roles:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have permission")
+            raise HTTPException(status_code=403, detail="You do not have permission to do this")
         return user
 
     return checker
