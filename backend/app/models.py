@@ -98,35 +98,43 @@ class LessonCompletion(Base):
 class Quiz(Base):
     __tablename__ = "quizzes"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, index=True)
     course_id = Column(Integer, ForeignKey("courses.id"), nullable=False, index=True)
-    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=True)
     title = Column(String, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
 
-    questions = relationship("Question", cascade="all, delete-orphan", order_by="Question.position")
+    questions = relationship(
+        "Question", back_populates="quiz", cascade="all, delete-orphan", order_by="Question.position"
+    )
+    attempts = relationship("QuizAttempt", back_populates="quiz", cascade="all, delete-orphan")
 
 
 class Question(Base):
-    __tablename__ = "questions"
+    __tablename__ = "quiz_questions"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, index=True)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"), nullable=False, index=True)
+    position = Column(Integer, nullable=False, default=0)
     text = Column(Text, nullable=False)
     options = Column(JSON, nullable=False)
     correct_index = Column(Integer, nullable=False)
-    position = Column(Integer, default=0)
+
+    quiz = relationship("Quiz", back_populates="questions")
 
 
 class QuizAttempt(Base):
     __tablename__ = "quiz_attempts"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, index=True)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"), nullable=False, index=True)
-    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     answers = Column(JSON, nullable=False)
     score = Column(Integer, nullable=False)
     total = Column(Integer, nullable=False)
-    created_at = Column(DateTime, default=utcnow)
+    percent = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+    quiz = relationship("Quiz", back_populates="attempts")
 
 
 class Assignment(Base):

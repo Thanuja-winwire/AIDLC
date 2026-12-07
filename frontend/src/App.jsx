@@ -6,6 +6,7 @@ import { EmptyState } from "./components/ui";
 import { ROLE_HOME, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import QuizTake from "./pages/student/QuizTake";
 import CourseEditor from "./pages/instructor/CourseEditor.jsx";
 import InstructorCourses from "./pages/instructor/InstructorCourses.jsx";
 
@@ -36,6 +37,7 @@ export default function App() {
 
         <Route element={<ProtectedRoute roles={["student"]} />}>
           <Route path="/my-courses" element={<Placeholder title="My courses" />} />
+          <Route path="/quizzes/:quizId" element={<QuizTake />} />
         </Route>
         <Route element={<ProtectedRoute roles={["instructor", "admin"]} />}>
           <Route path="/instructor/courses" element={<InstructorCourses />} />
