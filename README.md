@@ -6,13 +6,22 @@ FastAPI backend (port 8000) and React + Vite + Tailwind frontend (port 5173).
 ```bash
 # backend
 cd code/backend
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
 
 # frontend
 cd code/frontend
 npm install
+```
+
+Environment variables (`backend/.env`):
+
+```
+DATABASE_URL=sqlite:///./lms.db
+SECRET_KEY=change-me-in-production
+STORAGE_DIR=./storage
+CORS_ORIGINS=http://localhost:5173
 ```
 
 ## Run

@@ -13,7 +13,7 @@ from sqlalchemy.pool import StaticPool  # noqa: E402
 from app.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import User  # noqa: E402
-from app.security import hash_password  # noqa: E402
+from app.security import create_access_token, hash_password  # noqa: E402
 
 engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 TestingSession = sessionmaker(bind=engine, autoflush=False, autocommit=False)
@@ -31,6 +31,11 @@ def db():
 
 
 @pytest.fixture()
+def db_session(db):
+    return db
+
+
+@pytest.fixture()
 def client(db):
     def override():
         yield db
@@ -41,7 +46,7 @@ def client(db):
     app.dependency_overrides.clear()
 
 
-def make_user(db, email, role, password="password123", active=True, name=None):
+def create_user(db, email, role, password="password123", active=True, name=None):
     user = User(name=name or role.title(), email=email, password_hash=hash_password(password), role=role, is_active=active)
     db.add(user)
     db.commit()
@@ -51,7 +56,23 @@ def make_user(db, email, role, password="password123", active=True, name=None):
 
 @pytest.fixture()
 def make(db):
-    return lambda email, role, **kw: make_user(db, email, role, **kw)
+    return lambda email, role, **kw: create_user(db, email, role, **kw)
+
+
+@pytest.fixture()
+def make_user(db):
+    def _make(email, role, name="Test User"):
+        return create_user(db, email, role, name=name)
+
+    return _make
+
+
+@pytest.fixture()
+def auth():
+    def _auth(user):
+        return {"Authorization": f"Bearer {create_access_token(user.id)}"}
+
+    return _auth
 
 
 def auth_header(client, email, password="password123"):
