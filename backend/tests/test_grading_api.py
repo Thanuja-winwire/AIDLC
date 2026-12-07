@@ -1,6 +1,16 @@
 import pytest
 
 from app.models import Assignment, Submission
+from app.routers import grading as grading_router
+
+
+@pytest.fixture(autouse=True)
+def _grading_routes(app):
+    """Import the grading router directly; mount it only if main.py has not registered it yet."""
+    paths = {getattr(r, "path", None) for r in app.routes}
+    if "/api/submissions/{submission_id}/grade" not in paths:
+        app.include_router(grading_router.router)
+    yield
 
 
 @pytest.fixture()
