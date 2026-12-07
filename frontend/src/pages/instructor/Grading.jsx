@@ -51,7 +51,7 @@ function SubmissionCard({ submission, onSaved }) {
           <FileText className="h-4 w-4" aria-hidden="true" /> {submission.filename}
         </a>
       )}
-      <form onSubmit={save} className="mt-4 space-y-3">
+      <form onSubmit={save} noValidate className="mt-4 space-y-3">
         <div>
           <label htmlFor={`${id}-score`} className="mb-1 block text-sm font-medium text-slate-700">
             Score (0-100)
