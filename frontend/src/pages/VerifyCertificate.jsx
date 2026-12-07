@@ -59,30 +59,34 @@ export default function VerifyCertificate() {
         </div>
       )}
       {state.status === "valid" && (
-        <Card className="border-green-200 bg-green-50" data-testid="verify-result">
-          <div className="flex items-start gap-3">
-            <BadgeCheck className="h-6 w-6 text-green-600" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-green-800">Valid certificate</p>
-              <p className="mt-2 text-sm text-slate-700">
-                <span className="font-medium">{state.data.student_name}</span> completed{" "}
-                <span className="font-medium">{state.data.course_title}</span>
-                {state.data.issued_at ? ` on ${new Date(state.data.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}` : ""}.
-              </p>
+        <div data-testid="verify-result">
+          <Card className="border-green-200 bg-green-50">
+            <div className="flex items-start gap-3">
+              <BadgeCheck className="h-6 w-6 text-green-600" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-green-800">Valid certificate</p>
+                <p className="mt-2 text-sm text-slate-700">
+                  <span className="font-medium">{state.data.student_name}</span> completed{" "}
+                  <span className="font-medium">{state.data.course_title}</span>
+                  {state.data.issued_at ? ` on ${new Date(state.data.issued_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}` : ""}.
+                </p>
+              </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
       )}
       {state.status === "notfound" && (
-        <Card className="border-red-200 bg-red-50" data-testid="verify-notfound">
-          <div className="flex items-start gap-3">
-            <ShieldX className="h-6 w-6 text-red-600" aria-hidden="true" />
-            <div>
-              <p className="font-semibold text-red-800">Certificate not found</p>
-              <p className="mt-1 text-sm text-slate-700">Check the ID and try again.</p>
+        <div data-testid="verify-notfound">
+          <Card className="border-red-200 bg-red-50">
+            <div className="flex items-start gap-3">
+              <ShieldX className="h-6 w-6 text-red-600" aria-hidden="true" />
+              <div>
+                <p className="font-semibold text-red-800">Certificate not found</p>
+                <p className="mt-1 text-sm text-slate-700">Check the ID and try again.</p>
+              </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
       )}
       {state.status === "error" && (
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
