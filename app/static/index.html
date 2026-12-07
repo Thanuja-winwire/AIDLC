@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Catalogue</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Library Catalogue</h1>
+      <p class="subtitle">Find a book by title or author</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="Search books">
+      <label for="search-input" class="label">Search books</label>
+      <div class="search-row">
+        <input id="search-input" type="search" class="input" placeholder="Type part of a title or author" autocomplete="off">
+        <button id="search-button" type="button" class="btn btn-primary">Search</button>
+      </div>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <div id="loading" class="state" hidden>
+        <span class="spinner" aria-hidden="true"></span> Loading books…
+      </div>
+      <div id="error" class="state state-error" role="alert" hidden>Could not load books. Please try again.</div>
+      <div id="empty" class="state state-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">&#128214;</div>
+        <p class="empty-title">No books found</p>
+        <p class="empty-hint">Try a different title or author.</p>
+      </div>
+      <ul id="results" class="book-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
