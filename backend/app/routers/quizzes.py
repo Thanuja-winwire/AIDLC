@@ -45,7 +45,7 @@ def _require_access(db: Session, user: User, course: Course) -> None:
         return
     enrolled = (
         db.query(Enrollment)
-        .filter(Enrollment.user_id == user.id, Enrollment.course_id == course.id)
+        .filter(Enrollment.student_id == user.id, Enrollment.course_id == course.id)
         .first()
     )
     if user.role != "student" or enrolled is None:

@@ -31,29 +31,68 @@ class User(Base):
     is_active = Column(Boolean, nullable=False, default=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
 
+    courses = relationship("Course", back_populates="instructor")
+
 
 class Course(Base):
-    """Minimal version for US-7; merged with US-2's full model."""
-
     __tablename__ = "courses"
 
     id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, nullable=False)
+    title = Column(String(200), nullable=False)
     description = Column(Text, nullable=False, default="")
-    instructor_id = Column(Integer, ForeignKey("users.id"), nullable=False)
-    is_published = Column(Boolean, nullable=False, default=False)
+    category = Column(String, default="")
+    status = Column(String(20), nullable=False, default="draft")  # draft | published
+    instructor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+    instructor = relationship("User", back_populates="courses")
+    lessons = relationship("Lesson", cascade="all, delete-orphan", order_by="Lesson.position")
+
+
+class Lesson(Base):
+    __tablename__ = "lessons"
+
+    id = Column(Integer, primary_key=True)
+    course_id = Column(Integer, ForeignKey("courses.id"), nullable=False, index=True)
+    title = Column(String, nullable=False)
+    content = Column(Text, default="")
+    video_url = Column(String, nullable=True)
+    position = Column(Integer, default=0)
+
+
+class Attachment(Base):
+    __tablename__ = "attachments"
+
+    id = Column(Integer, primary_key=True)
+    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=False, index=True)
+    filename = Column(String, nullable=False)
+    stored_path = Column(String, nullable=False)
+    content_type = Column(String, default="")
+    size_bytes = Column(Integer, default=0)
 
 
 class Enrollment(Base):
-    """Minimal version for US-7; merged with US-2's full model."""
-
     __tablename__ = "enrollments"
+    __table_args__ = (UniqueConstraint("student_id", "course_id", name="uq_enrollment"),)
 
-    id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    id = Column(Integer, primary_key=True)
+    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     course_id = Column(Integer, ForeignKey("courses.id"), nullable=False, index=True)
-    created_at = Column(DateTime(timezone=True), default=utcnow)
+    enrolled_at = Column(DateTime, default=utcnow)
+
+    student = relationship("User")
+    course = relationship("Course")
+
+
+class LessonCompletion(Base):
+    __tablename__ = "lesson_completions"
+    __table_args__ = (UniqueConstraint("student_id", "lesson_id", name="uq_completion"),)
+
+    id = Column(Integer, primary_key=True)
+    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=False)
+    completed_at = Column(DateTime, default=utcnow)
 
 
 class Quiz(Base):
@@ -96,59 +135,23 @@ class QuizAttempt(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow)
 
     quiz = relationship("Quiz", back_populates="attempts")
-    courses = relationship("Course", back_populates="instructor")
-    title = Column(String(200), nullable=False)
-    category = Column(String, default="")
-    status = Column(String(20), nullable=False, default="draft")  # draft | published
-    instructor_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
-    instructor = relationship("User", back_populates="courses")
-    lessons = relationship("Lesson", cascade="all, delete-orphan", order_by="Lesson.position")
-class Lesson(Base):
-    __tablename__ = "lessons"
-    id = Column(Integer, primary_key=True)
-    content = Column(Text, default="")
-    video_url = Column(String, nullable=True)
-    position = Column(Integer, default=0)
-class Attachment(Base):
-    __tablename__ = "attachments"
-    id = Column(Integer, primary_key=True)
-    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=False, index=True)
-    filename = Column(String, nullable=False)
-    stored_path = Column(String, nullable=False)
-    content_type = Column(String, default="")
-    size_bytes = Column(Integer, default=0)
-    __table_args__ = (UniqueConstraint("student_id", "course_id", name="uq_enrollment"),)
-    id = Column(Integer, primary_key=True)
-    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    enrolled_at = Column(DateTime, default=utcnow)
-    student = relationship("User")
-    course = relationship("Course")
-class LessonCompletion(Base):
-    __tablename__ = "lesson_completions"
-    __table_args__ = (UniqueConstraint("student_id", "lesson_id", name="uq_completion"),)
-    id = Column(Integer, primary_key=True)
-    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=False)
-    completed_at = Column(DateTime, default=utcnow)
-    id = Column(Integer, primary_key=True)
-    lesson_id = Column(Integer, ForeignKey("lessons.id"), nullable=True)
-    questions = relationship("Question", cascade="all, delete-orphan", order_by="Question.position")
-    __tablename__ = "questions"
-    id = Column(Integer, primary_key=True)
-    position = Column(Integer, default=0)
-    id = Column(Integer, primary_key=True)
-    student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    created_at = Column(DateTime, default=utcnow)
+
+
 class Assignment(Base):
     __tablename__ = "assignments"
+
     id = Column(Integer, primary_key=True)
+    course_id = Column(Integer, ForeignKey("courses.id"), nullable=False, index=True)
+    title = Column(String, nullable=False)
     description = Column(Text, default="")
     due_date = Column(DateTime, nullable=True)
     max_score = Column(Integer, default=100)
+
+
 class Submission(Base):
     __tablename__ = "submissions"
     __table_args__ = (UniqueConstraint("assignment_id", "student_id", name="uq_submission"),)
+
     id = Column(Integer, primary_key=True)
     assignment_id = Column(Integer, ForeignKey("assignments.id"), nullable=False, index=True)
     student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
@@ -159,9 +162,12 @@ class Submission(Base):
     score = Column(Integer, nullable=True)
     feedback = Column(Text, nullable=True)
     graded_at = Column(DateTime, nullable=True)
+
+
 class Certificate(Base):
     __tablename__ = "certificates"
     __table_args__ = (UniqueConstraint("student_id", "course_id", name="uq_certificate"),)
+
     id = Column(Integer, primary_key=True)
     code = Column(String, unique=True, nullable=False, index=True)
     student_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)

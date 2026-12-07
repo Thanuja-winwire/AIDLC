@@ -15,10 +15,10 @@ QUIZ = {
 def setup(db, make, login):
     instr = make("i@x.com", "instructor")
     stu = make("s@x.com", "student")
-    course = Course(title="C", description="", instructor_id=instr.id, is_published=True)
+    course = Course(title="C", description="", instructor_id=instr.id, status="published")
     db.add(course)
     db.commit()
-    db.add(Enrollment(user_id=stu.id, course_id=course.id))
+    db.add(Enrollment(student_id=stu.id, course_id=course.id))
     db.commit()
     return course, login("i@x.com"), login("s@x.com")
 
@@ -77,6 +77,13 @@ def test_students_do_not_see_correct_answers(client, setup):
     assert r.status_code == 200
     assert all("correct_index" not in q for q in r.json()["questions"])
     assert "correct_index" in client.get(f"/api/quizzes/{qid}", headers=ih).json()["questions"][0]
+
+
+def test_list_quizzes(client, setup):
+    course, ih, sh = setup
+    client.post(f"/api/courses/{course.id}/quizzes", json=QUIZ, headers=ih)
+    r = client.get(f"/api/courses/{course.id}/quizzes", headers=sh)
+    assert r.status_code == 200 and len(r.json()) == 1
 
 
 def test_update_and_delete(client, setup):
