@@ -1,38 +1,44 @@
 import os
+import sys
 
-os.environ["DATABASE_URL"] = "sqlite://"  # in-memory, set before the app is imported
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+os.environ["DATABASE_URL"] = "sqlite://"
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
 
-from app.database import Base, get_db
-from app.main import app
-from app.models import User
-from app.security import create_access_token
+from app.database import Base, get_db  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models import User  # noqa: E402
+from app.security import create_access_token, hash_password  # noqa: E402
+
+engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+TestingSession = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
 @pytest.fixture()
-def db_session():
-    engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
+def db():
+    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
-    Session = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
-    session = Session()
+    session = TestingSession()
     try:
         yield session
     finally:
         session.close()
-        engine.dispose()
 
 
 @pytest.fixture()
-def client(db_session):
+def db_session(db):
+    return db
+
+
+@pytest.fixture()
+def client(db):
     def override():
-        yield db_session
+        yield db
 
     app.dependency_overrides[get_db] = override
     with TestClient(app) as c:
@@ -40,20 +46,41 @@ def client(db_session):
     app.dependency_overrides.clear()
 
 
+def create_user(db, email, role, password="password123", active=True, name=None):
+    user = User(name=name or role.title(), email=email, password_hash=hash_password(password), role=role, is_active=active)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+
 @pytest.fixture()
-def make_user(db_session):
-    def _make(email: str, role: str, name: str = "Test User") -> User:
-        user = User(email=email, name=name, role=role)
-        db_session.add(user)
-        db_session.commit()
-        return user
+def make(db):
+    return lambda email, role, **kw: create_user(db, email, role, **kw)
+
+
+@pytest.fixture()
+def make_user(db):
+    def _make(email, role, name="Test User"):
+        return create_user(db, email, role, name=name)
 
     return _make
 
 
 @pytest.fixture()
 def auth():
-    def _auth(user: User) -> dict:
-        return {"Authorization": f"Bearer {create_access_token(user.id, user.role)}"}
+    def _auth(user):
+        return {"Authorization": f"Bearer {create_access_token(user.id)}"}
 
     return _auth
+
+
+def auth_header(client, email, password="password123"):
+    r = client.post("/api/auth/login", json={"email": email, "password": password})
+    assert r.status_code == 200, r.text
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+@pytest.fixture()
+def login(client):
+    return lambda email, password="password123": auth_header(client, email, password)

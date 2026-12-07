@@ -2,13 +2,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    DATABASE_URL: str = "sqlite:///./lms.db"
+    SECRET_KEY: str = "change-me-in-production"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 8
+    STORAGE_DIR: str = "./storage"
+    MAX_UPLOAD_BYTES: int = 10 * 1024 * 1024
+    CORS_ORIGINS: str = "http://localhost:5173"
 
-    database_url: str = "sqlite:///./lms.db"
-    jwt_secret: str = "change-me-in-production"
-    jwt_algorithm: str = "HS256"
-    jwt_expire_minutes: int = 60
-    cors_origins: str = "http://localhost:5173"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 settings = Settings()

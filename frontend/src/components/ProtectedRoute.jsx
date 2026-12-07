@@ -1,17 +1,20 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { ROLE_HOME, useAuth } from "../context/AuthContext";
+import { Spinner } from "./ui";
 
-import { useAuth } from "../context/AuthContext.jsx";
-
+/** FR-A1: unauthenticated -> /login; wrong role -> that role's home. */
 export default function ProtectedRoute({ roles }) {
-  const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
-  if (roles && !roles.includes(user.role)) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) {
     return (
-      <div className="mx-auto mt-24 max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-lg font-semibold">Access denied</h1>
-        <p className="mt-2 text-sm text-slate-500">Your role does not have access to this page.</p>
+      <div className="flex min-h-[50vh] items-center justify-center">
+        <Spinner />
       </div>
     );
   }
+  if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
+  if (roles && !roles.includes(user.role)) return <Navigate to={ROLE_HOME[user.role] || "/"} replace />;
   return <Outlet />;
 }

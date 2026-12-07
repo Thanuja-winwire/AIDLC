@@ -1,35 +1,67 @@
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-
-import { TOKEN_KEY } from "../api/client.js";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import client, { TOKEN_KEY } from "../api/client";
 
 const AuthContext = createContext(null);
 
-// Reads identity from the JWT the backend signs (claims: sub = user id, role).
-// Login itself belongs to US-01; it is expected to call setToken().
-function parseToken(token) {
-  if (!token) return null;
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-    if (payload.exp && payload.exp * 1000 < Date.now()) return null;
-    return { id: Number(payload.sub), role: payload.role };
-  } catch {
-    return null;
-  }
-}
+export const ROLE_HOME = {
+  student: "/my-courses",
+  instructor: "/instructor/courses",
+  admin: "/admin",
+};
 
 export function AuthProvider({ children }) {
-  const [token, setTokenState] = useState(() => localStorage.getItem(TOKEN_KEY));
-  const user = useMemo(() => parseToken(token), [token]);
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
+  const [loading, setLoading] = useState(Boolean(localStorage.getItem(TOKEN_KEY)));
 
-  const setToken = useCallback((value) => {
-    if (value) localStorage.setItem(TOKEN_KEY, value);
-    else localStorage.removeItem(TOKEN_KEY);
-    setTokenState(value || null);
+  useEffect(() => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    client
+      .get("/auth/me")
+      .then((res) => !cancelled && setUser(res.data))
+      .catch(() => {
+        if (!cancelled) {
+          localStorage.removeItem(TOKEN_KEY);
+          setToken(null);
+          setUser(null);
+        }
+      })
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
+
+  const login = useCallback(async (email, password) => {
+    const res = await client.post("/auth/login", { email, password });
+    localStorage.setItem(TOKEN_KEY, res.data.access_token);
+    setUser(res.data.user);
+    setToken(res.data.access_token);
+    return res.data.user;
   }, []);
 
-  const logout = useCallback(() => setToken(null), [setToken]);
+  const register = useCallback(
+    async (name, email, password) => {
+      await client.post("/auth/register", { name, email, password });
+      return login(email, password);
+    },
+    [login]
+  );
 
-  const value = useMemo(() => ({ user, token, setToken, logout }), [user, token, setToken, logout]);
+  const logout = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken(null);
+    setUser(null);
+  }, []);
+
+  const value = useMemo(
+    () => ({ user, token, loading, login, register, logout }),
+    [user, token, loading, login, register, logout]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

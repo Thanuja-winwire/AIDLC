@@ -1,32 +1,80 @@
-import { BookOpen, LogOut } from "lucide-react";
-import { Link, Outlet } from "react-router-dom";
+import { GraduationCap, LogOut } from "lucide-react";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { ROLE_HOME, useAuth } from "../context/AuthContext";
+import { Badge, Button } from "./ui";
 
-import { useAuth } from "../context/AuthContext.jsx";
+const NAV = {
+  student: [
+    { to: "/", label: "Catalog" },
+    { to: "/my-courses", label: "My courses" },
+    { to: "/certificates", label: "Certificates" },
+  ],
+  instructor: [
+    { to: "/", label: "Catalog" },
+    { to: "/instructor/courses", label: "My courses" },
+  ],
+  admin: [
+    { to: "/", label: "Catalog" },
+    { to: "/admin", label: "Dashboard" },
+    { to: "/admin/users", label: "Users" },
+    { to: "/admin/courses", label: "Courses" },
+  ],
+};
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const links = user ? NAV[user.role] || [] : [];
+
   return (
     <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <Link to="/instructor/courses" className="flex items-center gap-2 text-lg font-semibold">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
-              <BookOpen size={18} />
-            </span>
-            LMS
-          </Link>
-          <div className="flex items-center gap-4 text-sm text-slate-600">
-            {user && <span className="rounded-full bg-slate-100 px-3 py-1 capitalize">{user.role}</span>}
-            <button
-              onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-slate-600 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
-            >
-              <LogOut size={16} /> Sign out
-            </button>
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <div className="flex items-center gap-8">
+            <Link to={user ? ROLE_HOME[user.role] : "/"} className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+              <GraduationCap className="h-6 w-6 text-indigo-600" aria-hidden="true" />
+              LearnHub
+            </Link>
+            <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
+              {links.map((l) => (
+                <Link key={l.to} to={l.to} className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <>
+                <div className="hidden text-right sm:block">
+                  <p className="text-sm font-medium text-slate-900">{user.name}</p>
+                  <Badge tone="indigo">{user.role}</Badge>
+                </div>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    logout();
+                    navigate("/login");
+                  }}
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Sign out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="text-sm font-medium text-slate-600 hover:text-slate-900">
+                  Sign in
+                </Link>
+                <Link to="/register" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
+                  Register
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <Outlet />
       </main>
     </div>

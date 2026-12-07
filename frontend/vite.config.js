@@ -1,5 +1,5 @@
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 // Dev server on 5173; /api is proxied to the backend on 8000 so no CORS setup is needed locally.
 export default defineConfig({
@@ -13,7 +13,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: [],
+    setupFiles: ["./tests/setup.js"],
     include: ["tests/**/*.test.{js,jsx}"],
   },
 });

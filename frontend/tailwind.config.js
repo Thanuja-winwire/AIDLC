@@ -4,6 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Used by the instructor course pages (US-3).
         brand: {
           50: "#eef2ff",
           100: "#e0e7ff",
@@ -13,7 +14,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
     },
   },

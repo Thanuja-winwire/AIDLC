@@ -1,26 +1,31 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import models  # noqa: F401  (register tables)
-from .config import settings
-from .database import Base, engine
-from .routers import courses
-
-Base.metadata.create_all(bind=engine)
-
-app = FastAPI(title="LMS API")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-app.include_router(courses.router, prefix="/api")
+from app import models  # noqa: F401  (registers tables)
+from app.config import settings
+from app.database import Base, engine
+from app.routers import auth, courses, users
 
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+def create_app() -> FastAPI:
+    app = FastAPI(title="LMS API")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in settings.CORS_ORIGINS.split(",")],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    Base.metadata.create_all(bind=engine)
+    app.include_router(auth.router)
+    app.include_router(users.router)
+    app.include_router(courses.router, prefix="/api")
+
+    @app.get("/api/health")
+    def health():
+        return {"status": "ok"}
+
+    return app
+
+
+app = create_app()
