@@ -1,4 +1,4 @@
-import { Loader2 } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 
 const VARIANTS = {
   primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-500 shadow-sm",
@@ -60,6 +60,20 @@ export function ErrorBanner({ message, onRetry }) {
   );
 }
 
+// Inline alert (used by US-3's course pages).
+export function Alert({ children }) {
+  return (
+    <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{children}</span>
+    </div>
+  );
+}
+
+// Shared class string for plain inputs/selects/textareas.
+export const inputClass =
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-100";
+
 const TONES = {
   green: "bg-green-100 text-green-700",
   amber: "bg-amber-100 text-amber-700",
@@ -67,6 +81,9 @@ const TONES = {
   blue: "bg-blue-100 text-blue-700",
   slate: "bg-slate-100 text-slate-700",
   indigo: "bg-indigo-100 text-indigo-700",
+  neutral: "bg-slate-100 text-slate-700",
+  success: "bg-green-100 text-green-700",
+  warning: "bg-amber-100 text-amber-700",
 };
 
 export function Badge({ tone = "slate", children }) {

@@ -7,6 +7,8 @@ import { ROLE_HOME, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import QuizTake from "./pages/student/QuizTake";
+import CourseEditor from "./pages/instructor/CourseEditor.jsx";
+import InstructorCourses from "./pages/instructor/InstructorCourses.jsx";
 
 // Placeholder role homes: replaced by the real pages as the other stories are merged.
 function Placeholder({ title }) {
@@ -38,7 +40,9 @@ export default function App() {
           <Route path="/quizzes/:quizId" element={<QuizTake />} />
         </Route>
         <Route element={<ProtectedRoute roles={["instructor", "admin"]} />}>
-          <Route path="/instructor/courses" element={<Placeholder title="Instructor courses" />} />
+          <Route path="/instructor/courses" element={<InstructorCourses />} />
+          <Route path="/instructor/courses/new" element={<CourseEditor />} />
+          <Route path="/instructor/courses/:id/edit" element={<CourseEditor />} />
         </Route>
         <Route element={<ProtectedRoute roles={["admin"]} />}>
           <Route path="/admin" element={<Placeholder title="Admin dashboard" />} />
