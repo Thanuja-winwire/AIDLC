@@ -6,12 +6,13 @@ from fastapi.middleware.cors import CORSMiddleware
 import app.models  # noqa: F401  (registers tables on Base.metadata)
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.routers import dashboard, feedback, orders
+from app.routers import dashboard, feedback, orders, users
 
 api_router = APIRouter(prefix="/api")
 api_router.include_router(orders.router)
 api_router.include_router(dashboard.router)
 api_router.include_router(feedback.router)
+api_router.include_router(users.router)
 
 
 @api_router.get("/health")
