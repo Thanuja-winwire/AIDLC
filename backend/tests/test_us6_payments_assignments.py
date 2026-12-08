@@ -5,8 +5,7 @@ def pay(client, headers, order_id, amount, method="cash", **extra):
     return client.post(f"/api/orders/{order_id}/payments", json={"amount": amount, "method": method, **extra}, headers=headers)
 
 
-# US6-AC1: recording a partial payment shows Partially Paid
-def test_partial_payment_sets_partially_paid(client, make_user, auth, make_order):
+def test_us6_ac1_partial_payment_sets_partially_paid(client, make_user, auth, make_order):
     staff, order = make_user("staff"), make_order(total=500)
     r = pay(client, auth(staff), order.id, 200, "upi", reference="TXN1")
     assert r.status_code == 201
@@ -16,8 +15,7 @@ def test_partial_payment_sets_partially_paid(client, make_user, auth, make_order
     assert body["payment"]["method"] == "upi" and body["payment"]["recorded_by"] == staff.id
 
 
-# US6-AC2: payments totalling the order total show Paid (overpayment allowed)
-def test_full_payment_sets_paid(client, make_user, auth, make_order):
+def test_us6_ac2_full_payment_sets_paid_and_overpayment_allowed(client, make_user, auth, make_order):
     staff, order = make_user("staff"), make_order(total=500)
     pay(client, auth(staff), order.id, 200)
     assert pay(client, auth(staff), order.id, 300).json()["payment_status"] == "Paid"
@@ -43,8 +41,7 @@ def assign(client, headers, order_id, kind, partner_id):
     return client.put(f"/api/orders/{order_id}/assignments/{kind}", json={"partner_id": partner_id}, headers=headers)
 
 
-# US6-AC3: assigning a partner records them on the task (list view belongs to US-10)
-def test_assign_partner_to_pickup_and_delivery(client, db, make_user, auth, make_order):
+def test_us6_ac3_assign_partner_to_pickup_and_delivery(client, db, make_user, auth, make_order):
     staff, partner, order = make_user("staff"), make_user("delivery_partner"), make_order()
     for kind in ("pickup", "delivery"):
         r = assign(client, auth(staff), order.id, kind, partner.id)
@@ -55,7 +52,7 @@ def test_assign_partner_to_pickup_and_delivery(client, db, make_user, auth, make
     assert all(t.partner_id == partner.id for t in tasks)
 
 
-def test_reassign_partner(client, db, make_user, auth, make_order):
+def test_us6_ac3_reassign_partner_replaces_existing_task_partner(client, db, make_user, auth, make_order):
     staff, p1, p2, order = make_user("staff"), make_user("delivery_partner"), make_user("delivery_partner"), make_order()
     assign(client, auth(staff), order.id, "pickup", p1.id)
     assert assign(client, auth(staff), order.id, "pickup", p2.id).json()["partner_id"] == p2.id

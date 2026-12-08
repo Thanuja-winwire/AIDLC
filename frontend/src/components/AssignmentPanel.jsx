@@ -88,7 +88,7 @@ export default function AssignmentPanel({ orderId, tasks = [], disabled = false 
 
       {disabled && (
         <p className="mt-4 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-600">
-          Partners can't be assigned on a cancelled order.
+          {"Partners cannot be assigned on a cancelled order."}
         </p>
       )}
       {partners.isLoading && (
@@ -99,7 +99,8 @@ export default function AssignmentPanel({ orderId, tasks = [], disabled = false 
       )}
       {partners.isError && (
         <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-          Couldn't load delivery partners. {partners.error.message}
+          {"Could not load delivery partners. "}
+          {partners.error.message}
         </p>
       )}
       {partners.isSuccess && partners.data.length === 0 && (

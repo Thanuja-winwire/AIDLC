@@ -53,7 +53,7 @@ export default function PaymentForm({ orderId, disabled = false }) {
 
       {disabled && (
         <p className="mt-4 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-600">
-          Payments can't be recorded on a cancelled order.
+          {"Payments cannot be recorded on a cancelled order."}
         </p>
       )}
 
