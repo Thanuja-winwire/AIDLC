@@ -41,6 +41,12 @@ cd frontend && npm test
 |---|---|---|
 | POST | `/api/orders` | Customer only (403 otherwise). 201 with the order, items, slots and total; 400 for an invalid slot, quantity or service. The customer is taken from the login. The delivery slot must be on a later date, or the same date with a later window (Morning, Afternoon, Evening). The order form is at `/orders/new`. |
 
+## API reference: submit feedback (US-4)
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/orders/{id}/feedback` | Customer only. Body `{ "rating": 1-5, "comment": "optional" }` returns 201 with the saved feedback. 404 order missing or not yours; 409 order not Delivered or feedback already submitted; 422 rating outside 1-5. The form is at `/orders/:id/feedback`. |
+
 ## API reference: user management (US-8)
 
 All `/api/users` endpoints are **admin only** (401 without a valid token, 403 for any other role).

@@ -42,3 +42,6 @@ export async function api(path, options = {}) {
 export function apiRequest(path, { method = "GET", body } = {}) {
   return api(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
 }
+
+// Same call shape under the name used by the feedback story (US-4).
+export const apiFetch = apiRequest;
