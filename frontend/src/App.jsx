@@ -1,26 +1,99 @@
-import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom'
-import { AuthProvider } from './auth/AuthContext'
-import FeedbackForm from './components/FeedbackForm'
-import Layout from './components/Layout'
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import Layout from "./components/Layout";
+import HomeRedirect from "./components/HomeRedirect";
+import { FullPageSpinner } from "./components/AuthUi.jsx";
+import FeedbackForm from "./components/FeedbackForm";
+import DashboardPage from "./pages/DashboardPage";
+import FeedbackPage from "./pages/FeedbackPage";
+import HomePage from "./pages/HomePage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import NewOrderPage from "./pages/NewOrderPage.jsx";
+import OrdersPage from "./pages/OrdersPage";
+import OrderDetailPage from "./pages/OrderDetailPage";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import UsersPage from "./pages/UsersPage";
 
-// Temporary route until US-3's order detail page renders the form for Delivered orders.
-function OrderFeedbackRoute() {
-  const { id } = useParams()
-  return (
-    <Layout title={`Feedback for order #${id}`}>
-      <FeedbackForm orderId={id} />
-    </Layout>
-  )
+function RequireRole({ roles, children }) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!roles.includes(user.role)) return <Navigate to="/" replace />;
+  return children;
 }
 
+// "/" shows the customer home (US-1); other roles keep the existing role-based redirect.
+function HomeGate() {
+  const { user, loading } = useAuth();
+  if (loading) return <FullPageSpinner />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "customer") return <HomePage />;
+  return <HomeRedirect />;
+}
+
+// US-4: feedback form on its own route until the order detail page renders it for Delivered orders.
+export function OrderFeedbackRoute() {
+  const { id } = useParams();
+  return (
+    <>
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">{`Feedback for order #${id}`}</h1>
+      <FeedbackForm orderId={id} />
+    </>
+  );
+}
+
+// Task and other admin pages are added by their own stories.
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/orders/:id/feedback" element={<OrderFeedbackRoute />} />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  )
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/" element={<HomeGate />} />
+      <Route element={<Layout />}>
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route
+          path="/orders/new"
+          element={
+            <RequireRole roles={["customer"]}>
+              <NewOrderPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/orders/:id/feedback"
+          element={
+            <RequireRole roles={["customer"]}>
+              <OrderFeedbackRoute />
+            </RequireRole>
+          }
+        />
+        <Route path="/orders/:id" element={<OrderDetailPage />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <RequireRole roles={["admin"]}>
+              <DashboardPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/feedback"
+          element={
+            <RequireRole roles={["admin", "staff"]}>
+              <FeedbackPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <RequireRole roles={["admin"]}>
+              <UsersPage />
+            </RequireRole>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
 }
