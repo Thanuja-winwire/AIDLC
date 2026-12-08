@@ -78,12 +78,13 @@ def make_user_factory(db):
             email, role = role_or_email, role or "customer"
         else:
             email, role = f"{role_or_email}{n}@example.com", role or role_or_email
+        email = kw.get("email", email)  # make_user("staff", email="s@x.com") form (US-5..7, US-10)
         user = User(
-            name=kw.get("name", f"{role} {n}"),
+            name=kw.get("name", f"{role} user"),
             email=email,
             password_hash="x",
             role=role,
-            is_active=kw.get("is_active", True),
+            is_active=kw.get("is_active", kw.get("active", True)),
         )
         db.add(user)
         db.commit()
@@ -149,3 +150,13 @@ def make_feedback(db):
         return f
 
     return _make
+
+
+@pytest.fixture()
+def admin_headers(make_user, auth):
+    return auth(make_user("admin", email="admin@example.com"))
+
+
+@pytest.fixture()
+def customer_headers(make_user, auth):
+    return auth(make_user("customer", email="customer@example.com"))

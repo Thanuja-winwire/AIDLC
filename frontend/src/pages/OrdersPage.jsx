@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useOptionalAuth } from "../auth/AuthContext";
 import { useOrders } from "../hooks/useOrders";
 import StatusBadge from "../components/StatusBadge";
 
@@ -6,11 +7,26 @@ const money = (v) => `$${Number(v).toFixed(2)}`;
 
 export default function OrdersPage() {
   const { data: orders, loading, error, reload } = useOrders();
+  // Staff and admins see every order and manage them; customers see their own (BR-06).
+  const { user } = useOptionalAuth();
+  const isStaff = user?.role === "staff" || user?.role === "admin";
+  const detailPath = (id) => (isStaff ? `/manage/orders/${id}` : `/orders/${id}`);
 
   return (
     <section>
-      <h1 className="text-2xl font-bold tracking-tight">My orders</h1>
-      <p className="mt-1 text-sm text-slate-500">Track your laundry from pickup to delivery.</p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">{isStaff ? "Orders" : "My orders"}</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {isStaff ? "Manage orders for all customers." : "Track your laundry from pickup to delivery."}
+          </p>
+        </div>
+        {isStaff && (
+          <Link to="/manage/orders/new" className="btn-primary">
+            New order
+          </Link>
+        )}
+      </div>
 
       <div className="mt-6">
         {loading && (
@@ -43,7 +59,7 @@ export default function OrdersPage() {
             {orders.map((o) => (
               <li key={o.id}>
                 <Link
-                  to={`/orders/${o.id}`}
+                  to={detailPath(o.id)}
                   className="card flex items-center justify-between transition hover:border-brand-500 hover:shadow-md"
                 >
                   <div>

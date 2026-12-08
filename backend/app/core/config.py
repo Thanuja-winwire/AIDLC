@@ -29,3 +29,6 @@ JWT_SECRET = settings.jwt_secret
 JWT_ALGORITHM = settings.jwt_algorithm
 JWT_EXPIRE_MINUTES = settings.access_token_minutes
 CORS_ORIGINS = settings.cors_origins
+# Names used by the staff-side (US-5..7, US-10) code.
+SECRET_KEY = settings.jwt_secret
+ACCESS_TOKEN_MINUTES = settings.access_token_minutes

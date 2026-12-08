@@ -9,16 +9,31 @@ export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 export const tokenStore = { get: getToken, set: setToken, clear: clearToken };
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  // Accepts (status, message) and also (message, status), both orders are used across the app.
+  constructor(a, b) {
+    const [status, message] = typeof a === "number" ? [a, b] : [b, a];
     super(message);
     this.status = status;
   }
 }
 
+function messageFrom(body, fallback) {
+  const detail = body?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail) && detail.length) return detail.map((d) => d.msg).join("; ");
+  return fallback;
+}
+
 export async function api(path, options = {}) {
   const token = getToken();
+  // Callers may pass a plain-object body; strings (already serialised) are sent as they are.
+  const body =
+    options.body !== undefined && typeof options.body === "object" && !(options.body instanceof FormData)
+      ? JSON.stringify(options.body)
+      : options.body;
   const res = await fetch(`/api${path}`, {
     ...options,
+    body,
     headers: {
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -28,8 +43,7 @@ export async function api(path, options = {}) {
   if (!res.ok) {
     let detail = res.statusText;
     try {
-      const body = await res.json();
-      if (typeof body.detail === "string") detail = body.detail;
+      detail = messageFrom(await res.json(), detail);
     } catch {
       /* non-JSON error body */
     }

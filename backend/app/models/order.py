@@ -24,13 +24,14 @@ class Order(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     customer_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     status: Mapped[str] = mapped_column(String(30), default="Placed", index=True)
-    pickup_date: Mapped[date] = mapped_column(Date)
-    pickup_window: Mapped[str] = mapped_column(String(20))
-    delivery_date: Mapped[date] = mapped_column(Date)
-    delivery_window: Mapped[str] = mapped_column(String(20))
+    # Nullable so staff-created orders (US-5) can be scheduled later; customer orders (US-2) always set them.
+    pickup_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    pickup_window: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    delivery_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    delivery_window: Mapped[str | None] = mapped_column(String(30), nullable=True)
     total: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("0"))
-    notes: Mapped[str] = mapped_column(String(1000), default="")
-    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    notes: Mapped[str | None] = mapped_column(String(1000), default="", nullable=True)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     items: Mapped[list["OrderItem"]] = relationship(
@@ -56,11 +57,11 @@ class OrderItem(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    service_id: Mapped[int] = mapped_column()  # services table is owned by US-7
+    service_id: Mapped[int] = mapped_column(ForeignKey("services.id"))
     service_name: Mapped[str] = mapped_column(String(120), default="")
     quantity: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    line_total: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    line_total: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("0"))
 
     order: Mapped[Order] = relationship(back_populates="items")
 
@@ -71,8 +72,8 @@ class OrderStatusHistory(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
     status: Mapped[str] = mapped_column(String(30))
-    changed_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
-    note: Mapped[str] = mapped_column(String(500), default="")
+    changed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    note: Mapped[str | None] = mapped_column(String(500), default="", nullable=True)
     changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     order: Mapped[Order] = relationship(back_populates="history")

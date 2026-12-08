@@ -45,3 +45,4 @@ def require_roles(*roles: str):
 
 # Alias for code written against the singular name.
 require_role = require_roles
+bearer = _bearer

@@ -13,6 +13,10 @@ import OrdersPage from "./pages/OrdersPage";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import RegisterPage from "./pages/RegisterPage.jsx";
 import UsersPage from "./pages/UsersPage";
+import ManageOrderDetail from "./pages/ManageOrderDetail";
+import ManageOrderNew from "./pages/ManageOrderNew";
+import ServicesPage from "./pages/ServicesPage";
+import TasksPage from "./pages/TasksPage";
 
 function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
@@ -42,7 +46,6 @@ export function OrderFeedbackRoute() {
   );
 }
 
-// Task and other admin pages are added by their own stories.
 export default function App() {
   return (
     <Routes>
@@ -89,6 +92,47 @@ export default function App() {
           element={
             <RequireRole roles={["admin"]}>
               <UsersPage />
+            </RequireRole>
+          }
+        />
+        {/* Staff side: order management (US-5, US-6), services (US-7), deliveries (US-10) */}
+        <Route
+          path="/manage/orders"
+          element={
+            <RequireRole roles={["staff", "admin"]}>
+              <OrdersPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/manage/orders/new"
+          element={
+            <RequireRole roles={["staff", "admin"]}>
+              <ManageOrderNew />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/manage/orders/:id"
+          element={
+            <RequireRole roles={["staff", "admin"]}>
+              <ManageOrderDetail />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/services"
+          element={
+            <RequireRole roles={["admin"]}>
+              <ServicesPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/tasks"
+          element={
+            <RequireRole roles={["delivery_partner"]}>
+              <TasksPage />
             </RequireRole>
           }
         />
