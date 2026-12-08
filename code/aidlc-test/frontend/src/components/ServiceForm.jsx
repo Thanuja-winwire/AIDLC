@@ -41,7 +41,7 @@ export default function ServiceForm({ initial, onSubmit, onCancel }) {
       </div>
       <div>
         <label htmlFor="svc-price" className="mb-1 block text-sm font-medium text-slate-700">Price</label>
-        <input id="svc-price" type="number" step="0.01" min="0" className="input" value={price} onChange={(e) => setPrice(e.target.value)} />
+        <input id="svc-price" type="number" step="0.01" className="input" value={price} onChange={(e) => setPrice(e.target.value)} />
       </div>
       <div className="flex justify-end gap-2">
         <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>

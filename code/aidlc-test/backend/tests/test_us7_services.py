@@ -9,7 +9,7 @@ def _create(client, headers, **kw):
     return client.post("/api/services", json=body, headers=headers)
 
 
-def test_us7_ac1_admin_creates_and_lists_active_service(client, admin_headers, customer_headers):
+def test_ac1_admin_creates_and_lists_active_service(client, admin_headers, customer_headers):
     r = _create(client, admin_headers)
     assert r.status_code == 201
     assert r.json()["active"] is True and Decimal(r.json()["price"]) == Decimal("12.50")
@@ -17,13 +17,13 @@ def test_us7_ac1_admin_creates_and_lists_active_service(client, admin_headers, c
     assert [s["name"] for s in listed.json()] == ["Wash"]
 
 
-def test_us7_ac1_zero_price_allowed_negative_rejected(client, admin_headers):
+def test_ac1_zero_price_allowed_negative_rejected(client, admin_headers):
     assert _create(client, admin_headers, price="0").status_code == 201
     assert _create(client, admin_headers, price="-1").status_code == 422
     assert _create(client, admin_headers, name="").status_code == 422
 
 
-def test_us7_ac2_deactivate_hides_from_active_list(client, admin_headers, customer_headers):
+def test_ac2_deactivate_hides_from_active_list(client, admin_headers, customer_headers):
     sid = _create(client, admin_headers).json()["id"]
     r = client.delete(f"/api/services/{sid}", headers=admin_headers)
     assert r.status_code == 200 and r.json()["active"] is False
@@ -47,7 +47,7 @@ def test_update_and_not_found(client, admin_headers):
     assert client.delete("/api/services/999", headers=admin_headers).status_code == 404
 
 
-def test_us7_ac3_price_change_does_not_alter_existing_orders(client, db, admin_headers):
+def test_ac3_price_change_does_not_alter_existing_orders(client, db, admin_headers):
     sid = _create(client, admin_headers, price="10").json()["id"]
     cust = User(email="c@example.com", role="customer")
     db.add(cust)

@@ -34,3 +34,8 @@ def require_roles(*roles: str):
         return user
 
     return checker
+
+
+# Name used by the US-7 services router.
+require_role = require_roles
+bearer = _bearer
