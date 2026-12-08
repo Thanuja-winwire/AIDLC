@@ -19,7 +19,7 @@ jobs:
         id: target
         run: |
           REF=$(sed -n 's/^target_ref: *//p' artifacts/verify/.aidlc-run-verify 2>/dev/null)
-          echo "ref=${REF:-aidlc/e2e-test-us}" >> "$GITHUB_OUTPUT"
+          echo "ref=${REF:-ba-front-merge}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.target.outputs.ref }}
@@ -36,102 +36,53 @@ jobs:
 
       - name: Prepare output folders
         run: |
-          mkdir -p artifacts/verify/coverage/aidlc-backend artifacts/verify/coverage/aidlc-frontend
-          mkdir -p artifacts/verify/coverage/aidlc-test-backend artifacts/verify/coverage/aidlc-test-frontend
+          mkdir -p artifacts/verify/coverage/backend artifacts/verify/coverage/frontend
           mkdir -p artifacts/verify/results
 
-      # ---------------- code/aidlc : backend ----------------
-      - name: aidlc backend - install
-        working-directory: target/code/aidlc/backend
+      # ---------------- backend ----------------
+      - name: backend - install
+        working-directory: target/backend
         run: pip install -r requirements.txt pytest-cov
 
-      - name: aidlc backend - compile check
-        working-directory: target/code/aidlc/backend
+      - name: backend - compile check
+        working-directory: target/backend
         run: python -m compileall -q app
 
-      - name: aidlc backend - tests with coverage
-        working-directory: target/code/aidlc/backend
+      - name: backend - tests with coverage
+        working-directory: target/backend
         run: |
           python -m pytest tests -v \
             --cov=app \
-            --cov-report=xml:${{ github.workspace }}/artifacts/verify/coverage/aidlc-backend/coverage.xml \
-            --cov-report=json:${{ github.workspace }}/artifacts/verify/coverage/aidlc-backend/coverage.json \
-            --cov-report=html:${{ github.workspace }}/artifacts/verify/coverage/aidlc-backend/html \
-            --junitxml=${{ github.workspace }}/artifacts/verify/results/aidlc-backend.xml
+            --cov-report=xml:${{ github.workspace }}/artifacts/verify/coverage/backend/coverage.xml \
+            --cov-report=json:${{ github.workspace }}/artifacts/verify/coverage/backend/coverage.json \
+            --cov-report=html:${{ github.workspace }}/artifacts/verify/coverage/backend/html \
+            --junitxml=${{ github.workspace }}/artifacts/verify/results/backend.xml
 
-      # ---------------- code/aidlc : frontend ----------------
-      - name: aidlc frontend - install
+      # ---------------- frontend ----------------
+      - name: frontend - install
         if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc/frontend
+        working-directory: target/frontend
         run: |
           npm install
           VITEST_VERSION=$(node -p "require('vitest/package.json').version")
           npm i --no-save "@vitest/coverage-v8@$VITEST_VERSION"
 
-      - name: aidlc frontend - build
+      - name: frontend - build
         if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc/frontend
+        working-directory: target/frontend
         run: npm run build
 
-      - name: aidlc frontend - tests with coverage
+      - name: frontend - tests with coverage
         if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc/frontend
+        working-directory: target/frontend
         run: |
           npx vitest run \
             --reporter=default --reporter=junit \
-            --outputFile.junit=${{ github.workspace }}/artifacts/verify/results/aidlc-frontend.xml \
+            --outputFile.junit=${{ github.workspace }}/artifacts/verify/results/frontend.xml \
             --coverage.enabled=true --coverage.provider=v8 \
             --coverage.reportOnFailure=true \
             --coverage.reporter=json-summary --coverage.reporter=lcov --coverage.reporter=html \
-            --coverage.reportsDirectory=${{ github.workspace }}/artifacts/verify/coverage/aidlc-frontend
-
-      # ---------------- code/aidlc-test : backend ----------------
-      - name: aidlc-test backend - install
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/backend
-        run: pip install -r requirements.txt pytest-cov
-
-      - name: aidlc-test backend - compile check
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/backend
-        run: python -m compileall -q app
-
-      - name: aidlc-test backend - tests with coverage
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/backend
-        run: |
-          python -m pytest tests -v \
-            --cov=app \
-            --cov-report=xml:${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-backend/coverage.xml \
-            --cov-report=json:${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-backend/coverage.json \
-            --cov-report=html:${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-backend/html \
-            --junitxml=${{ github.workspace }}/artifacts/verify/results/aidlc-test-backend.xml
-
-      # ---------------- code/aidlc-test : frontend ----------------
-      - name: aidlc-test frontend - install
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/frontend
-        run: |
-          npm install
-          VITEST_VERSION=$(node -p "require('vitest/package.json').version")
-          npm i --no-save "@vitest/coverage-v8@$VITEST_VERSION"
-
-      - name: aidlc-test frontend - build
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/frontend
-        run: npm run build
-
-      - name: aidlc-test frontend - tests with coverage
-        if: ${{ !cancelled() }}
-        working-directory: target/code/aidlc-test/frontend
-        run: |
-          npx vitest run \
-            --reporter=default --reporter=junit \
-            --outputFile.junit=${{ github.workspace }}/artifacts/verify/results/aidlc-test-frontend.xml \
-            --coverage.enabled=true --coverage.provider=v8 \
-            --coverage.reportOnFailure=true \
-            --coverage.reporter=json-summary --coverage.reporter=lcov --coverage.reporter=html \
-            --coverage.reportsDirectory=${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-frontend
+            --coverage.reportsDirectory=${{ github.workspace }}/artifacts/verify/coverage/frontend
 
       # ---------------- SonarQube (report-only) ----------------
       - name: SonarQube - create project (if missing)
@@ -155,7 +106,7 @@ jobs:
       - name: SonarQube - scan
         if: ${{ !cancelled() }}
         continue-on-error: true
-        working-directory: target/code
+        working-directory: target
         env:
           SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_38174 }}
           SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_38174 }}
@@ -168,13 +119,13 @@ jobs:
             -Dsonar.host.url="$SONAR_HOST_URL" \
             -Dsonar.organization="$SONAR_ORG" \
             -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
-            -Dsonar.sources=aidlc/backend/app,aidlc/frontend/src,aidlc-test/backend/app,aidlc-test/frontend/src \
-            -Dsonar.tests=aidlc/backend/tests,aidlc-test/backend/tests,aidlc/frontend/src/__tests__,aidlc-test/frontend/src/__tests__ \
+            -Dsonar.sources=backend/app,frontend/src \
+            -Dsonar.tests=backend/tests,frontend/src/__tests__ \
             -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.test.*,**/*.spec.*" \
             -Dsonar.test.inclusions="**/*.test.*,**/*.spec.*,**/test_*.py" \
             -Dsonar.python.version=3.12 \
-            -Dsonar.python.coverage.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/aidlc-backend/coverage.xml,${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-backend/coverage.xml \
-            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/aidlc-frontend/lcov.info,${{ github.workspace }}/artifacts/verify/coverage/aidlc-test-frontend/lcov.info \
+            -Dsonar.python.coverage.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/backend/coverage.xml \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/frontend/lcov.info \
             ${MAIN:+-Dsonar.branch.name="$MAIN"}
 
       - name: SonarQube - export results
