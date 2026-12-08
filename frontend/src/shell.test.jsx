@@ -6,7 +6,7 @@ import App from "./App";
 import Layout from "./components/Layout";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 
-const customer = { id: 1, email: "c@example.com", full_name: "Cora Customer", role: "customer" };
+const customer = { id: 1, email: "c@example.com", name: "Cora Customer", full_name: "Cora Customer", role: "customer" };
 
 function ok(body) {
   return { ok: true, status: 200, json: async () => body };
@@ -33,10 +33,9 @@ describe("app shell", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it("App redirects unknown routes to the orders list inside the Layout", async () => {
+  it("App redirects unknown routes to the customer home", async () => {
     renderSignedIn(<App />, "/nowhere");
-    expect(await screen.findByText("No orders yet")).toBeInTheDocument();
-    expect(screen.getByText(/Laundry Service/)).toBeInTheDocument();
+    expect(await screen.findByText("Welcome, Cora Customer")).toBeInTheDocument();
   });
 
   it("Layout renders the header navigation", async () => {
@@ -58,7 +57,9 @@ describe("app shell", () => {
       </AuthProvider>
     );
     expect(screen.getByText("out")).toBeInTheDocument();
-    act(() => auth.login("tok"));
+    act(() => {
+      auth.login("tok");
+    });
     expect(screen.getByText("in")).toBeInTheDocument();
     act(() => auth.logout());
     expect(screen.getByText("out")).toBeInTheDocument();
