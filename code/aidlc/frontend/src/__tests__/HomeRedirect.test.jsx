@@ -7,22 +7,27 @@ import { useAuth } from "../auth/AuthContext";
 
 vi.mock("../auth/AuthContext", () => ({ useAuth: vi.fn() }));
 
-function page(path, text) {
-  return createElement(Route, { path, element: createElement("p", null, text) });
-}
+const DESTINATIONS = [
+  ["/admin/dashboard", "admin home"],
+  ["/manage/orders", "staff home"],
+  ["/orders", "customer home"],
+  ["/tasks", "partner home"],
+  ["/login", "login page"]
+];
 
 function renderAt(authState) {
   useAuth.mockReturnValue(authState);
-  const routes = createElement(
-    Routes,
-    null,
-    createElement(Route, { path: "/", element: createElement(HomeRedirect) }),
-    page("/admin/dashboard", "admin home"),
-    page("/manage/orders", "staff home"),
-    page("/orders", "customer home"),
-    page("/tasks", "partner home"),
-    page("/login", "login page"),
+  const children = DESTINATIONS.map(function (d) {
+    return createElement(Route, {
+      key: d[0],
+      path: d[0],
+      element: createElement("p", null, d[1])
+    });
+  });
+  children.unshift(
+    createElement(Route, { key: "root", path: "/", element: createElement(HomeRedirect) })
   );
+  const routes = createElement(Routes, null, children);
   render(createElement(MemoryRouter, { initialEntries: ["/"] }, routes));
 }
 
@@ -31,9 +36,9 @@ describe("HomeRedirect", () => {
     ["admin", "admin home"],
     ["staff", "staff home"],
     ["customer", "customer home"],
-    ["delivery_partner", "partner home"],
+    ["delivery_partner", "partner home"]
   ])("sends %s to their home", (role, text) => {
-    renderAt({ user: { role }, loading: false });
+    renderAt({ user: { role: role }, loading: false });
     expect(screen.getByText(text)).toBeInTheDocument();
   });
 
