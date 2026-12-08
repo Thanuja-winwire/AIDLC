@@ -1,34 +1,63 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { authApi, tokenStore } from "../api/authApi.js";
+import { api, clearToken, getToken, setToken } from "../api/client";
+import { authApi } from "../api/authApi.js";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const [token, setTokenState] = useState(getToken());
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(Boolean(tokenStore.get()));
+  const [loading, setLoading] = useState(Boolean(getToken()));
 
   useEffect(() => {
-    if (!tokenStore.get()) return;
-    authApi
-      .me()
+    if (!getToken()) return;
+    api("/auth/me")
       .then(setUser)
-      .catch(() => tokenStore.clear())
+      .catch(() => clearToken())
       .finally(() => setLoading(false));
   }, []);
 
-  const login = useCallback(async (email, password) => {
-    const { access_token, user: u } = await authApi.login({ email, password });
-    tokenStore.set(access_token);
-    setUser(u);
-    return u;
+  const signIn = useCallback((t, nextUser) => {
+    setToken(t);
+    setTokenState(t);
+    setUser(nextUser);
   }, []);
 
-  const logout = useCallback(() => {
-    tokenStore.clear();
+  const signOut = useCallback(() => {
+    clearToken();
+    setTokenState(null);
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, loading, login, logout }), [user, loading, login, logout]);
+  // login(email, password) signs in through the API (US-1) and resolves to the user.
+  // login(token) with no password keeps the earlier token-only call shape.
+  const login = useCallback(
+    async (emailOrToken, password) => {
+      if (password === undefined) {
+        signIn(emailOrToken, user);
+        return user;
+      }
+      const { access_token, user: u } = await authApi.login({ email: emailOrToken, password });
+      signIn(access_token, u);
+      return u;
+    },
+    [signIn, user]
+  );
+
+  const value = useMemo(
+    () => ({
+      token,
+      user,
+      loading,
+      isAuthenticated: Boolean(token),
+      signIn,
+      signOut,
+      login,
+      logout: signOut,
+    }),
+    [token, user, loading, signIn, signOut, login]
+  );
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

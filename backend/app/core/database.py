@@ -4,14 +4,14 @@ from sqlalchemy.pool import StaticPool
 
 from app.core.config import settings
 
-_url = settings.database_url
-_kwargs: dict = {}
-if _url.startswith("sqlite"):
-    _kwargs["connect_args"] = {"check_same_thread": False}
-    if ":memory:" in _url:
+_connect_args = {}
+_kwargs = {}
+if settings.database_url.startswith("sqlite"):
+    _connect_args = {"check_same_thread": False}
+    if ":memory:" in settings.database_url:
         _kwargs["poolclass"] = StaticPool
 
-engine = create_engine(_url, **_kwargs)
+engine = create_engine(settings.database_url, connect_args=_connect_args, **_kwargs)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
