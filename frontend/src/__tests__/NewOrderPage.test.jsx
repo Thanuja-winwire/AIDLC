@@ -1,3 +1,4 @@
+import { createElement as h } from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -25,14 +26,13 @@ function mockFetch(orderResponse) {
 }
 
 function renderPage() {
-  render(
-    <MemoryRouter initialEntries={['/orders/new']}>
-      <Routes>
-        <Route path="/orders/new" element={<NewOrderPage />} />
-        <Route path="/orders/:id" element={<p>Order detail</p>} />
-      </Routes>
-    </MemoryRouter>,
+  const routes = h(
+    Routes,
+    null,
+    h(Route, { path: '/orders/new', element: h(NewOrderPage) }),
+    h(Route, { path: '/orders/:id', element: h('p', null, 'Order detail') }),
   )
+  return render(h(MemoryRouter, { initialEntries: ['/orders/new'] }, routes))
 }
 
 async function fillValidForm(user) {
@@ -42,6 +42,8 @@ async function fillValidForm(user) {
   await user.type(screen.getByLabelText('Pickup date'), iso(1))
   await user.type(screen.getByLabelText('Delivery date'), iso(3))
 }
+
+const created = (id) => () => ({ ok: true, status: 201, json: () => Promise.resolve({ id }) })
 
 describe('NewOrderPage', () => {
   beforeEach(() => localStorage.clear())
@@ -56,7 +58,7 @@ describe('NewOrderPage', () => {
   })
 
   it('updates the total preview as services are chosen', async () => {
-    mockFetch(() => ({ ok: true, status: 201, json: () => Promise.resolve({ id: 1 }) }))
+    mockFetch(created(1))
     const user = userEvent.setup()
     renderPage()
     await user.click(await screen.findByLabelText(/shirt wash/i))
@@ -66,17 +68,17 @@ describe('NewOrderPage', () => {
   })
 
   it('validates before submitting', async () => {
-    mockFetch(() => ({ ok: true, status: 201, json: () => Promise.resolve({ id: 1 }) }))
+    mockFetch(created(1))
     const user = userEvent.setup()
     renderPage()
     await screen.findByLabelText(/shirt wash/i)
     await user.click(screen.getByRole('button', { name: /place order/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent(/at least one service/i)
-    expect(global.fetch).toHaveBeenCalledTimes(1) // only the services call
+    expect(global.fetch).toHaveBeenCalledTimes(1)
   })
 
   it('submits the order and redirects to it', async () => {
-    mockFetch(() => ({ ok: true, status: 201, json: () => Promise.resolve({ id: 7 }) }))
+    mockFetch(created(7))
     const user = userEvent.setup()
     renderPage()
     await fillValidForm(user)
