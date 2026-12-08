@@ -66,10 +66,17 @@ describe("US9-AC1: admin reaches the dashboard through the real shell", () => {
 
 describe("US9-AC3: non-admin is kept away from the dashboard", () => {
   it("US9-AC3: staff cannot see the dashboard figures", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ role: "staff" })));
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ role: "staff" }));
+    vi.stubGlobal("fetch", fetchMock);
     mount(createElement(App), "/admin/dashboard");
-    await waitFor(() => expect(screen.getByText("Orders")).toBeInTheDocument());
-    expect(screen.queryByText("Revenue")).not.toBeInTheDocument();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByText("Revenue collected")).not.toBeInTheDocument();
+    expect(screen.queryByText("Orders by status")).not.toBeInTheDocument();
+    expect(screen.queryByText("Placed")).not.toBeInTheDocument();
+    // the dashboard data endpoint is never requested for staff
+    const urls = fetchMock.mock.calls.map((c) => String(c[0]));
+    expect(urls.some((u) => u.includes("/dashboard"))).toBe(false);
   });
 
   it("US9-AC3: layout shows admin navigation and signs out", async () => {

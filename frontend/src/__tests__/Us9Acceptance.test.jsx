@@ -14,6 +14,9 @@ function renderDashboard() {
   );
 }
 
+// The value is the sibling of the label's header row inside the card.
+const valueOf = (label) => screen.getByText(label).parentElement.nextSibling.textContent;
+
 const ZERO = {
   Placed: 0,
   "Picked Up": 0,
@@ -36,9 +39,9 @@ describe("US-9 dashboard acceptance", () => {
       feedback_count: 0
     });
     renderDashboard();
-    const placed = await screen.findByText("Placed");
-    expect(placed.nextSibling.textContent).toBe("2");
-    expect(screen.getByText("Delivered").nextSibling.textContent).toBe("1");
+    await screen.findByText("Placed");
+    expect(valueOf("Placed")).toBe("2");
+    expect(valueOf("Delivered")).toBe("1");
   });
 
   it("US9-AC2: revenue shows 130 and average rating shows 4.5", async () => {

@@ -13,6 +13,9 @@ const renderPage = () =>
     </QueryClientProvider>
   );
 
+// The value is the sibling of the label's header row inside the card.
+const valueOf = (label) => screen.getByText(label).parentElement.nextSibling.textContent;
+
 const counts = { Placed: 2, "Picked Up": 0, "In Process": 0, Ready: 0, "Out for Delivery": 0, Delivered: 1, Cancelled: 0 };
 
 describe("DashboardPage", () => {
@@ -29,8 +32,8 @@ describe("DashboardPage", () => {
     renderPage();
     expect(await screen.findByText("130.00")).toBeInTheDocument();
     expect(screen.getByText("4.50")).toBeInTheDocument();
-    expect(screen.getByText("Placed").nextSibling.textContent).toBe("2");
-    expect(screen.getByText("Delivered").nextSibling.textContent).toBe("1");
+    expect(valueOf("Placed")).toBe("2");
+    expect(valueOf("Delivered")).toBe("1");
   });
 
   it("shows empty state when there are no orders or ratings", async () => {
