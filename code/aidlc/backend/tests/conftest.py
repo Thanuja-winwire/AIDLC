@@ -1,5 +1,6 @@
 import itertools
 import os
+from decimal import Decimal
 
 os.environ.setdefault("LAUNDRY_DATABASE_URL", "sqlite:///:memory:")
 
@@ -10,7 +11,7 @@ import app.models  # noqa: E402,F401
 from app.core.database import Base, SessionLocal, engine  # noqa: E402
 from app.core.security import create_access_token  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import Feedback, Order, Payment  # noqa: E402
+from app.models import Feedback, Order, Payment, Service  # noqa: E402
 from app.models.user import User  # noqa: E402
 
 _counter = itertools.count(1)
@@ -51,6 +52,17 @@ def customer(db):
 @pytest.fixture()
 def other_customer(db):
     return make_user(db, "bob@example.com")
+
+
+@pytest.fixture()
+def services(db):
+    """Services used by the US-2 order tests: an item, a kg and an inactive one."""
+    shirt = Service(name="Shirt wash", unit_type="item", price=Decimal("2.50"))
+    wash = Service(name="Wash & fold", unit_type="kg", price=Decimal("3.20"))
+    old = Service(name="Retired", unit_type="item", price=Decimal("1.00"), is_active=False)
+    db.add_all([shirt, wash, old])
+    db.commit()
+    return {"shirt": shirt, "kg": wash, "inactive": old}
 
 
 # --- factory fixtures used by the US-9 tests (registered under their short names;

@@ -1,7 +1,8 @@
 const TOKEN_KEY = "token";
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
+export const setToken = (token) =>
+  token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
 // Object form, kept for code that uses tokenStore.get/set/clear.
@@ -35,4 +36,9 @@ export async function api(path, options = {}) {
     throw new ApiError(res.status, detail || `Request failed (${res.status})`);
   }
   return res.status === 204 ? null : res.json();
+}
+
+// Helper form used by the order form (US-2): apiRequest(path, { method, body }) with a plain-object body.
+export function apiRequest(path, { method = "GET", body } = {}) {
+  return api(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
 }

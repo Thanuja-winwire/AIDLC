@@ -19,6 +19,8 @@ cd frontend && npm run dev
 Optional backend settings (env prefix `LAUNDRY_`): `LAUNDRY_DATABASE_URL`, `LAUNDRY_JWT_SECRET`, `LAUNDRY_CORS_ORIGINS`.
 Set `LAUNDRY_JWT_SECRET` to a strong value outside local development.
 
+The order form loads services from `GET /api/services?active_only=true`.
+
 ## Test
 ```bash
 cd backend && pytest
@@ -32,6 +34,12 @@ cd frontend && npm test
 | POST | `/api/auth/register` | Register a customer account (201; 409 duplicate email) |
 | POST | `/api/auth/login` | Returns `access_token` and `user` (401 on bad credentials) |
 | GET | `/api/auth/me` | The signed-in user (401 without a valid token) |
+
+## API reference: place an order (US-2)
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/orders` | Customer only (403 otherwise). 201 with the order, items, slots and total; 400 for an invalid slot, quantity or service. The customer is taken from the login. The delivery slot must be on a later date, or the same date with a later window (Morning, Afternoon, Evening). The order form is at `/orders/new`. |
 
 ## API reference: user management (US-8)
 
