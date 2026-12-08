@@ -1,35 +1,48 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api, tokenStore } from "../api/client";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { api, clearToken, getToken, setToken } from "../api/client";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const [token, setTokenState] = useState(getToken());
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(Boolean(tokenStore.get()));
+  const [loading, setLoading] = useState(Boolean(getToken()));
 
   useEffect(() => {
-    if (!tokenStore.get()) return;
+    if (!getToken()) return;
     api("/auth/me")
       .then(setUser)
-      .catch(() => tokenStore.clear())
+      .catch(() => clearToken())
       .finally(() => setLoading(false));
   }, []);
 
-  const signIn = useCallback((token, nextUser) => {
-    tokenStore.set(token);
+  const signIn = useCallback((t, nextUser) => {
+    setToken(t);
+    setTokenState(t);
     setUser(nextUser);
   }, []);
 
   const signOut = useCallback(() => {
-    tokenStore.clear();
+    clearToken();
+    setTokenState(null);
     setUser(null);
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      token,
+      user,
+      loading,
+      isAuthenticated: Boolean(token),
+      signIn,
+      signOut,
+      login: (t) => signIn(t, user),
+      logout: signOut,
+    }),
+    [token, user, loading, signIn, signOut]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

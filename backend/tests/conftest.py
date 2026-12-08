@@ -1,48 +1,64 @@
 import itertools
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+os.environ.setdefault("LAUNDRY_DATABASE_URL", "sqlite:///:memory:")
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 
-from app import models  # noqa: F401
-from app.core.database import Base, get_db
-from app.core.security import create_access_token
-from app.main import app
-from app.models import Feedback, Order, Payment, User
+import app.models  # noqa: E402,F401
+from app.core.database import Base, SessionLocal, engine  # noqa: E402
+from app.core.security import create_access_token  # noqa: E402
+from app.main import app  # noqa: E402
+from app.models import Feedback, Order, Payment  # noqa: E402
+from app.models.user import User  # noqa: E402
 
 _counter = itertools.count(1)
 
 
 @pytest.fixture()
 def db():
-    engine = create_engine(
-        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
-    )
+    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
-    session = sessionmaker(bind=engine, autoflush=False)()
-    yield session
-    session.close()
-    engine.dispose()
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
 
 
 @pytest.fixture()
 def client(db):
-    def override():
-        yield db
+    return TestClient(app)
 
-    app.dependency_overrides[get_db] = override
-    yield TestClient(app)
-    app.dependency_overrides.clear()
+
+def make_user(db, email, role="customer"):
+    user = User(name=email.split("@")[0], email=email, password_hash="x", role=role)
+    db.add(user)
+    db.commit()
+    return user
+
+
+def auth(user):
+    return {"Authorization": f"Bearer {create_access_token(user.id, user.role)}"}
 
 
 @pytest.fixture()
-def make_user(db):
+def customer(db):
+    return make_user(db, "alice@example.com")
+
+
+@pytest.fixture()
+def other_customer(db):
+    return make_user(db, "bob@example.com")
+
+
+# --- factory fixtures used by the US-9 tests (registered under their short names;
+# the plain helper functions above keep their names for other stories' tests) ---
+
+
+@pytest.fixture(name="make_user")
+def make_user_factory(db):
     def _make(role="customer", **kw):
         n = next(_counter)
         user = User(
@@ -59,19 +75,27 @@ def make_user(db):
     return _make
 
 
-@pytest.fixture()
-def auth():
-    def _auth(user):
-        return {"Authorization": f"Bearer {create_access_token(user.id, user.role)}"}
-
-    return _auth
+@pytest.fixture(name="auth")
+def auth_factory():
+    return auth
 
 
 @pytest.fixture()
 def make_order(db, make_user):
+    from datetime import date
+
     def _make(status="Placed", customer=None, total=100):
         customer = customer or make_user("customer")
-        order = Order(customer_id=customer.id, status=status, total=total)
+        order = Order(
+            customer_id=customer.id,
+            status=status,
+            total=total,
+            pickup_date=date(2026, 1, 1),
+            pickup_window="09:00-11:00",
+            delivery_date=date(2026, 1, 3),
+            delivery_window="09:00-11:00",
+            created_by=customer.id,
+        )
         db.add(order)
         db.commit()
         return order
@@ -82,7 +106,7 @@ def make_order(db, make_user):
 @pytest.fixture()
 def make_payment(db):
     def _make(order, amount):
-        p = Payment(order_id=order.id, amount=amount, method="cash")
+        p = Payment(order_id=order.id, amount=amount, method="cash", recorded_by=order.customer_id)
         db.add(p)
         db.commit()
         return p

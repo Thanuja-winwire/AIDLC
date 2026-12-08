@@ -4,6 +4,8 @@ import Layout from "./components/Layout";
 import HomeRedirect from "./components/HomeRedirect";
 import DashboardPage from "./pages/DashboardPage";
 import FeedbackPage from "./pages/FeedbackPage";
+import OrdersPage from "./pages/OrdersPage";
+import OrderDetailPage from "./pages/OrderDetailPage";
 
 function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
@@ -13,12 +15,14 @@ function RequireRole({ roles, children }) {
   return children;
 }
 
-// Login/register, order, task and other admin pages are added by their own stories.
+// Login/register, task and other admin pages are added by their own stories.
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomeRedirect />} />
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route path="/orders/:id" element={<OrderDetailPage />} />
         <Route
           path="/admin/dashboard"
           element={
@@ -35,6 +39,7 @@ export default function App() {
             </RequireRole>
           }
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );

@@ -14,14 +14,14 @@ const NAV = {
 
 export default function Layout() {
   const { user, signOut } = useAuth();
-  const links = NAV[user?.role] || [];
+  const links = NAV[user?.role] || [{ to: "/orders", label: "My orders" }];
   return (
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
           <div className="flex items-center gap-8">
             <span className="flex items-center gap-2 text-lg font-semibold text-indigo-600">
-              <WashingMachine size={22} /> Laundry
+              <WashingMachine size={22} /> Laundry Service
             </span>
             <nav className="flex gap-1">
               {links.map((l) => (

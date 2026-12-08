@@ -1,17 +1,25 @@
-from datetime import datetime, timezone
+from datetime import datetime
+from decimal import Decimal
 
-from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import DateTime, ForeignKey, Numeric, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+from app.models.order import Order
+from app.models.user import utcnow
+
+PAYMENT_METHODS = ("cash", "upi", "card")
 
 
 class Payment(Base):
     __tablename__ = "payments"
 
-    id = Column(Integer, primary_key=True)
-    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False, index=True)
-    amount = Column(Float, nullable=False)
-    method = Column(String, nullable=False)  # cash | upi | card
-    reference = Column(String)
-    paid_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-    recorded_by = Column(Integer, ForeignKey("users.id"))
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
+    amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    method: Mapped[str] = mapped_column(String(10))
+    reference: Mapped[str] = mapped_column(String(255), default="")
+    paid_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    recorded_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+
+    order: Mapped[Order] = relationship(back_populates="payments")
