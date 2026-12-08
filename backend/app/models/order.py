@@ -1,49 +1,63 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, Numeric, String
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Numeric, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+from app.models.user import utcnow
 
-
-def _now() -> datetime:
-    return datetime.now(timezone.utc)
+ORDER_STATUSES = (
+    "Placed",
+    "Picked Up",
+    "In Process",
+    "Ready",
+    "Out for Delivery",
+    "Delivered",
+    "Cancelled",
+)
 
 
 class Order(Base):
     __tablename__ = "orders"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     customer_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    status: Mapped[str] = mapped_column(String(20), default="Placed")
+    status: Mapped[str] = mapped_column(String(30), default="Placed", index=True)
     pickup_date: Mapped[date] = mapped_column(Date)
-    pickup_window: Mapped[str] = mapped_column(String(10))
+    pickup_window: Mapped[str] = mapped_column(String(20))
     delivery_date: Mapped[date] = mapped_column(Date)
-    delivery_window: Mapped[str] = mapped_column(String(10))
-    total: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    delivery_window: Mapped[str] = mapped_column(String(20))
+    total: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=Decimal("0"))
+    notes: Mapped[str] = mapped_column(String(1000), default="")
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     items: Mapped[list["OrderItem"]] = relationship(
         back_populates="order", cascade="all, delete-orphan", order_by="OrderItem.id"
     )
     history: Mapped[list["OrderStatusHistory"]] = relationship(
-        back_populates="order", cascade="all, delete-orphan", order_by="OrderStatusHistory.id"
+        back_populates="order",
+        cascade="all, delete-orphan",
+        order_by="OrderStatusHistory.id",
     )
     tasks: Mapped[list["DeliveryTask"]] = relationship(
         back_populates="order", cascade="all, delete-orphan", order_by="DeliveryTask.id"
+    )
+    payments: Mapped[list["Payment"]] = relationship(  # noqa: F821
+        back_populates="order", cascade="all, delete-orphan", order_by="Payment.id"
     )
 
 
 class OrderItem(Base):
     __tablename__ = "order_items"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    service_id: Mapped[int] = mapped_column(ForeignKey("services.id"))
-    service_name: Mapped[str] = mapped_column(String(120))
+    service_id: Mapped[int] = mapped_column()  # services table is owned by US-7
+    service_name: Mapped[str] = mapped_column(String(120), default="")
     quantity: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))  # snapshot at order time
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     line_total: Mapped[Decimal] = mapped_column(Numeric(10, 2))
 
     order: Mapped[Order] = relationship(back_populates="items")
@@ -52,22 +66,25 @@ class OrderItem(Base):
 class OrderStatusHistory(Base):
     __tablename__ = "order_status_history"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    status: Mapped[str] = mapped_column(String(20))
+    status: Mapped[str] = mapped_column(String(30))
     changed_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
-    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    note: Mapped[str] = mapped_column(String(500), default="")
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     order: Mapped[Order] = relationship(back_populates="history")
 
 
 class DeliveryTask(Base):
     __tablename__ = "delivery_tasks"
+    __table_args__ = (UniqueConstraint("order_id", "kind", name="uq_task_order_kind"),)
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    id: Mapped[int] = mapped_column(primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
-    task_type: Mapped[str] = mapped_column(String(10))  # pickup|delivery
-    assignee_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
-    status: Mapped[str] = mapped_column(String(20), default="Pending")
+    kind: Mapped[str] = mapped_column(String(20))  # pickup | delivery
+    partner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     order: Mapped[Order] = relationship(back_populates="tasks")

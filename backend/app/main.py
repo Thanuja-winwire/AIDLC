@@ -1,30 +1,43 @@
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app import models  # noqa: F401  (registers tables)
+import app.models  # noqa: F401  (registers tables on Base.metadata)
 from app.core.config import settings
 from app.core.database import Base, engine
-from app.routers import orders
+from app.routers import auth, dashboard, feedback, orders, users
 
-app = FastAPI(title="Laundry Service API")
+api_router = APIRouter(prefix="/api")
+api_router.include_router(auth.router)
+api_router.include_router(orders.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(feedback.router)
+api_router.include_router(users.router)
 
+
+@api_router.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(bind=engine)  # no migrations, per architecture
+    yield
+
+
+app = FastAPI(title="Laundry Management API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.cors_origins.split(",")],
+    allow_origins=settings.cors_origins,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-api = APIRouter(prefix="/api")
-api.include_router(orders.router)
-app.include_router(api)
+app.include_router(api_router)
 
 
-@app.on_event("startup")
-def create_tables() -> None:
-    Base.metadata.create_all(bind=engine)
-
-
-@app.get("/health", include_in_schema=False)
-def health() -> dict:
+@app.get("/health", tags=["system"])
+def root_health() -> dict:
     return {"status": "ok"}

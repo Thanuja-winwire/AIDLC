@@ -1,14 +1,79 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import Layout from './components/Layout.jsx'
-import NewOrderPage from './pages/NewOrderPage.jsx'
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
+import Layout from "./components/Layout";
+import HomeRedirect from "./components/HomeRedirect";
+import { FullPageSpinner } from "./components/AuthUi.jsx";
+import DashboardPage from "./pages/DashboardPage";
+import FeedbackPage from "./pages/FeedbackPage";
+import HomePage from "./pages/HomePage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import NewOrderPage from "./pages/NewOrderPage.jsx";
+import OrdersPage from "./pages/OrdersPage";
+import OrderDetailPage from "./pages/OrderDetailPage";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import UsersPage from "./pages/UsersPage";
 
+function RequireRole({ roles, children }) {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <Navigate to="/login" replace />;
+  if (!roles.includes(user.role)) return <Navigate to="/" replace />;
+  return children;
+}
+
+// "/" shows the customer home (US-1); other roles keep the existing role-based redirect.
+function HomeGate() {
+  const { user, loading } = useAuth();
+  if (loading) return <FullPageSpinner />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "customer") return <HomePage />;
+  return <HomeRedirect />;
+}
+
+// Task and other admin pages are added by their own stories.
 export default function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/orders/new" element={<NewOrderPage />} />
-        <Route path="*" element={<Navigate to="/orders/new" replace />} />
-      </Routes>
-    </Layout>
-  )
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/" element={<HomeGate />} />
+      <Route element={<Layout />}>
+        <Route path="/orders" element={<OrdersPage />} />
+        <Route
+          path="/orders/new"
+          element={
+            <RequireRole roles={["customer"]}>
+              <NewOrderPage />
+            </RequireRole>
+          }
+        />
+        <Route path="/orders/:id" element={<OrderDetailPage />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <RequireRole roles={["admin"]}>
+              <DashboardPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/feedback"
+          element={
+            <RequireRole roles={["admin", "staff"]}>
+              <FeedbackPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <RequireRole roles={["admin"]}>
+              <UsersPage />
+            </RequireRole>
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  );
 }
