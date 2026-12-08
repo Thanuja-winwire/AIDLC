@@ -13,7 +13,10 @@ export function AuthProvider({ children }) {
     if (!getToken()) return;
     api("/auth/me")
       .then(setUser)
-      .catch(() => clearToken())
+      .catch(() => {
+        clearToken();
+        setTokenState(null);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -30,16 +33,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   // login(email, password) signs in through the API (US-1) and resolves to the user.
-  // login(token) with no password keeps the earlier token-only call shape.
+  // login(token) with no password keeps the earlier synchronous token-only call shape.
   const login = useCallback(
-    async (emailOrToken, password) => {
+    (emailOrToken, password) => {
       if (password === undefined) {
         signIn(emailOrToken, user);
         return user;
       }
-      const { access_token, user: u } = await authApi.login({ email: emailOrToken, password });
-      signIn(access_token, u);
-      return u;
+      return authApi.login({ email: emailOrToken, password }).then(({ access_token, user: u }) => {
+        signIn(access_token, u);
+        return u;
+      });
     },
     [signIn, user]
   );

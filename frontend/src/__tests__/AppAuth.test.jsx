@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App.jsx";
 import { AuthProvider, useAuth } from "../auth/AuthContext.jsx";
 
+const KEY = "token";
+
 function respond(routes) {
   global.fetch = vi.fn(async (url, opts = {}) => {
     const r = routes[`${opts.method || "GET"} ${url}`];
@@ -46,30 +48,30 @@ describe("US-1 App routing and AuthContext", () => {
     await userEvent.type(screen.getByLabelText("Password"), "s3cretpass");
     await userEvent.click(screen.getByRole("button", { name: /sign in/i }));
     expect(await screen.findByRole("heading", { name: /Welcome, Ada Lovelace/ })).toBeInTheDocument();
-    expect(localStorage.getItem("om_token")).toBe("tok");
+    expect(localStorage.getItem(KEY)).toBe("tok");
   });
 
   it("US1-AC2 a stored token restores the session through /auth/me", async () => {
-    localStorage.setItem("om_token", "tok");
+    localStorage.setItem(KEY, "tok");
     respond({ "GET /api/auth/me": { status: 200, body: USER } });
     renderApp("/");
     expect(await screen.findByRole("heading", { name: /Welcome, Ada Lovelace/ })).toBeInTheDocument();
   });
 
   it("US1-AC3 an invalid stored token is cleared and sends the user to login", async () => {
-    localStorage.setItem("om_token", "bad");
+    localStorage.setItem(KEY, "bad");
     respond({ "GET /api/auth/me": { status: 401, body: { detail: "Not authenticated" } } });
     renderApp("/");
     expect(await screen.findByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
-    expect(localStorage.getItem("om_token")).toBeNull();
+    expect(localStorage.getItem(KEY)).toBeNull();
   });
 
   it("US1-AC2 sign out clears the token", async () => {
-    localStorage.setItem("om_token", "tok");
+    localStorage.setItem(KEY, "tok");
     respond({ "GET /api/auth/me": { status: 200, body: USER } });
     renderApp("/");
     await userEvent.click(await screen.findByRole("button", { name: /sign out/i }));
-    await waitFor(() => expect(localStorage.getItem("om_token")).toBeNull());
+    await waitFor(() => expect(localStorage.getItem(KEY)).toBeNull());
     expect(await screen.findByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
   });
 

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AuthLayout, ErrorAlert, Field, FullPageSpinner, Spinner } from "../components/Layout.jsx";
+import { AuthLayout, ErrorAlert, Field, FullPageSpinner, Spinner } from "../components/AuthUi.jsx";
 
 describe("Layout components", () => {
   it("renders AuthLayout with title, subtitle, children and footer", () => {

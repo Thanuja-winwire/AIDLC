@@ -1,4 +1,5 @@
-const TOKEN_KEY = "om_token";
+// Same storage key as the shared api client ("token") so both read one session.
+const TOKEN_KEY = "token";
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),
