@@ -10,11 +10,12 @@ const json = (body, status = 200) =>
 
 function mockFetch(createFails = false) {
   global.fetch = vi.fn((url, init) => {
+    const method = init?.method ?? "GET";
     if (url === "/api/services") return json([{ id: 1, name: "Wash", price: 10 }]);
-    if (String(url).startsWith("/api/manage/customers") && !init?.method) {
+    if (String(url).startsWith("/api/manage/customers") && method === "GET") {
       return json([{ id: 4, name: "Asha", email: "asha@x.com" }]);
     }
-    if (url === "/api/manage/orders") {
+    if (url === "/api/manage/orders" && method === "POST") {
       if (createFails) return json({ detail: "Unknown service" }, 400);
       return json({ id: 55 }, 201);
     }
