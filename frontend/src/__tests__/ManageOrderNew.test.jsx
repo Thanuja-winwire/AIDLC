@@ -42,7 +42,9 @@ function renderIt() {
 }
 
 async function fillForm() {
-  await userEvent.selectOptions(await screen.findByLabelText("Customer"), "4");
+  const picker = await screen.findByRole("combobox", { name: "Customer" });
+  await screen.findByRole("option", { name: /Asha/ });
+  await userEvent.selectOptions(picker, "4");
   await userEvent.type(await screen.findByLabelText("Quantity of Wash"), "2");
   await userEvent.type(screen.getByLabelText("Pickup date"), "2030-02-01");
   await userEvent.type(screen.getByLabelText("Delivery date"), "2030-02-03");
