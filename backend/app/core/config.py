@@ -15,6 +15,11 @@ class Settings(BaseSettings):
         """Alias for code written against the earlier `secret_key` name."""
         return self.jwt_secret
 
+    @property
+    def jwt_expire_minutes(self) -> int:
+        """Alias for code written against this story's earlier setting name."""
+        return self.access_token_minutes
+
 
 settings = Settings()
 

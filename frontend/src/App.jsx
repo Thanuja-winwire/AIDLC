@@ -7,6 +7,7 @@ import DashboardPage from "./pages/DashboardPage";
 import FeedbackPage from "./pages/FeedbackPage";
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import NewOrderPage from "./pages/NewOrderPage.jsx";
 import OrdersPage from "./pages/OrdersPage";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -38,6 +39,14 @@ export default function App() {
       <Route path="/" element={<HomeGate />} />
       <Route element={<Layout />}>
         <Route path="/orders" element={<OrdersPage />} />
+        <Route
+          path="/orders/new"
+          element={
+            <RequireRole roles={["customer"]}>
+              <NewOrderPage />
+            </RequireRole>
+          }
+        />
         <Route path="/orders/:id" element={<OrderDetailPage />} />
         <Route
           path="/admin/dashboard"
