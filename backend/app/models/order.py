@@ -47,6 +47,8 @@ class Order(Base):
     payments: Mapped[list["Payment"]] = relationship(  # noqa: F821
         back_populates="order", cascade="all, delete-orphan", order_by="Payment.id"
     )
+    # US-4: at most one feedback per order (unique feedback.order_id)
+    feedback = relationship("Feedback", back_populates="order", uselist=False)
 
 
 class OrderItem(Base):

@@ -1,8 +1,9 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext";
 import Layout from "./components/Layout";
 import HomeRedirect from "./components/HomeRedirect";
 import { FullPageSpinner } from "./components/AuthUi.jsx";
+import FeedbackForm from "./components/FeedbackForm";
 import DashboardPage from "./pages/DashboardPage";
 import FeedbackPage from "./pages/FeedbackPage";
 import HomePage from "./pages/HomePage.jsx";
@@ -30,6 +31,17 @@ function HomeGate() {
   return <HomeRedirect />;
 }
 
+// US-4: feedback form on its own route until the order detail page renders it for Delivered orders.
+export function OrderFeedbackRoute() {
+  const { id } = useParams();
+  return (
+    <>
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">{`Feedback for order #${id}`}</h1>
+      <FeedbackForm orderId={id} />
+    </>
+  );
+}
+
 // Task and other admin pages are added by their own stories.
 export default function App() {
   return (
@@ -44,6 +56,14 @@ export default function App() {
           element={
             <RequireRole roles={["customer"]}>
               <NewOrderPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/orders/:id/feedback"
+          element={
+            <RequireRole roles={["customer"]}>
+              <OrderFeedbackRoute />
             </RequireRole>
           }
         />

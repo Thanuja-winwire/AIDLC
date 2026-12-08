@@ -65,17 +65,22 @@ def services(db):
     return {"shirt": shirt, "kg": wash, "inactive": old}
 
 
-# --- factory fixtures used by the US-9 tests (registered under their short names;
+# --- factory fixtures used by the US-9 and US-4 tests (registered under their short names;
 # the plain helper functions above keep their names for other stories' tests) ---
 
 
 @pytest.fixture(name="make_user")
 def make_user_factory(db):
-    def _make(role="customer", **kw):
+    def _make(role_or_email="customer", role=None, **kw):
+        """make_user("admin") picks a role; make_user("a@x.com", role="admin") picks an email."""
         n = next(_counter)
+        if "@" in role_or_email:
+            email, role = role_or_email, role or "customer"
+        else:
+            email, role = f"{role_or_email}{n}@example.com", role or role_or_email
         user = User(
             name=kw.get("name", f"{role} {n}"),
-            email=f"{role}{n}@example.com",
+            email=email,
             password_hash="x",
             role=role,
             is_active=kw.get("is_active", True),
@@ -96,7 +101,14 @@ def auth_factory():
 def make_order(db, make_user):
     from datetime import date
 
-    def _make(status="Placed", customer=None, total=100):
+    def _make(*args, status="Placed", customer=None, total=100):
+        # Also accepts the positional form make_order(customer, "Delivered") used by US-4.
+        if args and not isinstance(args[0], str):
+            customer = args[0]
+            if len(args) > 1:
+                status = args[1]
+        elif args:
+            status = args[0]
         customer = customer or make_user("customer")
         order = Order(
             customer_id=customer.id,

@@ -13,7 +13,8 @@ const NAV = {
   delivery_partner: [{ to: "/tasks", label: "My tasks" }],
 };
 
-export default function Layout() {
+// Used as a route layout (renders <Outlet />), or directly with `title` and `children` (US-4).
+export default function Layout({ title, children }) {
   const { user, signOut } = useAuth();
   const links = NAV[user?.role] || [{ to: "/orders", label: "My orders" }];
   return (
@@ -51,7 +52,8 @@ export default function Layout() {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-6 py-8">
-        <Outlet />
+        {title && <h1 className="mb-6 text-2xl font-semibold tracking-tight">{title}</h1>}
+        {children ?? <Outlet />}
       </main>
     </div>
   );
