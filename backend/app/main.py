@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import app.models  # noqa: F401  (register tables)
 from app.core.config import CORS_ORIGINS
 from app.core.database import Base, engine
-from app.routers import assignments, payments, services
+from app.routers import assignments, deliveries, payments, services
 
 
 @asynccontextmanager
@@ -22,6 +22,7 @@ api = APIRouter(prefix="/api")
 api.include_router(payments.router)
 api.include_router(assignments.router)
 api.include_router(services.router)
+api.include_router(deliveries.router)
 app.include_router(api)
 
 
