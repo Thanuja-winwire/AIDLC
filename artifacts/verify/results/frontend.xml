@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="148" failures="0" errors="0" time="20.055">
-    <testsuite name="src/shell.test.jsx" timestamp="2026-12-08T12:47:54.715Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.189">
-        <testcase classname="src/shell.test.jsx" name="app shell &gt; App redirects unknown routes to the customer home" time="0.07">
+<testsuites name="vitest tests" tests="148" failures="0" errors="0" time="15.218">
+    <testsuite name="src/shell.test.jsx" timestamp="2026-12-08T13:00:05.986Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.131">
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; App redirects unknown routes to the customer home" time="0.053">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/shell.test.jsx" name="app shell &gt; Layout renders the header navigation" time="0.073">
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; Layout renders the header navigation" time="0.058">
         </testcase>
-        <testcase classname="src/shell.test.jsx" name="app shell &gt; AuthProvider exposes login and logout state" time="0.005">
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; AuthProvider exposes login and logout state" time="0.003">
         </testcase>
-        <testcase classname="src/shell.test.jsx" name="app shell &gt; useAuth outside a provider throws" time="0.04">
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; useAuth outside a provider throws" time="0.016">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/ApiClient.test.jsx" timestamp="2026-12-08T12:47:54.717Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.013">
-        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC2 login posts credentials without a token and returns the body" time="0.006">
+    <testsuite name="src/__tests__/ApiClient.test.jsx" timestamp="2026-12-08T13:00:05.988Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.013">
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC2 login posts credentials without a token and returns the body" time="0.008">
         </testcase>
         <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC1 register posts the payload" time="0">
         </testcase>
@@ -26,34 +26,34 @@
         </testcase>
         <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC1 joins validation messages from a 422 list detail" time="0">
         </testcase>
-        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 falls back to a generic message when there is no body" time="0.001">
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 falls back to a generic message when there is no body" time="0">
         </testcase>
-        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 reports an unreachable server as status 0" time="0">
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 reports an unreachable server as status 0" time="0.001">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/AppAuth.test.jsx" timestamp="2026-12-08T12:47:54.719Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.612">
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 unauthenticated visitors are redirected to the login page" time="0.159">
+    <testsuite name="src/__tests__/AppAuth.test.jsx" timestamp="2026-12-08T13:00:05.989Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.482">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 unauthenticated visitors are redirected to the login page" time="0.133">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC1 register route renders the registration form" time="0.02">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC1 register route renders the registration form" time="0.023">
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 login stores the token and shows the customer home" time="0.303">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 login stores the token and shows the customer home" time="0.228">
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 a stored token restores the session through /auth/me" time="0.025">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 a stored token restores the session through /auth/me" time="0.016">
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 an invalid stored token is cleared and sends the user to login" time="0.021">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 an invalid stored token is cleared and sends the user to login" time="0.02">
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 sign out clears the token" time="0.059">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 sign out clears the token" time="0.045">
         </testcase>
-        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 useAuth outside a provider throws" time="0.023">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 useAuth outside a provider throws" time="0.016">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/AppServices.test.jsx" timestamp="2026-12-08T12:47:54.721Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.09">
-        <testcase classname="src/__tests__/AppServices.test.jsx" name="App renders the admin services page for a signed-in admin" time="0.083">
+    <testsuite name="src/__tests__/AppServices.test.jsx" timestamp="2026-12-08T13:00:05.990Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.077">
+        <testcase classname="src/__tests__/AppServices.test.jsx" name="App renders the admin services page for a signed-in admin" time="0.07">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
@@ -63,143 +63,143 @@
         <testcase classname="src/__tests__/AppServices.test.jsx" name="AuthProvider stores the session and exposes the role" time="0.006">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/AppShell.test.jsx" timestamp="2026-12-08T12:47:54.721Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.115">
-        <testcase classname="src/__tests__/AppShell.test.jsx" name="Layout &gt; renders the header and its routed children" time="0.078">
+    <testsuite name="src/__tests__/AppShell.test.jsx" timestamp="2026-12-08T13:00:05.991Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.083">
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="Layout &gt; renders the header and its routed children" time="0.041">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/AppShell.test.jsx" name="App &gt; redirects unknown routes for a signed-out visitor to the login page" time="0.031">
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="App &gt; redirects unknown routes for a signed-out visitor to the login page" time="0.037">
         </testcase>
-        <testcase classname="src/__tests__/AppShell.test.jsx" name="AuthContext &gt; signs in and out" time="0.005">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/AssignmentPanel.test.jsx" timestamp="2026-12-08T12:47:54.722Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.373">
-        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows a loading state, then only active partners" time="0.168">
-        </testcase>
-        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows an empty state when there are no partners" time="0.011">
-        </testcase>
-        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows an error when partners cannot be loaded" time="0.013">
-        </testcase>
-        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; assigns a partner to the pickup task" time="0.128">
-        </testcase>
-        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; locks a completed task" time="0.051">
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="AuthContext &gt; signs in and out" time="0.004">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/AuthUi.test.jsx" timestamp="2026-12-08T12:47:54.724Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.176">
-        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.138">
+    <testsuite name="src/__tests__/AssignmentPanel.test.jsx" timestamp="2026-12-08T13:00:05.991Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.272">
+        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows a loading state, then only active partners" time="0.108">
         </testcase>
-        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders an alert only when there is a message" time="0.01">
+        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows an empty state when there are no partners" time="0.008">
         </testcase>
-        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders Field with label and error" time="0.011">
+        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; shows an error when partners cannot be loaded" time="0.01">
         </testcase>
-        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders spinners" time="0.015">
+        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; assigns a partner to the pickup task" time="0.107">
         </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/DashboardPage.test.jsx" timestamp="2026-12-08T12:47:54.724Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.228">
-        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows a loading state" time="0.108">
-        </testcase>
-        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows counts, revenue and average rating" time="0.05">
-        </testcase>
-        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows empty state when there are no orders or ratings" time="0.041">
-        </testcase>
-        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows an error state" time="0.026">
+        <testcase classname="src/__tests__/AssignmentPanel.test.jsx" name="AssignmentPanel &gt; locks a completed task" time="0.036">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/FeedbackForm.test.jsx" timestamp="2026-12-08T12:47:54.725Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.549">
-        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; disables submit until a rating is chosen" time="0.138">
+    <testsuite name="src/__tests__/AuthUi.test.jsx" timestamp="2026-12-08T13:00:05.992Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.092">
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.072">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; submits rating and comment then shows thanks" time="0.197">
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders an alert only when there is a message" time="0.007">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; omits an empty comment" time="0.065">
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders Field with label and error" time="0.006">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows the server message on 409" time="0.088">
-        </testcase>
-        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows a generic error on unexpected failures" time="0.058">
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders spinners" time="0.006">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/FeedbackPage.test.jsx" timestamp="2026-12-08T12:47:54.726Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.201">
-        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows a loading state" time="0.124">
+    <testsuite name="src/__tests__/DashboardPage.test.jsx" timestamp="2026-12-08T13:00:05.993Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.181">
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows a loading state" time="0.079">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; lists feedback with order reference, rating and comment" time="0.047">
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows counts, revenue and average rating" time="0.04">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an empty state" time="0.011">
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows empty state when there are no orders or ratings" time="0.025">
         </testcase>
-        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an error state" time="0.016">
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows an error state" time="0.035">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/HomePage.test.jsx" timestamp="2026-12-08T12:47:54.727Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.233">
-        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; greets the user by name" time="0.155">
+    <testsuite name="src/__tests__/FeedbackForm.test.jsx" timestamp="2026-12-08T13:00:05.994Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.401">
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; disables submit until a rating is chosen" time="0.097">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; submits rating and comment then shows thanks" time="0.133">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; omits an empty comment" time="0.058">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows the server message on 409" time="0.059">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows a generic error on unexpected failures" time="0.052">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/FeedbackPage.test.jsx" timestamp="2026-12-08T13:00:05.994Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.132">
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows a loading state" time="0.078">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; lists feedback with order reference, rating and comment" time="0.03">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an empty state" time="0.008">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an error state" time="0.015">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/HomePage.test.jsx" timestamp="2026-12-08T13:00:05.995Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.135">
+        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; greets the user by name" time="0.086">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; signs out and goes to login" time="0.075">
+        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; signs out and goes to login" time="0.048">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/HomeRedirect.test.jsx" timestamp="2026-12-08T12:47:54.728Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.077">
-        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends admin to their home" time="0.057">
+    <testsuite name="src/__tests__/HomeRedirect.test.jsx" timestamp="2026-12-08T13:00:05.996Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.051">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends admin to their home" time="0.038">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends staff to their home" time="0.005">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends staff to their home" time="0.003">
         </testcase>
         <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends customer to their home" time="0.003">
         </testcase>
-        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends delivery_partner to their home" time="0.003">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends delivery_partner to their home" time="0.002">
         </testcase>
-        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends anonymous visitors to login" time="0.003">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends anonymous visitors to login" time="0.002">
         </testcase>
-        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; renders nothing while the session loads" time="0.003">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; renders nothing while the session loads" time="0.002">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/Layout.test.jsx" timestamp="2026-12-08T12:47:54.730Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.134">
-        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.095">
+    <testsuite name="src/__tests__/Layout.test.jsx" timestamp="2026-12-08T13:00:05.997Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.111">
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.079">
         </testcase>
-        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout without optional subtitle and footer" time="0.012">
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout without optional subtitle and footer" time="0.009">
         </testcase>
-        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders an alert only when there is a message" time="0.006">
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders an alert only when there is a message" time="0.005">
         </testcase>
-        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders Field with label and error" time="0.01">
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders Field with label and error" time="0.007">
         </testcase>
         <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders Field without error" time="0.002">
         </testcase>
         <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders spinners" time="0.007">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/LoginPage.test.jsx" timestamp="2026-12-08T12:47:54.732Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.667">
-        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; validates required fields" time="0.223">
+    <testsuite name="src/__tests__/LoginPage.test.jsx" timestamp="2026-12-08T13:00:05.998Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.459">
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; validates required fields" time="0.128">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; signs in and redirects home" time="0.247">
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; signs in and redirects home" time="0.175">
         </testcase>
-        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; shows an error on bad credentials" time="0.195">
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; shows an error on bad credentials" time="0.154">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/ManageOrderDetail.test.jsx" timestamp="2026-12-08T12:47:54.733Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.39">
-        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; US6-AC1: shows the payment form and US6-AC3 assignment panel for an order" time="0.138">
+    <testsuite name="src/__tests__/ManageOrderDetail.test.jsx" timestamp="2026-12-08T13:00:05.998Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.273">
+        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; US6-AC1: shows the payment form and US6-AC3 assignment panel for an order" time="0.107">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; US6-AC2: disables payments and assignments on a cancelled order" time="0.157">
+        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; US6-AC2: disables payments and assignments on a cancelled order" time="0.084">
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; shows an error when the order cannot be loaded" time="0.028">
+        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; shows an error when the order cannot be loaded" time="0.032">
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; sends unknown routes back to the start, which asks a visitor to sign in" time="0.029">
+        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="ManageOrderDetail via App &gt; sends unknown routes back to the start, which asks a visitor to sign in" time="0.021">
         </testcase>
         <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="AuthContext &gt; logs in, stores the token and logs out" time="0.019">
             <system-err>
@@ -239,171 +239,171 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="AuthContext &gt; restores the user from a stored token, and clears a bad token" time="0.018">
+        <testcase classname="src/__tests__/ManageOrderDetail.test.jsx" name="AuthContext &gt; restores the user from a stored token, and clears a bad token" time="0.009">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/ManageOrderNew.test.jsx" timestamp="2026-12-08T12:47:54.735Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.908">
-        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; asks for a customer before creating" time="0.222">
+    <testsuite name="src/__tests__/ManageOrderNew.test.jsx" timestamp="2026-12-08T13:00:05.999Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.655">
+        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; asks for a customer before creating" time="0.178">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; creates an order and opens it" time="0.376">
+        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; creates an order and opens it" time="0.242">
         </testcase>
-        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; shows the server error when creation fails" time="0.309">
+        <testcase classname="src/__tests__/ManageOrderNew.test.jsx" name="ManageOrderNew &gt; shows the server error when creation fails" time="0.234">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/NewOrderPage.test.jsx" timestamp="2026-12-08T12:47:54.736Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.802">
-        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows an empty state when there are no services" time="0.089">
+    <testsuite name="src/__tests__/NewOrderPage.test.jsx" timestamp="2026-12-08T13:00:06.000Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.586">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows an empty state when there are no services" time="0.06">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; updates the total preview as services are chosen" time="0.186">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; updates the total preview as services are chosen" time="0.129">
         </testcase>
-        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; validates before submitting" time="0.073">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; validates before submitting" time="0.052">
         </testcase>
-        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; submits the order and redirects to it" time="0.245">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; submits the order and redirects to it" time="0.179">
         </testcase>
-        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows the server error when the order is rejected" time="0.205">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows the server error when the order is rejected" time="0.163">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/OrderDetailPage.test.jsx" timestamp="2026-12-08T12:47:54.737Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.307">
-        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows items, history and payment state" time="0.104">
+    <testsuite name="src/__tests__/OrderDetailPage.test.jsx" timestamp="2026-12-08T13:00:06.001Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.251">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows items, history and payment state" time="0.067">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC2: cancelling a Placed order after confirmation makes its status Cancelled" time="0.166">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC2: cancelling a Placed order after confirmation makes its status Cancelled" time="0.151">
         </testcase>
-        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC3: an In Process order offers no cancel and its status stays" time="0.014">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC3: an In Process order offers no cancel and its status stays" time="0.013">
         </testcase>
-        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; hides cancel once the order is picked up" time="0.012">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; hides cancel once the order is picked up" time="0.01">
         </testcase>
-        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows a not-found error" time="0.009">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows a not-found error" time="0.008">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/OrdersPage.test.jsx" timestamp="2026-12-08T12:47:54.738Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.147">
-        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows a loading state first" time="0.088">
+    <testsuite name="src/__tests__/OrdersPage.test.jsx" timestamp="2026-12-08T13:00:06.002Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.091">
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows a loading state first" time="0.056">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; US3-AC1: lists the returned orders with status and payment state" time="0.031">
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; US3-AC1: lists the returned orders with status and payment state" time="0.019">
         </testcase>
-        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an empty state" time="0.012">
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an empty state" time="0.005">
         </testcase>
-        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an error state" time="0.014">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/PaymentForm.test.jsx" timestamp="2026-12-08T12:47:54.740Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.412">
-        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; rejects an empty or non-positive amount without calling the API" time="0.233">
-        </testcase>
-        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; submits the payment and shows the resulting payment status" time="0.098">
-        </testcase>
-        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; shows the server error message" time="0.064">
-        </testcase>
-        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; disables the form for a cancelled order" time="0.013">
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an error state" time="0.01">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/RegisterPage.test.jsx" timestamp="2026-12-08T12:47:54.741Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.96">
-        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; validates password length" time="0.437">
+    <testsuite name="src/__tests__/PaymentForm.test.jsx" timestamp="2026-12-08T13:00:06.003Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.369">
+        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; rejects an empty or non-positive amount without calling the API" time="0.174">
+        </testcase>
+        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; submits the payment and shows the resulting payment status" time="0.132">
+        </testcase>
+        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; shows the server error message" time="0.052">
+        </testcase>
+        <testcase classname="src/__tests__/PaymentForm.test.jsx" name="PaymentForm &gt; disables the form for a cancelled order" time="0.009">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/RegisterPage.test.jsx" timestamp="2026-12-08T13:00:06.003Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.719">
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; validates password length" time="0.28">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; registers, signs in and redirects" time="0.262">
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; registers, signs in and redirects" time="0.199">
         </testcase>
-        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; shows a duplicate email error" time="0.258">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/ScheduleForm.test.jsx" timestamp="2026-12-08T12:47:54.742Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.41">
-        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; US5-AC3: saves a new delivery window" time="0.228">
-        </testcase>
-        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; rejects a delivery date before the pickup date without calling the API" time="0.128">
-        </testcase>
-        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; is disabled for a finished order" time="0.017">
-        </testcase>
-        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; shows the server error" time="0.034">
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; shows a duplicate email error" time="0.239">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/ServiceForm.test.jsx" timestamp="2026-12-08T12:47:54.743Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.236">
-        <testcase classname="src/__tests__/ServiceForm.test.jsx" name="rejects a negative price" time="0.173">
+    <testsuite name="src/__tests__/ScheduleForm.test.jsx" timestamp="2026-12-08T13:00:06.004Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.313">
+        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; US5-AC3: saves a new delivery window" time="0.182">
         </testcase>
-        <testcase classname="src/__tests__/ServiceForm.test.jsx" name="submits valid data with a 2-decimal price" time="0.06">
+        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; rejects a delivery date before the pickup date without calling the API" time="0.082">
         </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/ServicesPage.test.jsx" timestamp="2026-12-08T12:47:54.743Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.591">
-        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="shows loading then empty state" time="0.124">
+        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; is disabled for a finished order" time="0.018">
         </testcase>
-        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="shows error state" time="0.019">
-        </testcase>
-        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="creates a service" time="0.222">
-        </testcase>
-        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="edits a service" time="0.169">
-        </testcase>
-        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="deactivates a service" time="0.056">
+        <testcase classname="src/__tests__/ScheduleForm.test.jsx" name="ScheduleForm &gt; shows the server error" time="0.029">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/StatusControl.test.jsx" timestamp="2026-12-08T12:47:54.745Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.319">
-        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; nextStatuses follows the forward path and ends at Delivered or Cancelled" time="0.003">
+    <testsuite name="src/__tests__/ServiceForm.test.jsx" timestamp="2026-12-08T13:00:06.004Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.177">
+        <testcase classname="src/__tests__/ServiceForm.test.jsx" name="rejects a negative price" time="0.13">
         </testcase>
-        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; US5-AC1: sends the next status with the note" time="0.267">
-        </testcase>
-        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; US5-AC2: offers no buttons for a Delivered order" time="0.009">
-        </testcase>
-        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; shows the server error when a move is rejected" time="0.035">
+        <testcase classname="src/__tests__/ServiceForm.test.jsx" name="submits valid data with a 2-decimal price" time="0.047">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/TaskCard.test.jsx" timestamp="2026-12-08T12:47:54.745Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.209">
-        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; shows customer contact, address and slot" time="0.044">
+    <testsuite name="src/__tests__/ServicesPage.test.jsx" timestamp="2026-12-08T13:00:06.005Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.378">
+        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="shows loading then empty state" time="0.079">
         </testcase>
-        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; calls onComplete with the task id" time="0.133">
+        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="shows error state" time="0.01">
         </testcase>
-        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; hides the action and shows a badge when completed" time="0.008">
+        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="creates a service" time="0.144">
         </testcase>
-        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; falls back for missing details and shows pending and error" time="0.023">
+        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="edits a service" time="0.095">
         </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/TasksPage.test.jsx" timestamp="2026-12-08T12:47:54.746Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.304">
-        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows a loading state then the partner&apos;s tasks" time="0.087">
-        </testcase>
-        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows an empty state" time="0.01">
-        </testcase>
-        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows an error when tasks cannot be loaded" time="0.077">
-        </testcase>
-        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; completes a task and refreshes the list" time="0.083">
-        </testcase>
-        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows the server error when completing fails" time="0.045">
+        <testcase classname="src/__tests__/ServicesPage.test.jsx" name="deactivates a service" time="0.048">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/Us9Acceptance.test.jsx" timestamp="2026-12-08T12:47:54.748Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.185">
-        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC1: counts show Placed 2 and Delivered 1" time="0.099">
+    <testsuite name="src/__tests__/StatusControl.test.jsx" timestamp="2026-12-08T13:00:06.006Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.193">
+        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; nextStatuses follows the forward path and ends at Delivered or Cancelled" time="0.005">
         </testcase>
-        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC2: revenue shows 130 and average rating shows 4.5" time="0.027">
+        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; US5-AC1: sends the next status with the note" time="0.152">
         </testcase>
-        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC3: a forbidden dashboard response is shown as an error, no figures" time="0.058">
+        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; US5-AC2: offers no buttons for a Delivered order" time="0.004">
+        </testcase>
+        <testcase classname="src/__tests__/StatusControl.test.jsx" name="StatusControl &gt; shows the server error when a move is rejected" time="0.03">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/Us9Shell.test.jsx" timestamp="2026-12-08T12:47:54.748Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.268">
-        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC1: admin reaches the dashboard through the real shell &gt; US9-AC1: admin sees order counts per status on the dashboard route" time="0.147">
+    <testsuite name="src/__tests__/TaskCard.test.jsx" timestamp="2026-12-08T13:00:06.007Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.159">
+        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; shows customer contact, address and slot" time="0.042">
+        </testcase>
+        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; calls onComplete with the task id" time="0.093">
+        </testcase>
+        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; hides the action and shows a badge when completed" time="0.006">
+        </testcase>
+        <testcase classname="src/__tests__/TaskCard.test.jsx" name="TaskCard &gt; falls back for missing details and shows pending and error" time="0.014">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/TasksPage.test.jsx" timestamp="2026-12-08T13:00:06.007Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.212">
+        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows a loading state then the partner&apos;s tasks" time="0.051">
+        </testcase>
+        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows an empty state" time="0.008">
+        </testcase>
+        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows an error when tasks cannot be loaded" time="0.053">
+        </testcase>
+        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; completes a task and refreshes the list" time="0.055">
+        </testcase>
+        <testcase classname="src/__tests__/TasksPage.test.jsx" name="TasksPage &gt; shows the server error when completing fails" time="0.043">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/Us9Acceptance.test.jsx" timestamp="2026-12-08T13:00:06.008Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.154">
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC1: counts show Placed 2 and Delivered 1" time="0.072">
+        </testcase>
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC2: revenue shows 130 and average rating shows 4.5" time="0.024">
+        </testcase>
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC3: a forbidden dashboard response is shown as an error, no figures" time="0.057">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/Us9Shell.test.jsx" timestamp="2026-12-08T13:00:06.009Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.18">
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC1: admin reaches the dashboard through the real shell &gt; US9-AC1: admin sees order counts per status on the dashboard route" time="0.085">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: staff cannot see the dashboard figures" time="0.071">
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: staff cannot see the dashboard figures" time="0.066">
             <system-err>
 Warning: An update to OrdersPage inside a test was not wrapped in act(...).
 
@@ -456,72 +456,72 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: layout shows admin navigation and signs out" time="0.045">
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: layout shows admin navigation and signs out" time="0.025">
         </testcase>
-        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: api client surfaces a 403 with its status" time="0.003">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/__tests__/UsersPage.test.jsx" timestamp="2026-12-08T12:47:54.750Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.946">
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; lists staff with role and status" time="0.106">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the empty state" time="0.024">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows an error state when loading fails" time="0.025">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; validates the create form" time="0.165">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; creates an account and refreshes the list" time="0.317">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the server error for a duplicate email" time="0.226">
-        </testcase>
-        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; deactivates an account" time="0.079">
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: api client surfaces a 403 with its status" time="0.002">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/authApi.test.js" timestamp="2026-12-08T12:47:54.752Z" hostname="runnervm5g69j" tests="8" failures="0" errors="0" skipped="0" time="0.013">
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; stores, reads and clears the token" time="0.003">
+    <testsuite name="src/__tests__/UsersPage.test.jsx" timestamp="2026-12-08T13:00:06.010Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.673">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; lists staff with role and status" time="0.075">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; login posts JSON without a bearer token" time="0.003">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the empty state" time="0.015">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; register posts to the register route" time="0.001">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows an error state when loading fails" time="0.014">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; me sends the bearer token" time="0">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; validates the create form" time="0.108">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; raises ApiError with a string detail" time="0.002">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; creates an account and refreshes the list" time="0.236">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; joins validation messages from an array detail" time="0.001">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the server error for a duplicate email" time="0.17">
         </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; falls back to a generic message" time="0">
-        </testcase>
-        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; reports network failure" time="0.001">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; deactivates an account" time="0.053">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/client.test.js" timestamp="2026-12-08T12:47:54.754Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.014">
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; stores and reads the token" time="0.003">
+    <testsuite name="src/__tests__/authApi.test.js" timestamp="2026-12-08T13:00:06.011Z" hostname="runnervm5g69j" tests="8" failures="0" errors="0" skipped="0" time="0.012">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; stores, reads and clears the token" time="0.002">
         </testcase>
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; sends the bearer token and JSON content type" time="0.003">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; login posts JSON without a bearer token" time="0.002">
         </testcase>
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; omits the Authorization header without a token" time="0">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; register posts to the register route" time="0">
         </testcase>
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; returns null for 204 responses" time="0.001">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; me sends the bearer token" time="0.001">
         </testcase>
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; raises ApiError with a string detail" time="0.002">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; raises ApiError with a string detail" time="0.001">
         </testcase>
-        <testcase classname="src/__tests__/client.test.js" name="api client &gt; falls back to the status text when the body is not JSON" time="0">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; joins validation messages from an array detail" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; falls back to a generic message" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; reports network failure" time="0">
         </testcase>
     </testsuite>
-    <testsuite name="src/__tests__/us4-app-shell.test.jsx" timestamp="2026-12-08T12:47:54.755Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.161">
-        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders the title and children" time="0.124">
+    <testsuite name="src/__tests__/client.test.js" timestamp="2026-12-08T13:00:06.012Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.008">
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; stores and reads the token" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; sends the bearer token and JSON content type" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; omits the Authorization header without a token" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; returns null for 204 responses" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; raises ApiError with a string detail" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; falls back to the status text when the body is not JSON" time="0.001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/us4-app-shell.test.jsx" timestamp="2026-12-08T13:00:06.013Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.14">
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders the title and children" time="0.098">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders without a title" time="0.006">
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders without a title" time="0.007">
         </testcase>
-        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: AuthProvider &gt; login stores the token and logout clears it" time="0.005">
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: AuthProvider &gt; login stores the token and logout clears it" time="0.006">
         </testcase>
-        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: feedback route &gt; renders the feedback form for /orders/:id/feedback" time="0.023">
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: feedback route &gt; renders the feedback form for /orders/:id/feedback" time="0.027">
         </testcase>
     </testsuite>
 </testsuites>

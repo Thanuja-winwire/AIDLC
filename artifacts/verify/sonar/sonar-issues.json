@@ -5,11 +5,11 @@
   "branch": "master",
   "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-e2e-test-us-38174318&branch=master",
   "analysis": {
-    "ce_task_id": "AaJVsyqlt0rUa4tjduNt",
+    "ce_task_id": "AaJVvi-zNy34aUgHnwXS",
     "status": "SUCCESS",
-    "processing_seconds": 0.5,
-    "analysis_id": "691c8415-1e83-46ac-9d9e-86548930d3de",
-    "executed_at": "2026-12-08T12:48:57+0000"
+    "processing_seconds": 0.3,
+    "analysis_id": "3d0f34ee-a835-4c49-a9dd-a08edeb36d96",
+    "executed_at": "2026-12-08T13:00:59+0000"
   },
   "summary": {
     "total_issues": 8,
@@ -27,8 +27,37 @@
     "ncloc": "4503"
   },
   "quality_gate": {
-    "status": "NONE",
-    "conditions": []
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "threshold": "100",
+        "actual": "100.0",
+        "status": "OK"
+      }
+    ]
   },
   "files": [
     {
@@ -41,12 +70,12 @@
           "severity": "MEDIUM",
           "impacts": [
             {
-              "quality": "RELIABILITY",
-              "severity": "MEDIUM"
-            },
-            {
               "quality": "MAINTAINABILITY",
               "severity": "LOW"
+            },
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
             }
           ],
           "must_fix": false,
@@ -195,7 +224,7 @@
     "javascript:S6852": {
       "name": "Elements with an interactive role should support focus",
       "language": "js",
-      "description": "[root_cause]\nLack of focusability can hinder navigation and interaction with the website, resulting in an exclusionary user experience and possible violation of\naccessibility guidelines.\n\n[introduction]\nInteractive elements being focusable is vital for website accessibility. It enables users, including those using assistive technologies, to\ninteract effectively with the website. Without this, some users may be unable to access certain features, leading to a poor user experience and\npotential non-compliance with accessibility standards.\n\n[resources]\nDocumentation\n\n  eslint-plugin-jsx-a11y - Rule interactive-supports-focus\n\n  W3C - WCAG 2.2 - 2.1.1 Keyboard\n\n  W3C - SCR29: Adding keyboard-accessible actions to static HTML\n  elements\n\n  W3C - WAI-ARIA Authoring Practices Guide - Keyboard Interface\n\n  MDN - ARIA: button role -\n  Accessibility concerns\n\n[how_to_fix]\nEnsure that all interactive elements on your website can receive focus. This can be achieved by using standard HTML interactive elements, or by\nassigning a tabindex attribute of \"0\" to custom interactive components.\n\nNoncompliant code example\n\n<!-- Element with mouse/keyboard handler has no tabindex -->\n<span onclick=\"submitForm();\" role=\"button\">Submit</span>\n\n<!-- Anchor element without href is not focusable -->\n<a onclick=\"showNextPage();\" role=\"button\">Next page</a>\n\nCompliant solution\n\n<!-- Element with mouse handler has tabIndex -->\n<span onClick=\"doSomething();\" tabIndex=\"0\" role=\"button\">Submit</span>\n\n<!-- Focusable anchor with mouse handler -->\n<a href=\"javascript:void(0);\" onClick=\"doSomething();\"> Next page </a>"
+      "description": "[introduction]\nInteractive elements being focusable is vital for website accessibility. It enables users, including those using assistive technologies, to\ninteract effectively with the website. Without this, some users may be unable to access certain features, leading to a poor user experience and\npotential non-compliance with accessibility standards.\n\n[root_cause]\nLack of focusability can hinder navigation and interaction with the website, resulting in an exclusionary user experience and possible violation of\naccessibility guidelines.\n\n[how_to_fix]\nEnsure that all interactive elements on your website can receive focus. This can be achieved by using standard HTML interactive elements, or by\nassigning a tabindex attribute of \"0\" to custom interactive components.\n\nNoncompliant code example\n\n<!-- Element with mouse/keyboard handler has no tabindex -->\n<span onclick=\"submitForm();\" role=\"button\">Submit</span>\n\n<!-- Anchor element without href is not focusable -->\n<a onclick=\"showNextPage();\" role=\"button\">Next page</a>\n\nCompliant solution\n\n<!-- Element with mouse handler has tabIndex -->\n<span onClick=\"doSomething();\" tabIndex=\"0\" role=\"button\">Submit</span>\n\n<!-- Focusable anchor with mouse handler -->\n<a href=\"javascript:void(0);\" onClick=\"doSomething();\"> Next page </a>\n\n[resources]\nDocumentation\n\n  eslint-plugin-jsx-a11y - Rule interactive-supports-focus\n\n  W3C - WCAG 2.2 - 2.1.1 Keyboard\n\n  W3C - SCR29: Adding keyboard-accessible actions to static HTML\n  elements\n\n  W3C - WAI-ARIA Authoring Practices Guide - Keyboard Interface\n\n  MDN - ARIA: button role -\n  Accessibility concerns"
     },
     "javascript:S6853": {
       "name": "Label elements should have a text label and an associated control",
@@ -205,7 +234,7 @@
     "javascript:S8786": {
       "name": "Regular expressions should not cause non-linear backtracking",
       "language": "js",
-      "description": "[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking\n\n[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., [^,]* instead of\n  .* before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  JavaScript does not support possessive quantifiers, but atomic grouping can be emulated using lookahead assertions and backreferences.\n\n  Use a non-backtracking implementation such as node-re2.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\n/a+b/.test(input); // Noncompliant - polynomial backtracking when the pattern does not match\n\n/(a|aa)+/.test(input); // Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\n/^a+b/.test(input); // Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\n/a+/.test(input); // Compliant - unambiguous\n\n[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size.\n\n[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior."
+      "description": "[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior.\n\n[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., [^,]* instead of\n  .* before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  JavaScript does not support possessive quantifiers, but atomic grouping can be emulated using lookahead assertions and backreferences.\n\n  Use a non-backtracking implementation such as node-re2.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\n/a+b/.test(input); // Noncompliant - polynomial backtracking when the pattern does not match\n\n/(a|aa)+/.test(input); // Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\n/^a+b/.test(input); // Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\n/a+/.test(input); // Compliant - unambiguous\n\n[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size.\n\n[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking"
     },
     "javascript:S9383": {
       "name": "Promises should not be left unhandled",
