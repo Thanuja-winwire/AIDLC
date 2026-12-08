@@ -24,7 +24,7 @@ export default function ServiceForm({ initial, onSubmit, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form noValidate onSubmit={submit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <h2 className="text-lg font-semibold">{initial ? 'Edit service' : 'New service'}</h2>
       {error && (
         <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -41,7 +41,7 @@ export default function ServiceForm({ initial, onSubmit, onCancel }) {
       </div>
       <div>
         <label htmlFor="svc-price" className="mb-1 block text-sm font-medium text-slate-700">Price</label>
-        <input id="svc-price" type="number" step="0.01" min="0" className="input" value={price} onChange={(e) => setPrice(e.target.value)} />
+        <input id="svc-price" type="number" step="0.01" className="input" value={price} onChange={(e) => setPrice(e.target.value)} />
       </div>
       <div className="flex justify-end gap-2">
         <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>

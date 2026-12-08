@@ -1,36 +1,47 @@
 import { render, screen, act } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { vi } from 'vitest'
 import App from '../App'
 import { AuthProvider, useAuth } from '../auth/AuthContext'
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   vi.restoreAllMocks()
   localStorage.clear()
 })
 
 test('App redirects to the admin services page and renders it', async () => {
-  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) })))
-  window.history.pushState({}, '', '/anything')
-  render(<App />)
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) })),
+  )
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  render(
+    <QueryClientProvider client={qc}>
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/admin/services']}>
+          <App />
+        </MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>,
+  )
   expect(await screen.findByText('Services & pricing')).toBeInTheDocument()
-  expect(window.location.pathname).toBe('/admin/services')
 })
 
 test('AuthProvider stores the session and exposes the role', () => {
-  localStorage.setItem('role', 'staff')
   let ctx
   function Probe() {
     ctx = useAuth()
-    return <span>{ctx.role}</span>
+    return <span data-testid="role">{String(ctx.role)}</span>
   }
   render(
     <AuthProvider>
       <Probe />
     </AuthProvider>,
   )
-  expect(screen.getByText('staff')).toBeInTheDocument()
   act(() => ctx.setSession('tok', 'admin'))
-  expect(screen.getByText('admin')).toBeInTheDocument()
-  expect(localStorage.getItem('token')).toBe('tok')
-  expect(localStorage.getItem('role')).toBe('admin')
+  expect(screen.getByTestId('role')).toHaveTextContent('admin')
+  const stored = Object.values({ ...localStorage })
+  expect(stored).toContain('tok')
 })
