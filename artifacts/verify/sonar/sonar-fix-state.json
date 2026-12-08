@@ -1,0 +1,106 @@
+{
+  "attempts": {},
+  "baseline": {
+    "analysis_id": "691c8415-1e83-46ac-9d9e-86548930d3de",
+    "executed_at": "2026-12-08T12:48:57+0000",
+    "issues": [
+      {
+        "id": "SQ-b1ae5cff",
+        "key": "AaJVsy9keg6x-iQjwLBf",
+        "line": 40,
+        "message": "Elements with the 'radiogroup' interactive role must be focusable.",
+        "must_fix": false,
+        "path": "frontend/src/components/FeedbackForm.jsx",
+        "rule": "javascript:S6852",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-ab1860a6",
+        "key": "AaJVsy9meg6x-iQjwLBh",
+        "line": 22,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/hooks/useOrders.js",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-b925779b",
+        "key": "AaJVsy9meg6x-iQjwLBg",
+        "line": 22,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/hooks/useServices.js",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-a1d8f248",
+        "key": "AaJVsy9beg6x-iQjwLBb",
+        "line": 120,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/FeedbackPage.jsx",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-d31b888e",
+        "key": "AaJVsy9eeg6x-iQjwLBe",
+        "line": 133,
+        "message": "A form label must have accessible text.",
+        "must_fix": false,
+        "path": "frontend/src/pages/NewOrderPage.jsx",
+        "rule": "javascript:S6853",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-6cdf92ec",
+        "key": "AaJVsy9Ieg6x-iQjwLBa",
+        "line": 7,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "must_fix": false,
+        "path": "frontend/src/pages/RegisterPage.jsx",
+        "rule": "javascript:S8786",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-7cb00467",
+        "key": "AaJVsy9deg6x-iQjwLBc",
+        "line": 14,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "must_fix": false,
+        "path": "frontend/src/pages/UsersPage.jsx",
+        "rule": "javascript:S8786",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-298b8516",
+        "key": "AaJVsy9deg6x-iQjwLBd",
+        "line": 27,
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "must_fix": false,
+        "path": "frontend/src/pages/UsersPage.jsx",
+        "rule": "javascript:S9383",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "files": [],
+  "history": [],
+  "requirement_version": 1,
+  "round": 1,
+  "scope": "all",
+  "selected": [
+    "SQ-b1ae5cff",
+    "SQ-ab1860a6",
+    "SQ-b925779b",
+    "SQ-a1d8f248",
+    "SQ-d31b888e",
+    "SQ-6cdf92ec",
+    "SQ-7cb00467",
+    "SQ-298b8516"
+  ],
+  "started_at": "2026-12-08T12:54:18.458290+00:00",
+  "status": "fixing"
+}
