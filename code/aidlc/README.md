@@ -16,11 +16,22 @@ cd backend && uvicorn app.main:app --reload --port 8000
 cd frontend && npm run dev
 ```
 
+Optional backend settings (env prefix `LAUNDRY_`): `LAUNDRY_DATABASE_URL`, `LAUNDRY_JWT_SECRET`, `LAUNDRY_CORS_ORIGINS`.
+Set `LAUNDRY_JWT_SECRET` to a strong value outside local development.
+
 ## Test
 ```bash
 cd backend && pytest
 cd frontend && npm test
 ```
+
+## API reference: authentication (US-1)
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/auth/register` | Register a customer account (201; 409 duplicate email) |
+| POST | `/api/auth/login` | Returns `access_token` and `user` (401 on bad credentials) |
+| GET | `/api/auth/me` | The signed-in user (401 without a valid token) |
 
 ## API reference: user management (US-8)
 

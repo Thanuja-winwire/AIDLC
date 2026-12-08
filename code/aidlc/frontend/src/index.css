@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,5 +25,15 @@ body {
   }
   .card {
     @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+  }
+  /* Form controls used by the login and register screens (US-1). */
+  .input {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100;
+  }
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+  form .btn-primary.mt-2 {
+    @apply w-full;
   }
 }

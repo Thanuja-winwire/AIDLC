@@ -6,9 +6,14 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me-in-production"
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 60 * 8
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
-    model_config = SettingsConfigDict(env_prefix="LAUNDRY_", env_file=".env")
+    model_config = SettingsConfigDict(env_prefix="LAUNDRY_", env_file=".env", extra="ignore")
+
+    @property
+    def secret_key(self) -> str:
+        """Alias for code written against the earlier `secret_key` name."""
+        return self.jwt_secret
 
 
 settings = Settings()

@@ -14,7 +14,11 @@ def get_current_user(
     db: Session = Depends(get_db),
 ) -> User:
     """401 when the token is missing/invalid, or the user is unknown or inactive (BR-03)."""
-    unauthorized = HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
+    unauthorized = HTTPException(
+        status.HTTP_401_UNAUTHORIZED,
+        "Not authenticated",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
     if creds is None:
         raise unauthorized
     payload = decode_access_token(creds.credentials)
