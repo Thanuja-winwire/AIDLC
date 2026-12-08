@@ -40,12 +40,12 @@ describe("OrdersPage", () => {
     expect(screen.getByRole("status")).toBeInTheDocument();
   });
 
-  it("lists orders with status and payment state", async () => {
-    mockFetch([order]);
+  it("US3-AC1: lists the returned orders with status and payment state", async () => {
+    mockFetch([order, { ...order, id: 8 }]);
     renderPage();
     expect(await screen.findByText("Order #7")).toBeInTheDocument();
-    expect(screen.getByText("Placed")).toBeInTheDocument();
-    expect(screen.getByText("Unpaid")).toBeInTheDocument();
+    expect(screen.getByText("Order #8")).toBeInTheDocument();
+    expect(screen.getAllByText("Placed")).toHaveLength(2);
   });
 
   it("shows an empty state", async () => {

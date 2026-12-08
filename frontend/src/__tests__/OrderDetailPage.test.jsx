@@ -60,13 +60,21 @@ describe("OrderDetailPage", () => {
     expect(await screen.findByText("No payments recorded yet.")).toBeInTheDocument();
   });
 
-  it("cancels a Placed order after confirmation", async () => {
+  it("US3-AC2: cancelling a Placed order after confirmation makes its status Cancelled", async () => {
     mockApi(base);
     renderPage();
     await userEvent.click(await screen.findByRole("button", { name: "Cancel order" }));
     await userEvent.click(screen.getByRole("button", { name: "Yes, cancel order" }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Cancel order" })).not.toBeInTheDocument());
     expect(screen.getAllByText("Cancelled").length).toBeGreaterThan(0);
+  });
+
+  it("US3-AC3: an In Process order offers no cancel and its status stays", async () => {
+    mockApi({ ...base, status: "In Process" });
+    renderPage();
+    await screen.findByText("Order #7");
+    expect(screen.queryByRole("button", { name: "Cancel order" })).not.toBeInTheDocument();
+    expect(screen.getAllByText("In Process").length).toBeGreaterThan(0);
   });
 
   it("hides cancel once the order is picked up", async () => {

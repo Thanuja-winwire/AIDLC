@@ -38,15 +38,19 @@ def add_payment(db, order, amount, user):
     db.commit()
 
 
-# US3-AC1: customer tracks own orders and status history
-def test_list_only_own_orders(client, db, customer, other_customer):
-    mine = seed_order(db, customer)
+# US3-AC1: first customer with two orders lists only their own two
+def test_us3_ac1_list_returns_only_own_two_orders(client, db, customer, other_customer):
+    first = seed_order(db, customer)
+    second = seed_order(db, customer)
     seed_order(db, other_customer)
     res = client.get("/api/orders", headers=auth(customer))
     assert res.status_code == 200
-    assert [o["id"] for o in res.json()] == [mine.id]
+    ids = [o["id"] for o in res.json()]
+    assert sorted(ids) == sorted([first.id, second.id])
+    assert len(ids) == 2
 
 
+# Order detail / access
 def test_order_detail_shows_status_and_history(client, db, customer):
     order = seed_order(db, customer)
     res = client.get(f"/api/orders/{order.id}", headers=auth(customer))
@@ -67,14 +71,25 @@ def test_missing_order_is_404_and_no_token_is_401(client, db, customer):
     assert client.get("/api/orders").status_code == 401
 
 
-# US3-AC2: cancel while Placed only
-def test_cancel_placed_order(client, db, customer):
+# US3-AC2: cancelling a Placed order makes it Cancelled
+def test_us3_ac2_cancel_placed_order_becomes_cancelled(client, db, customer):
     order = seed_order(db, customer)
     res = client.post(f"/api/orders/{order.id}/cancel", headers=auth(customer))
     assert res.status_code == 200
     body = res.json()
     assert body["status"] == "Cancelled"
     assert body["history"][-1]["status"] == "Cancelled"
+    detail = client.get(f"/api/orders/{order.id}", headers=auth(customer)).json()
+    assert detail["status"] == "Cancelled"
+
+
+# US3-AC3: cancelling an In Process order returns 409, status unchanged
+def test_us3_ac3_cancel_in_process_order_is_409_and_unchanged(client, db, customer):
+    order = seed_order(db, customer, status="In Process")
+    res = client.post(f"/api/orders/{order.id}/cancel", headers=auth(customer))
+    assert res.status_code == 409
+    detail = client.get(f"/api/orders/{order.id}", headers=auth(customer)).json()
+    assert detail["status"] == "In Process"
 
 
 def test_cannot_cancel_after_pickup(client, db, customer):
@@ -95,7 +110,7 @@ def test_cannot_cancel_other_customers_order(client, db, customer, other_custome
     assert client.post(f"/api/orders/{order.id}/cancel", headers=auth(customer)).status_code == 403
 
 
-# US3-AC3: payment state and history
+# Payments (FR6)
 def test_payments_unpaid(client, db, customer):
     order = seed_order(db, customer)
     body = client.get(f"/api/orders/{order.id}/payments", headers=auth(customer)).json()
