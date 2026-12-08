@@ -39,6 +39,19 @@ class OrderItem(Base):
     order: Mapped[Order] = relationship(back_populates="items")
 
 
+class OrderStatusHistory(Base):
+    """One row per status change of an order (BR-19). The first row, "Placed", is written at creation."""
+
+    __tablename__ = "order_status_history"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), index=True)
+    status: Mapped[str] = mapped_column(String(30))
+    changed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    changed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class DeliveryTask(Base):
     __tablename__ = "delivery_tasks"
     __table_args__ = (UniqueConstraint("order_id", "kind", name="uq_task_order_kind"),)
