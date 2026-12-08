@@ -21,3 +21,15 @@ cd frontend && npm run dev
 cd backend && pytest
 cd frontend && npm test
 ```
+
+## API reference: user management (US-8)
+
+All `/api/users` endpoints are **admin only** (401 without a valid token, 403 for any other role).
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/api/users` | Create a `staff` or `delivery_partner` account (201; 409 duplicate email; 422 for any other role) |
+| PATCH | `/api/users/{id}` | `{"is_active": bool}` activate/deactivate (404 unknown or non-managed user) |
+| GET | `/api/users?role=` | List staff and delivery partners, optionally filtered by role |
+
+Deactivated users are rejected with 401 on every authenticated request. The admin screen is at `/admin/users`.

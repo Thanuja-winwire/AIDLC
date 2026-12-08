@@ -5,6 +5,7 @@ import { useAuth } from "../auth/AuthContext";
 const NAV = {
   admin: [
     { to: "/admin/dashboard", label: "Dashboard" },
+    { to: "/admin/users", label: "Users" },
     { to: "/admin/feedback", label: "Feedback" },
   ],
   staff: [{ to: "/manage/orders", label: "Orders" }],
