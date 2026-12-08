@@ -1,5 +1,14 @@
 {
-  "attempts": {},
+  "attempts": {
+    "SQ-298b8516": 1,
+    "SQ-6cdf92ec": 1,
+    "SQ-7cb00467": 1,
+    "SQ-a1d8f248": 1,
+    "SQ-ab1860a6": 1,
+    "SQ-b1ae5cff": 1,
+    "SQ-b925779b": 1,
+    "SQ-d31b888e": 1
+  },
   "baseline": {
     "analysis_id": "691c8415-1e83-46ac-9d9e-86548930d3de",
     "executed_at": "2026-12-08T12:48:57+0000",
@@ -86,7 +95,15 @@
       }
     ]
   },
-  "files": [],
+  "files": [
+    "code/frontend/src/components/FeedbackForm.jsx",
+    "code/frontend/src/hooks/useOrders.js",
+    "code/frontend/src/hooks/useServices.js",
+    "code/frontend/src/pages/FeedbackPage.jsx",
+    "code/frontend/src/pages/NewOrderPage.jsx",
+    "code/frontend/src/pages/RegisterPage.jsx",
+    "code/frontend/src/pages/UsersPage.jsx"
+  ],
   "history": [],
   "requirement_version": 1,
   "round": 1,
@@ -102,5 +119,5 @@
     "SQ-298b8516"
   ],
   "started_at": "2026-12-08T12:54:18.458290+00:00",
-  "status": "fixing"
+  "status": "awaiting_review"
 }
