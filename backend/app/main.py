@@ -1,0 +1,31 @@
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+import app.models  # noqa: F401  (registers tables on Base.metadata)
+from app.core.config import settings
+from app.core.database import Base, engine
+
+api_router = APIRouter(prefix="/api")
+
+
+@api_router.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(bind=engine)  # no migrations, per architecture
+    yield
+
+
+app = FastAPI(title="Laundry Management API", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(api_router)
