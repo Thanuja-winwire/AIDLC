@@ -2,7 +2,7 @@
 
 **Result: PASSED** — all 251 tests passed, 0 failed, 0 skipped. No code was changed, so there is no fix branch or pull request.
 
-Pipeline run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48062336966
+Pipeline run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48062336966 (re-run with SonarQube completed)
 
 ## Suites
 
@@ -28,7 +28,16 @@ The backend and frontend builds, compile checks and both test suites ran against
 
 ## SonarQube
 
-**Did not complete — not a code finding.** The organization `thanuja-ai-dlc` is at its line limit: 46,032 of 50,000 lines used, and this analysis adds 4,503. Free up capacity or raise the limit, then re-run. No SonarQube issues are reported.
+**PASS** (report-only). Analysis succeeded on the re-run; the earlier line-limit block cleared.
+- Dashboard: https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-e2e-test-us-38174318&branch=master
+- Analysed 2026-12-08T12:48:57+0000 on branch `master` (Free plan analyses the main branch only)
+- 4,503 lines, 95.8% coverage, 0.0% duplication
+- 8 issues, all MEDIUM, all frontend; none BLOCKER or HIGH:
+  - Promises not awaited or caught: `useOrders.js`, `useServices.js`, `FeedbackPage.jsx`, `UsersPage.jsx`
+  - Slow-prone regular expressions: `RegisterPage.jsx`, `UsersPage.jsx`
+  - Accessibility: `FeedbackForm.jsx`, `NewOrderPage.jsx`
+
+No code was changed to address these.
 
 ## Not covered
 - Performance tests were not run.
