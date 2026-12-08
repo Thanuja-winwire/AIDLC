@@ -6,6 +6,7 @@ import DashboardPage from "./pages/DashboardPage";
 import FeedbackPage from "./pages/FeedbackPage";
 import OrdersPage from "./pages/OrdersPage";
 import OrderDetailPage from "./pages/OrderDetailPage";
+import UsersPage from "./pages/UsersPage";
 
 function RequireRole({ roles, children }) {
   const { user, loading } = useAuth();
@@ -36,6 +37,14 @@ export default function App() {
           element={
             <RequireRole roles={["admin", "staff"]}>
               <FeedbackPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <RequireRole roles={["admin"]}>
+              <UsersPage />
             </RequireRole>
           }
         />
