@@ -1,16 +1,36 @@
+import { createElement as h } from 'react'
 import { act, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../App.jsx'
 import Layout from '../components/Layout.jsx'
 import { AuthProvider, useAuth } from '../auth/AuthContext.jsx'
 
+function LocationProbe() {
+  const location = useLocation()
+  return h('p', { 'data-testid': 'location' }, location.pathname)
+}
+
 describe('Layout', () => {
-  it('renders the header and its children', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('renders the header and its routed children', () => {
+    const child = h('p', null, 'child content')
+    const routes = h(
+      Routes,
+      null,
+      h(
+        Route,
+        { element: h(Layout) },
+        h(Route, { path: '/orders', element: child }),
+      ),
+    )
     render(
-      <Layout>
-        <p>child content</p>
-      </Layout>,
+      h(
+        MemoryRouter,
+        { initialEntries: ['/orders'] },
+        h(AuthProvider, null, routes),
+      ),
     )
     expect(screen.getByText('Laundry Service')).toBeInTheDocument()
     expect(screen.getByText('child content')).toBeInTheDocument()
@@ -19,19 +39,21 @@ describe('Layout', () => {
 
 describe('App', () => {
   beforeEach(() => {
+    localStorage.clear()
     global.fetch = vi.fn(() =>
       Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) }),
     )
   })
 
-  it('redirects unknown routes to the new order page inside the layout', async () => {
+  it('redirects unknown routes for a signed-out visitor to the login page', async () => {
     render(
-      <MemoryRouter initialEntries={['/somewhere-else']}>
-        <App />
-      </MemoryRouter>,
+      h(
+        MemoryRouter,
+        { initialEntries: ['/somewhere-else'] },
+        h(AuthProvider, null, h(App), h(LocationProbe)),
+      ),
     )
-    expect(screen.getByText('Laundry Service')).toBeInTheDocument()
-    expect(await screen.findByText(/no services available yet/i)).toBeInTheDocument()
+    expect(await screen.findByTestId('location')).toHaveTextContent('/login')
   })
 })
 
@@ -42,13 +64,9 @@ describe('AuthContext', () => {
     let auth
     function Probe() {
       auth = useAuth()
-      return <p>{auth.isAuthenticated ? 'in' : 'out'}</p>
+      return h('p', null, auth.isAuthenticated ? 'in' : 'out')
     }
-    render(
-      <AuthProvider>
-        <Probe />
-      </AuthProvider>,
-    )
+    render(h(AuthProvider, null, h(Probe)))
     expect(screen.getByText('out')).toBeInTheDocument()
     act(() => auth.signIn('tok'))
     expect(screen.getByText('in')).toBeInTheDocument()

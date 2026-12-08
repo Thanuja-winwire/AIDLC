@@ -34,8 +34,8 @@ def test_us2_ac1_creates_order_with_total_slots_and_tasks(client, db, customer, 
     assert [float(i["unit_price"]) for i in body["items"]] == [2.50, 3.20]
     assert db.query(OrderStatusHistory).filter_by(order_id=body["id"], status="Placed").count() == 1
     tasks = db.query(DeliveryTask).filter_by(order_id=body["id"]).all()
-    assert sorted(t.task_type for t in tasks) == ["delivery", "pickup"]
-    assert all(t.assignee_id is None for t in tasks)
+    assert sorted(t.kind for t in tasks) == ["delivery", "pickup"]
+    assert all(t.partner_id is None for t in tasks)
 
 
 def test_us2_ac2_invalid_slots_rejected(client, customer, services):
