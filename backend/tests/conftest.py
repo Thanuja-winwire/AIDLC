@@ -65,3 +65,13 @@ def make_order(db, make_user):
         return order
 
     return _make
+
+
+@pytest.fixture()
+def admin_headers(make_user, auth):
+    return auth(make_user("admin", email="admin@example.com"))
+
+
+@pytest.fixture()
+def customer_headers(make_user, auth):
+    return auth(make_user("customer", email="customer@example.com"))

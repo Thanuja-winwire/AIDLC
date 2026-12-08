@@ -30,5 +30,11 @@ def create_access_token(user_id: int, role: str) -> str:
     return jwt.encode({"sub": str(user_id), "role": role, "exp": expires}, SECRET_KEY, algorithm=JWT_ALGORITHM)
 
 
+def create_token(user_id: int, role: str, minutes: int = 60) -> str:
+    """Name used by US-7 code; supports a custom lifetime."""
+    expires = datetime.now(timezone.utc) + timedelta(minutes=minutes)
+    return jwt.encode({"sub": str(user_id), "role": role, "exp": expires}, SECRET_KEY, algorithm=JWT_ALGORITHM)
+
+
 def decode_token(token: str) -> dict:
     return jwt.decode(token, SECRET_KEY, algorithms=[JWT_ALGORITHM])

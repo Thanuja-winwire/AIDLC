@@ -25,3 +25,4 @@ Interactive API docs: http://localhost:8000/docs
 cd code/backend && pytest
 cd code/frontend && npm test
 ```
+Tests for US-7 (manage services and pricing): `backend/tests/test_us7_services.py` (US7-AC1, US7-AC2, US7-AC3) and `frontend/src/__tests__/` (ServicesPage, ServiceForm, AppAuth).
