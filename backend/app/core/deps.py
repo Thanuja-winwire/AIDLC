@@ -37,3 +37,7 @@ def require_roles(*roles: str):
         return user
 
     return checker
+
+
+# Alias for code written against the singular name.
+require_role = require_roles

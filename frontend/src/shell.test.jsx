@@ -1,34 +1,48 @@
 import { render, screen, act } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import Layout from "./components/Layout";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 
+const customer = { id: 1, email: "c@example.com", full_name: "Cora Customer", role: "customer" };
+
+function ok(body) {
+  return { ok: true, status: 200, json: async () => body };
+}
+
+function renderSignedIn(ui, path = "/") {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+}
+
 describe("app shell", () => {
   beforeEach(() => {
     localStorage.clear();
-    global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => [] });
+    localStorage.setItem("token", "tok");
+    global.fetch = vi.fn().mockImplementation(async (url) =>
+      String(url).includes("/auth/me") ? ok(customer) : ok([])
+    );
   });
   afterEach(() => vi.restoreAllMocks());
 
   it("App redirects unknown routes to the orders list inside the Layout", async () => {
-    render(
-      <MemoryRouter initialEntries={["/nowhere"]}>
-        <App />
-      </MemoryRouter>
-    );
-    expect(screen.getByText(/Laundry Service/)).toBeInTheDocument();
+    renderSignedIn(<App />, "/nowhere");
     expect(await screen.findByText("No orders yet")).toBeInTheDocument();
+    expect(screen.getByText(/Laundry Service/)).toBeInTheDocument();
   });
 
-  it("Layout renders the header navigation", () => {
-    render(
-      <MemoryRouter>
-        <Layout />
-      </MemoryRouter>
-    );
-    expect(screen.getByRole("link", { name: /My orders/ })).toHaveAttribute("href", "/orders");
+  it("Layout renders the header navigation", async () => {
+    renderSignedIn(<Layout />);
+    const link = await screen.findByRole("link", { name: /My orders/ });
+    expect(link).toHaveAttribute("href", "/orders");
   });
 
   it("AuthProvider exposes login and logout state", () => {
@@ -37,6 +51,7 @@ describe("app shell", () => {
       auth = useAuth();
       return <span>{auth.isAuthenticated ? "in" : "out"}</span>;
     }
+    localStorage.clear();
     render(
       <AuthProvider>
         <Probe />

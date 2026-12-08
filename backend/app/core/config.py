@@ -12,3 +12,10 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+# Legacy constant names kept for code written against the earlier config shape.
+DATABASE_URL = settings.database_url
+JWT_SECRET = settings.jwt_secret
+JWT_ALGORITHM = settings.jwt_algorithm
+JWT_EXPIRE_MINUTES = settings.access_token_minutes
+CORS_ORIGINS = settings.cors_origins

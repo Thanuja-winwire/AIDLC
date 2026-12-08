@@ -4,6 +4,9 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
+// Object form, kept for code that uses tokenStore.get/set/clear.
+export const tokenStore = { get: getToken, set: setToken, clear: clearToken };
+
 export class ApiError extends Error {
   constructor(status, message) {
     super(message);

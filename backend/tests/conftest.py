@@ -1,3 +1,4 @@
+import itertools
 import os
 
 os.environ.setdefault("LAUNDRY_DATABASE_URL", "sqlite:///:memory:")
@@ -9,7 +10,10 @@ import app.models  # noqa: E402,F401
 from app.core.database import Base, SessionLocal, engine  # noqa: E402
 from app.core.security import create_access_token  # noqa: E402
 from app.main import app  # noqa: E402
+from app.models import Feedback, Order, Payment  # noqa: E402
 from app.models.user import User  # noqa: E402
+
+_counter = itertools.count(1)
 
 
 @pytest.fixture()
@@ -47,3 +51,77 @@ def customer(db):
 @pytest.fixture()
 def other_customer(db):
     return make_user(db, "bob@example.com")
+
+
+# --- factory fixtures used by the US-9 tests (registered under their short names;
+# the plain helper functions above keep their names for other stories' tests) ---
+
+
+@pytest.fixture(name="make_user")
+def make_user_factory(db):
+    def _make(role="customer", **kw):
+        n = next(_counter)
+        user = User(
+            name=kw.get("name", f"{role} {n}"),
+            email=f"{role}{n}@example.com",
+            password_hash="x",
+            role=role,
+            is_active=kw.get("is_active", True),
+        )
+        db.add(user)
+        db.commit()
+        return user
+
+    return _make
+
+
+@pytest.fixture(name="auth")
+def auth_factory():
+    return auth
+
+
+@pytest.fixture()
+def make_order(db, make_user):
+    from datetime import date
+
+    def _make(status="Placed", customer=None, total=100):
+        customer = customer or make_user("customer")
+        order = Order(
+            customer_id=customer.id,
+            status=status,
+            total=total,
+            pickup_date=date(2026, 1, 1),
+            pickup_window="09:00-11:00",
+            delivery_date=date(2026, 1, 3),
+            delivery_window="09:00-11:00",
+            created_by=customer.id,
+        )
+        db.add(order)
+        db.commit()
+        return order
+
+    return _make
+
+
+@pytest.fixture()
+def make_payment(db):
+    def _make(order, amount):
+        p = Payment(order_id=order.id, amount=amount, method="cash", recorded_by=order.customer_id)
+        db.add(p)
+        db.commit()
+        return p
+
+    return _make
+
+
+@pytest.fixture()
+def make_feedback(db):
+    def _make(order, rating, comment=None):
+        f = Feedback(
+            order_id=order.id, customer_id=order.customer_id, rating=rating, comment=comment
+        )
+        db.add(f)
+        db.commit()
+        return f
+
+    return _make

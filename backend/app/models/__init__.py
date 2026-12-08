@@ -1,3 +1,4 @@
+from app.models.feedback import Feedback  # noqa: F401
 from app.models.order import (  # noqa: F401
     ORDER_STATUSES,
     DeliveryTask,
