@@ -3,10 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "../api/client";
 import PaymentForm from "../components/PaymentForm";
 import AssignmentPanel from "../components/AssignmentPanel";
+import StatusControl from "../components/StatusControl";
+import ScheduleForm from "../components/ScheduleForm";
+import StatusHistory from "../components/StatusHistory";
 
 /**
- * Minimal staff order page shell (route /manage/orders/:id). US-5 extends it with status and schedule
- * controls; US-6 mounts the payment form and the assignment panel.
+ * Staff order page (route /manage/orders/:id). US-5 adds the status, schedule and history sections;
+ * US-6 provides the payment form and the assignment panel.
  */
 export default function ManageOrderDetail() {
   const { id } = useParams();
@@ -23,6 +26,7 @@ export default function ManageOrderDetail() {
 
   const data = order.data;
   const cancelled = data.status === "Cancelled";
+  const finished = cancelled || data.status === "Delivered";
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 p-6">
@@ -30,8 +34,11 @@ export default function ManageOrderDetail() {
         <h1 className="text-2xl font-semibold">Order #{data.id}</h1>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">{data.status}</span>
       </header>
+      <StatusControl orderId={orderId} status={data.status} allowedNext={data.allowed_next} />
+      <ScheduleForm key={`${data.pickup_date}-${data.delivery_date}-${data.pickup_window}-${data.delivery_window}`} orderId={orderId} order={data} disabled={finished} />
       <PaymentForm orderId={orderId} disabled={cancelled} />
       <AssignmentPanel orderId={orderId} tasks={data.tasks ?? []} disabled={cancelled} />
+      <StatusHistory history={data.history ?? []} />
     </main>
   );
 }
