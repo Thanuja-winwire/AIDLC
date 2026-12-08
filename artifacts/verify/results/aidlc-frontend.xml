@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="104" failures="0" errors="0" time="9.894">
+    <testsuite name="src/shell.test.jsx" timestamp="2026-12-08T12:10:38.397Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.136">
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; App redirects unknown routes to the customer home" time="0.061">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; Layout renders the header navigation" time="0.057">
+        </testcase>
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; AuthProvider exposes login and logout state" time="0.003">
+        </testcase>
+        <testcase classname="src/shell.test.jsx" name="app shell &gt; useAuth outside a provider throws" time="0.013">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/ApiClient.test.jsx" timestamp="2026-12-08T12:10:38.398Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.008">
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC2 login posts credentials without a token and returns the body" time="0.003">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC1 register posts the payload" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC2 me sends the stored bearer token and GET has no body" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 maps a 401 string detail to an ApiError" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC1 joins validation messages from a 422 list detail" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 falls back to a generic message when there is no body" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/ApiClient.test.jsx" name="US-1 api layer (authApi.js) &gt; US1-AC3 reports an unreachable server as status 0" time="0.001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/AppAuth.test.jsx" timestamp="2026-12-08T12:10:38.399Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.483">
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 unauthenticated visitors are redirected to the login page" time="0.146">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC1 register route renders the registration form" time="0.015">
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 login stores the token and shows the customer home" time="0.226">
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 a stored token restores the session through /auth/me" time="0.017">
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC3 an invalid stored token is cleared and sends the user to login" time="0.015">
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 sign out clears the token" time="0.044">
+        </testcase>
+        <testcase classname="src/__tests__/AppAuth.test.jsx" name="US-1 App routing and AuthContext &gt; US1-AC2 useAuth outside a provider throws" time="0.017">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/AppShell.test.jsx" timestamp="2026-12-08T12:10:38.401Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.08">
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="Layout &gt; renders the header and its routed children" time="0.051">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="App &gt; redirects unknown routes for a signed-out visitor to the login page" time="0.022">
+        </testcase>
+        <testcase classname="src/__tests__/AppShell.test.jsx" name="AuthContext &gt; signs in and out" time="0.004">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/AuthUi.test.jsx" timestamp="2026-12-08T12:10:38.402Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.107">
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.09">
+        </testcase>
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders an alert only when there is a message" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders Field with label and error" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/AuthUi.test.jsx" name="AuthUi components &gt; renders spinners" time="0.006">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/DashboardPage.test.jsx" timestamp="2026-12-08T12:10:38.402Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.155">
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows a loading state" time="0.081">
+        </testcase>
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows counts, revenue and average rating" time="0.039">
+        </testcase>
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows empty state when there are no orders or ratings" time="0.018">
+        </testcase>
+        <testcase classname="src/__tests__/DashboardPage.test.jsx" name="DashboardPage &gt; shows an error state" time="0.017">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/FeedbackForm.test.jsx" timestamp="2026-12-08T12:10:38.403Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.374">
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; disables submit until a rating is chosen" time="0.091">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; submits rating and comment then shows thanks" time="0.12">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; omits an empty comment" time="0.052">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows the server message on 409" time="0.052">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackForm.test.jsx" name="FeedbackForm &gt; shows a generic error on unexpected failures" time="0.058">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/FeedbackPage.test.jsx" timestamp="2026-12-08T12:10:38.404Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.132">
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows a loading state" time="0.072">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; lists feedback with order reference, rating and comment" time="0.038">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an empty state" time="0.008">
+        </testcase>
+        <testcase classname="src/__tests__/FeedbackPage.test.jsx" name="FeedbackPage &gt; shows an error state" time="0.013">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/HomePage.test.jsx" timestamp="2026-12-08T12:10:38.405Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.09">
+        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; greets the user by name" time="0.059">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/HomePage.test.jsx" name="HomePage &gt; signs out and goes to login" time="0.03">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/HomeRedirect.test.jsx" timestamp="2026-12-08T12:10:38.405Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.052">
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends admin to their home" time="0.038">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends staff to their home" time="0.003">
+        </testcase>
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends customer to their home" time="0.003">
+        </testcase>
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends delivery_partner to their home" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; sends anonymous visitors to login" time="0.003">
+        </testcase>
+        <testcase classname="src/__tests__/HomeRedirect.test.jsx" name="HomeRedirect &gt; renders nothing while the session loads" time="0.001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/Layout.test.jsx" timestamp="2026-12-08T12:10:38.406Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.122">
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout with title, subtitle, children and footer" time="0.088">
+        </testcase>
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders AuthLayout without optional subtitle and footer" time="0.008">
+        </testcase>
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders an alert only when there is a message" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders Field with label and error" time="0.006">
+        </testcase>
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders Field without error" time="0.007">
+        </testcase>
+        <testcase classname="src/__tests__/Layout.test.jsx" name="Layout components &gt; renders spinners" time="0.007">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/LoginPage.test.jsx" timestamp="2026-12-08T12:10:38.407Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.484">
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; validates required fields" time="0.131">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; signs in and redirects home" time="0.184">
+        </testcase>
+        <testcase classname="src/__tests__/LoginPage.test.jsx" name="LoginPage &gt; shows an error on bad credentials" time="0.167">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/NewOrderPage.test.jsx" timestamp="2026-12-08T12:10:38.408Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.607">
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows an empty state when there are no services" time="0.063">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; updates the total preview as services are chosen" time="0.134">
+        </testcase>
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; validates before submitting" time="0.051">
+        </testcase>
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; submits the order and redirects to it" time="0.193">
+        </testcase>
+        <testcase classname="src/__tests__/NewOrderPage.test.jsx" name="NewOrderPage &gt; shows the server error when the order is rejected" time="0.164">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/OrderDetailPage.test.jsx" timestamp="2026-12-08T12:10:38.409Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.198">
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows items, history and payment state" time="0.071">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC2: cancelling a Placed order after confirmation makes its status Cancelled" time="0.097">
+        </testcase>
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; US3-AC3: an In Process order offers no cancel and its status stays" time="0.011">
+        </testcase>
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; hides cancel once the order is picked up" time="0.013">
+        </testcase>
+        <testcase classname="src/__tests__/OrderDetailPage.test.jsx" name="OrderDetailPage &gt; shows a not-found error" time="0.005">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/OrdersPage.test.jsx" timestamp="2026-12-08T12:10:38.410Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.113">
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows a loading state first" time="0.07">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; US3-AC1: lists the returned orders with status and payment state" time="0.021">
+        </testcase>
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an empty state" time="0.011">
+        </testcase>
+        <testcase classname="src/__tests__/OrdersPage.test.jsx" name="OrdersPage &gt; shows an error state" time="0.009">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/RegisterPage.test.jsx" timestamp="2026-12-08T12:10:38.411Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.682">
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; validates password length" time="0.293">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; registers, signs in and redirects" time="0.206">
+        </testcase>
+        <testcase classname="src/__tests__/RegisterPage.test.jsx" name="RegisterPage &gt; shows a duplicate email error" time="0.182">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/Us9Acceptance.test.jsx" timestamp="2026-12-08T12:10:38.412Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.159">
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC1: counts show Placed 2 and Delivered 1" time="0.08">
+        </testcase>
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC2: revenue shows 130 and average rating shows 4.5" time="0.022">
+        </testcase>
+        <testcase classname="src/__tests__/Us9Acceptance.test.jsx" name="US-9 dashboard acceptance &gt; US9-AC3: a forbidden dashboard response is shown as an error, no figures" time="0.055">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/Us9Shell.test.jsx" timestamp="2026-12-08T12:10:38.412Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.178">
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC1: admin reaches the dashboard through the real shell &gt; US9-AC1: admin sees order counts per status on the dashboard route" time="0.087">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: staff cannot see the dashboard figures" time="0.067">
+            <system-err>
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+Warning: An update to MemoryRouter inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() =&gt; {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you&apos;re testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at MemoryRouter (/home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at QueryClientProvider (file:///home/runner/work/AIDLC/AIDLC/target/code/aidlc/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: layout shows admin navigation and signs out" time="0.02">
+        </testcase>
+        <testcase classname="src/__tests__/Us9Shell.test.jsx" name="US9-AC3: non-admin is kept away from the dashboard &gt; US9-AC3: api client surfaces a 403 with its status" time="0.002">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/UsersPage.test.jsx" timestamp="2026-12-08T12:10:38.414Z" hostname="runnervm5g69j" tests="7" failures="0" errors="0" skipped="0" time="0.775">
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; lists staff with role and status" time="0.074">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the empty state" time="0.013">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows an error state when loading fails" time="0.016">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; validates the create form" time="0.129">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; creates an account and refreshes the list" time="0.268">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; shows the server error for a duplicate email" time="0.211">
+        </testcase>
+        <testcase classname="src/__tests__/UsersPage.test.jsx" name="UsersPage &gt; deactivates an account" time="0.062">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/authApi.test.js" timestamp="2026-12-08T12:10:38.415Z" hostname="runnervm5g69j" tests="8" failures="0" errors="0" skipped="0" time="0.013">
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; stores, reads and clears the token" time="0.004">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; login posts JSON without a bearer token" time="0.004">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; register posts to the register route" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; me sends the bearer token" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; raises ApiError with a string detail" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; joins validation messages from an array detail" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; falls back to a generic message" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/authApi.test.js" name="authApi &gt; reports network failure" time="0.001">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/client.test.js" timestamp="2026-12-08T12:10:38.416Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.006">
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; stores and reads the token" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; sends the bearer token and JSON content type" time="0.002">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; omits the Authorization header without a token" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; returns null for 204 responses" time="0">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; raises ApiError with a string detail" time="0.001">
+        </testcase>
+        <testcase classname="src/__tests__/client.test.js" name="api client &gt; falls back to the status text when the body is not JSON" time="0">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/__tests__/us4-app-shell.test.jsx" timestamp="2026-12-08T12:10:38.417Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.113">
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders the title and children" time="0.082">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: Layout &gt; renders without a title" time="0.006">
+        </testcase>
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: AuthProvider &gt; login stores the token and logout clears it" time="0.005">
+        </testcase>
+        <testcase classname="src/__tests__/us4-app-shell.test.jsx" name="US-4 app shell: feedback route &gt; renders the feedback form for /orders/:id/feedback" time="0.018">
+        </testcase>
+    </testsuite>
+</testsuites>
