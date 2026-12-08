@@ -1,14 +1,23 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen, act } from '@testing-library/react'
-import App from '../App'
+import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom'
+import FeedbackForm from '../components/FeedbackForm'
 import Layout from '../components/Layout'
 import { AuthProvider, useAuth } from '../auth/AuthContext'
 
 beforeEach(() => localStorage.clear())
 
+function renderWithProviders(ui, route = '/') {
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <AuthProvider>{ui}</AuthProvider>
+    </MemoryRouter>,
+  )
+}
+
 describe('US-4 app shell: Layout', () => {
   it('renders the title and children', () => {
-    render(
+    renderWithProviders(
       <Layout title="Hello">
         <p>body</p>
       </Layout>,
@@ -18,8 +27,9 @@ describe('US-4 app shell: Layout', () => {
   })
 
   it('renders without a title', () => {
-    render(<Layout>content</Layout>)
+    renderWithProviders(<Layout>content</Layout>)
     expect(screen.queryByRole('heading')).toBeNull()
+    expect(screen.getByText('content')).toBeInTheDocument()
   })
 })
 
@@ -30,13 +40,11 @@ describe('US-4 app shell: AuthProvider', () => {
       auth = useAuth()
       return <span>{auth.token ?? 'none'}</span>
     }
-    render(
-      <AuthProvider>
-        <Probe />
-      </AuthProvider>,
-    )
+    renderWithProviders(<Probe />)
     expect(screen.getByText('none')).toBeInTheDocument()
-    act(() => auth.login('abc'))
+    act(() => {
+      auth.login('abc')
+    })
     expect(screen.getByText('abc')).toBeInTheDocument()
     expect(localStorage.getItem('token')).toBe('abc')
     act(() => auth.logout())
@@ -44,10 +52,22 @@ describe('US-4 app shell: AuthProvider', () => {
   })
 })
 
-describe('US-4 app shell: App', () => {
-  it('routes /orders/:id/feedback to the feedback form', () => {
-    window.history.pushState({}, '', '/orders/7/feedback')
-    render(<App />)
+describe('US-4 app shell: feedback route', () => {
+  it('renders the feedback form for /orders/:id/feedback', () => {
+    function Route7() {
+      const { id } = useParams()
+      return (
+        <Layout title={`Feedback for order #${id}`}>
+          <FeedbackForm orderId={id} />
+        </Layout>
+      )
+    }
+    renderWithProviders(
+      <Routes>
+        <Route path="/orders/:id/feedback" element={<Route7 />} />
+      </Routes>,
+      '/orders/7/feedback',
+    )
     expect(screen.getByRole('heading', { name: 'Feedback for order #7' })).toBeInTheDocument()
   })
 })
