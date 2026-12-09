@@ -6,7 +6,7 @@
 2. [x] Backend assessments feature: `GET /api/courses/{id}/quiz` (enrolled learner, options WITHOUT `is_correct`/correct answer), `POST /api/courses/{id}/attempts` (grades server-side, 201 `{id,score,passed,pass_mark,certificate_id,created_at}`, retakes allowed, `certificate_id` null until US-7), `GET /api/courses/{id}/attempts/summary` (`best_score`, `latest_score`, `attempt_count`, `passed`); register router in `main.py` (add `app.assessments.router` to `ROUTER_MODULES`)
 3. [x] Backend tests, tagged to each acceptance criterion
 4. [x] Frontend foundation (shared, only if missing): `package.json` (vitest), Vite/Tailwind config, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `api/client.js`, `api/endpoints.js` (quiz, submit, summary), the `components/ui` pieces used (Button, Card, Badge, Spinner, EmptyState, ErrorState)
-5. [ ] Frontend `Quiz.jsx` page: questions with radio options, submit, result card (score, pass/fail, retake button), best and latest score display; designed loading/empty/error states; frontend tests
+5. [x] Frontend `Quiz.jsx` page: questions with radio options, submit, result card (score, pass/fail, retake button), best and latest score display; designed loading/empty/error states; frontend tests
 6. [ ] README `## Setup` / `## Run` / `## Test` kept complete
 
 ## Tests
