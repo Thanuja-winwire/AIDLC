@@ -2,7 +2,7 @@
 **Goal**: Enrollment records per learner and course, with enroll, unenroll and a My courses list · **Already in place**: nothing yet (empty code tree; foundation is created here at the code-map paths)
 
 ## Steps
-1. [ ] Backend foundation (shared, only if missing): `requirements.txt`, `core/` (config, database, security, deps, errors), `main.py`, `models.py` with the `enrollments` table (plus users and courses tables it links to)
+1. [x] Backend foundation (shared, only if missing): `requirements.txt`, `core/` (config, database, security, deps, errors), `main.py`, `models.py` with the `enrollments` table (plus users and courses tables it links to)
 2. [ ] Backend enrollment feature: `POST /api/enrollments` (201, 409 on duplicate, 404 on unknown or unpublished course), `DELETE /api/enrollments/{course_id}` (204, 404 if not enrolled), `GET /api/enrollments/me` (list of the learner's courses), learner-only; register router in `main.py`
 3. [ ] Backend tests for enroll, duplicate, unenroll, list and access rules
 4. [ ] Frontend foundation (shared, only if missing): `package.json` (vitest), Vite/Tailwind config, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `api/client.js`, `api/endpoints.js`, auth state, `components/ui` pieces this story uses (Button, Card, Badge, Spinner, EmptyState, ErrorState, ConfirmDialog), `Layout.jsx`
