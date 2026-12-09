@@ -5,6 +5,7 @@ import Layout from "./components/Layout.jsx";
 import AdminCourses from "./pages/admin/AdminCourses.jsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 import AdminUsers from "./pages/admin/AdminUsers.jsx";
+import Certificates from "./pages/learner/Certificates";
 
 function AreaPlaceholder({ title }) {
   return (
@@ -33,6 +34,22 @@ export default function App() {
           </RequireRole>
         }
       >
+        <Route
+          path="/learner/certificates"
+          element={
+            <RequireRole roles={["learner"]}>
+              <Certificates />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/certificates"
+          element={
+            <RequireRole roles={["learner"]}>
+              <Certificates />
+            </RequireRole>
+          }
+        />
         <Route
           path="/learner/*"
           element={
