@@ -3,6 +3,7 @@ import { useAuth } from "./auth/AuthContext.jsx";
 import RequireRole, { HOME_BY_ROLE } from "./auth/RequireRole.jsx";
 import Layout from "./components/Layout.jsx";
 import Roster from "./pages/instructor/Roster.jsx";
+import Certificates from "./pages/learner/Certificates";
 
 function AreaPlaceholder({ title }) {
   return (
@@ -31,6 +32,22 @@ export default function App() {
           </RequireRole>
         }
       >
+        <Route
+          path="/learner/certificates"
+          element={
+            <RequireRole roles={["learner"]}>
+              <Certificates />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/certificates"
+          element={
+            <RequireRole roles={["learner"]}>
+              <Certificates />
+            </RequireRole>
+          }
+        />
         <Route
           path="/learner/*"
           element={
