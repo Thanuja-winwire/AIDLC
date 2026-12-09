@@ -1,15 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import (
-    JSON,
-    Boolean,
-    DateTime,
-    ForeignKey,
-    Integer,
-    String,
-    Text,
-    UniqueConstraint,
-)
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -89,6 +80,8 @@ class Question(Base):
 
 
 class Enrollment(Base):
+    """A learner's enrolment in a course."""
+
     __tablename__ = "enrollments"
     __table_args__ = (UniqueConstraint("user_id", "course_id", name="uq_enrollment_user_course"),)
 
@@ -102,10 +95,10 @@ class Enrollment(Base):
 
 
 class LessonProgress(Base):
+    """A lesson an enrolled learner has completed."""
+
     __tablename__ = "lesson_progress"
-    __table_args__ = (
-        UniqueConstraint("enrollment_id", "lesson_id", name="uq_progress_enrollment_lesson"),
-    )
+    __table_args__ = (UniqueConstraint("enrollment_id", "lesson_id", name="uq_progress_enrollment_lesson"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"), index=True)
@@ -114,20 +107,27 @@ class LessonProgress(Base):
 
 
 class Attempt(Base):
+    """One submitted attempt at a course assessment (retakes create new rows)."""
+
     __tablename__ = "attempts"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"), index=True)
-    assessment_id: Mapped[int | None] = mapped_column(
-        ForeignKey("assessments.id"), nullable=True, index=True
+    enrollment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("enrollments.id"), index=True, nullable=True
     )
-    score: Mapped[int] = mapped_column(Integer, default=0)  # percent
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True, nullable=True)
+    course_id: Mapped[int | None] = mapped_column(ForeignKey("courses.id"), index=True, nullable=True)
+    assessment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("assessments.id"), index=True, nullable=True
+    )
+    score: Mapped[int] = mapped_column(Integer)  # percent, 0-100
     passed: Mapped[bool] = mapped_column(Boolean, default=False)
-    answers_json: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class Certificate(Base):
+    """Certificate issued when an enrolment is complete."""
+
     __tablename__ = "certificates"
 
     id: Mapped[int] = mapped_column(primary_key=True)
