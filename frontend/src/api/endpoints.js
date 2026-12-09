@@ -1,38 +1,16 @@
-import { api, request } from "./client.js";
+import { request, requestBlob } from "./client.js";
 
-// ASSUMPTION (confirmed by user): api.get(path) / api.post(path, body?) return parsed JSON.
+// Assessments (US-6).
+export const getQuiz = (courseId) => request(`/courses/${courseId}/quiz`);
 
-// Auth
-export const getMe = () => api.get("/auth/me");
+// answers: { "<question_id>": <option_id> }
+export const submitAttempt = (courseId, answers) =>
+  request(`/courses/${courseId}/attempts`, { method: "POST", body: { answers } });
 
-// Enrollment & learning (US-5)
-export const getMyCourses = () => api.get("/enrollments/me");
-export const getLearnCourse = (courseId) => api.get(`/learn/courses/${courseId}`);
-export const completeLesson = (lessonId) => api.post(`/lessons/${lessonId}/complete`);
+export const getAttemptSummary = (courseId) => request(`/courses/${courseId}/attempts/summary`);
 
-// Assessments (US-9)
-export const getAssessment = (courseId) => request(`/instructor/courses/${courseId}/assessment`);
+// Certificates (US-7).
+export const getMyCertificates = () => request("/certificates/me");
 
-export const saveAssessment = (courseId, payload) =>
-  request(`/instructor/courses/${courseId}/assessment`, { method: "PUT", body: payload });
-
-// Instructor course authoring (US-8)
-export const instructorApi = {
-  listCourses: () => request("/instructor/courses"),
-  createCourse: (payload) => request("/instructor/courses", { method: "POST", body: payload }),
-  getCourse: (id) => request(`/instructor/courses/${id}`),
-  updateCourse: (id, payload) =>
-    request(`/instructor/courses/${id}`, { method: "PUT", body: payload }),
-  deleteCourse: (id) => request(`/instructor/courses/${id}`, { method: "DELETE" }),
-  publishCourse: (id) => request(`/instructor/courses/${id}/publish`, { method: "POST" }),
-  addLesson: (courseId, payload) =>
-    request(`/instructor/courses/${courseId}/lessons`, { method: "POST", body: payload }),
-  updateLesson: (id, payload) =>
-    request(`/instructor/lessons/${id}`, { method: "PUT", body: payload }),
-  deleteLesson: (id) => request(`/instructor/lessons/${id}`, { method: "DELETE" }),
-  reorderLessons: (courseId, lessonIds) =>
-    request(`/instructor/courses/${courseId}/lessons/order`, {
-      method: "PUT",
-      body: { lesson_ids: lessonIds },
-    }),
-};
+export const downloadCertificatePdf = (certificateId) =>
+  requestBlob(`/certificates/${certificateId}/pdf`);

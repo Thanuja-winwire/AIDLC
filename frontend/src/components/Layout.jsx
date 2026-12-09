@@ -1,43 +1,58 @@
+import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext.jsx";
-import Button from "./Button.jsx";
 
-const ROLE_STYLES = {
-  learner: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  instructor: "bg-sky-50 text-sky-700 ring-sky-200",
-  admin: "bg-amber-50 text-amber-700 ring-amber-200",
+export const NAV_BY_ROLE = {
+  learner: [{ to: "/learner", label: "My learning" }],
+  instructor: [{ to: "/instructor", label: "My courses" }],
+  admin: [{ to: "/admin", label: "Administration" }],
 };
 
-export default function Layout({ children }) {
-  const { user, logout } = useAuth();
+const linkClass = ({ isActive }) =>
+  `rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+    isActive
+      ? "bg-indigo-50 text-indigo-700"
+      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+  }`;
+
+export default function Layout() {
+  const { role, signOut } = useAuth();
+  const links = NAV_BY_ROLE[role] ?? [];
+
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-              M
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="border-b border-slate-200 bg-white shadow-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+          <div className="flex items-center gap-6">
+            <span className="text-lg font-semibold tracking-tight text-indigo-700">
+              Meridian
             </span>
-            <span className="text-base font-semibold tracking-tight">Meridian</span>
+            <nav aria-label="Main" className="flex gap-1">
+              {links.map((l) => (
+                <NavLink key={l.to} to={l.to} className={linkClass}>
+                  {l.label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
-          {user && (
-            <div className="flex items-center gap-3">
-              <p className="hidden text-sm font-medium sm:block" data-testid="user-name">
-                {user.full_name}
-              </p>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${ROLE_STYLES[user.role] || ""}`}
-                data-testid="user-role"
-              >
-                {user.role}
+          <div className="flex items-center gap-3">
+            {role && (
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium capitalize text-slate-600">
+                {role}
               </span>
-              <Button variant="secondary" className="!py-1.5" onClick={logout} data-testid="sign-out">
-                Sign out
-              </Button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={signOut}
+              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
+      <main className="mx-auto max-w-5xl px-6 py-8">
+        <Outlet />
+      </main>
     </div>
   );
 }

@@ -1,52 +1,56 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, clearToken, getToken, setToken } from "../api/client.js";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { clearToken, getToken, setToken } from "../api/client.js";
 
 const AuthContext = createContext(null);
 
+export const ROLES = ["learner", "instructor", "admin"];
+
+/** Read the payload of a JWT without verifying it (the server verifies). */
+export function parseToken(token) {
+  if (!token) return null;
+  try {
+    const part = token.split(".")[1];
+    const json = atob(part.replace(/-/g, "+").replace(/_/g, "/"));
+    const payload = JSON.parse(json);
+    if (payload.exp && payload.exp * 1000 < Date.now()) return null;
+    if (!ROLES.includes(payload.role)) return null;
+    return { id: payload.sub, role: payload.role };
+  } catch {
+    return null;
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(() => Boolean(getToken()));
+  const [token, setTokenState] = useState(() => getToken());
+  const user = useMemo(() => parseToken(token), [token]);
 
-  // Restore the session from a stored token.
-  useEffect(() => {
-    if (!getToken()) return;
-    let cancelled = false;
-    api
-      .me()
-      .then((u) => !cancelled && setUser(u))
-      .catch(() => {
-        clearToken();
-        if (!cancelled) setUser(null);
-      })
-      .finally(() => !cancelled && setLoading(false));
-    return () => {
-      cancelled = true;
-    };
+  const signIn = useCallback((newToken) => {
+    setToken(newToken);
+    setTokenState(newToken);
   }, []);
 
-  const login = useCallback(async (email, password) => {
-    const res = await api.login({ email, password });
-    setToken(res.access_token);
-    setUser(res.user);
-    return res.user;
-  }, []);
-
-  const register = useCallback((payload) => api.register(payload), []);
-
-  const logout = useCallback(() => {
+  const signOut = useCallback(() => {
     clearToken();
-    setUser(null);
+    setTokenState(null);
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, login, register, logout }),
-    [user, loading, login, register, logout]
+    () => ({
+      user,
+      role: user?.role ?? null,
+      isAuthenticated: Boolean(token),
+      signIn,
+      signOut,
+      login: signIn,
+      logout: signOut,
+    }),
+    [user, token, signIn, signOut]
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within an AuthProvider");
+  if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 }
