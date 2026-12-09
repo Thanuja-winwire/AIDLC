@@ -16,7 +16,7 @@ def test_us5_ac1_complete_lesson_updates_percent(client, db_session, make_user, 
     assert view.status_code == 200
     body = view.json()
     assert body["percent_complete"] == 0
-    assert [l["completed"] for l in body["lessons"]] == [False, False, False]
+    assert [lesson["completed"] for lesson in body["lessons"]] == [False, False, False]
 
     r = client.post(f"/api/lessons/{body['lessons'][0]['id']}/complete", headers=h)
     assert r.status_code == 200
