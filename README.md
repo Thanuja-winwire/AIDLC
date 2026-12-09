@@ -41,6 +41,18 @@ cd frontend
 npm run dev
 ```
 
+## Admin console
+
+Sign in as a user with the `admin` role to reach the admin console:
+
+| Page | Route | What you can do |
+|---|---|---|
+| Dashboard | `/admin` | View platform totals: users, courses, enrollments, certificates |
+| Users | `/admin/users` | Search, create, edit, change role, deactivate users (you cannot deactivate yourself) |
+| Courses | `/admin/courses` | List, edit, unpublish and delete courses |
+
+The API lives under `/api/admin/*` (`totals`, `users`, `courses`) and returns 401 for anonymous callers and 403 for learners and instructors.
+
 ## Test
 
 Backend:
