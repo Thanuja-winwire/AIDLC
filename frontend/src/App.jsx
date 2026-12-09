@@ -1,40 +1,71 @@
-import { Link, Route, Routes } from "react-router-dom";
-import { GraduationCap } from "lucide-react";
-
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext.jsx";
+import RequireRole, { HOME_BY_ROLE } from "./auth/RequireRole.jsx";
+import Layout from "./components/Layout.jsx";
 import Quiz from "./pages/learner/Quiz.jsx";
-import EmptyState from "./components/ui/EmptyState.jsx";
 
-function Layout({ children }) {
+function AreaPlaceholder({ title }) {
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center gap-2 px-6 py-4">
-          <GraduationCap className="h-6 w-6 text-brand-600" aria-hidden="true" />
-          <Link to="/" className="text-lg font-semibold tracking-tight">
-            Learning Management System
-          </Link>
-        </div>
-      </header>
-      <main className="mx-auto max-w-4xl px-6 py-10">{children}</main>
-    </div>
+    <section className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
+      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <p className="mt-2 text-sm text-slate-500">
+        Nothing here yet. Features for this area arrive with their own stories.
+      </p>
+    </section>
   );
+}
+
+function Home() {
+  const { role } = useAuth();
+  return <Navigate to={role ? HOME_BY_ROLE[role] : "/login"} replace />;
 }
 
 export default function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="/courses/:courseId/quiz" element={<Quiz />} />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route
+        element={
+          <RequireRole roles={["learner", "instructor", "admin"]}>
+            <Layout />
+          </RequireRole>
+        }
+      >
         <Route
-          path="*"
+          path="/courses/:courseId/quiz"
           element={
-            <EmptyState
-              title="Nothing here yet"
-              message="Open a course quiz at /courses/<course id>/quiz."
-            />
+            <RequireRole roles={["learner"]}>
+              <Quiz />
+            </RequireRole>
           }
         />
-      </Routes>
-    </Layout>
+        <Route
+          path="/learner/*"
+          element={
+            <RequireRole roles={["learner"]}>
+              <AreaPlaceholder title="Learner area" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/instructor/*"
+          element={
+            <RequireRole roles={["instructor"]}>
+              <AreaPlaceholder title="Instructor area" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/*"
+          element={
+            <RequireRole roles={["admin"]}>
+              <AreaPlaceholder title="Admin area" />
+            </RequireRole>
+          }
+        />
+      </Route>
+      <Route path="/login" element={<AreaPlaceholder title="Sign in" />} />
+      <Route path="*" element={<Home />} />
+    </Routes>
   );
 }
