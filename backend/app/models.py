@@ -131,10 +131,13 @@ class Certificate(Base):
     __tablename__ = "certificates"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    certificate_code: Mapped[str] = mapped_column(String(40), unique=True, index=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    # Nullable so a certificate survives the deletion of its enrollment/course.
+    enrollment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("enrollments.id", ondelete="SET NULL"), unique=True, nullable=True
+    )
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
     course_id: Mapped[int | None] = mapped_column(ForeignKey("courses.id"), nullable=True)
-    enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"), unique=True)
-    learner_name: Mapped[str] = mapped_column(String(120))
-    course_title: Mapped[str] = mapped_column(String(200))
+    learner_name: Mapped[str] = mapped_column(String(120), default="")
+    course_title: Mapped[str] = mapped_column(String(200), default="")
+    certificate_code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

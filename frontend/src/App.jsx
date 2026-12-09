@@ -7,6 +7,9 @@ import { useAuth } from "./auth/AuthContext.jsx";
 import RequireRole, { HOME_BY_ROLE } from "./auth/RequireRole.jsx";
 import Button from "./components/ui/Button.jsx";
 import EmptyState from "./components/ui/EmptyState.jsx";
+import AdminCourses from "./pages/admin/AdminCourses.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
 import Roster from "./pages/instructor/Roster.jsx";
 import Certificates from "./pages/learner/Certificates.jsx";
 import Quiz from "./pages/learner/Quiz.jsx";
@@ -148,6 +151,14 @@ export default function App() {
         }
       />
       <Route
+        path="/certificates"
+        element={
+          <Guarded roles={["learner"]}>
+            <Certificates />
+          </Guarded>
+        }
+      />
+      <Route
         path="/courses/:courseId/quiz"
         element={
           <Guarded roles={["learner"]}>
@@ -175,7 +186,23 @@ export default function App() {
         path="/admin"
         element={
           <Guarded roles={["admin"]}>
-            <Area title="Admin area" />
+            <AdminDashboard />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/admin/users"
+        element={
+          <Guarded roles={["admin"]}>
+            <AdminUsers />
+          </Guarded>
+        }
+      />
+      <Route
+        path="/admin/courses"
+        element={
+          <Guarded roles={["admin"]}>
+            <AdminCourses />
           </Guarded>
         }
       />
