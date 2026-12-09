@@ -104,8 +104,28 @@
     "code/frontend/src/pages/RegisterPage.jsx",
     "code/frontend/src/pages/UsersPage.jsx"
   ],
-  "history": [],
+  "history": [
+    {
+      "also_resolved": [],
+      "executed_at": "2026-12-08T13:00:59+0000",
+      "fixed": [],
+      "new": [],
+      "round": 1,
+      "still_open": [
+        "SQ-b1ae5cff",
+        "SQ-ab1860a6",
+        "SQ-b925779b",
+        "SQ-a1d8f248",
+        "SQ-d31b888e",
+        "SQ-6cdf92ec",
+        "SQ-7cb00467",
+        "SQ-298b8516"
+      ]
+    }
+  ],
   "requirement_version": 1,
+  "results_scan": "2026-12-08T13:00:59+0000",
+  "results_section": "## SonarQube fix results\n\nRound 1 of AI-DLC's SonarQube fixes, checked by the scan of 2026-12-08T13:00:59+0000. Written by AI-DLC from the scans before and after the fixes.\n\n| Result | Issues |\n|---|---|\n| Fixed | 0 |\n| Still open | 8 |\n| New since the fixes | 0 |\n\n### Still open\n\n| File | Line | Severity | Rule | Message | Next |\n|---|---|---|---|---|---|\n| `frontend/src/components/FeedbackForm.jsx` | 40 | MEDIUM | `javascript:S6852` | Elements with the 'radiogroup' interactive role must be focusable. | can be tried again |\n| `frontend/src/hooks/useOrders.js` | 22 | MEDIUM | `javascript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. | can be tried again |\n| `frontend/src/hooks/useServices.js` | 22 | MEDIUM | `javascript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. | can be tried again |\n| `frontend/src/pages/FeedbackPage.jsx` | 120 | MEDIUM | `javascript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. | can be tried again |\n| `frontend/src/pages/NewOrderPage.jsx` | 133 | MEDIUM | `javascript:S6853` | A form label must have accessible text. | can be tried again |\n| `frontend/src/pages/RegisterPage.jsx` | 7 | MEDIUM | `javascript:S8786` | Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. | can be tried again |\n| `frontend/src/pages/UsersPage.jsx` | 14 | MEDIUM | `javascript:S8786` | Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. | can be tried again |\n| `frontend/src/pages/UsersPage.jsx` | 27 | MEDIUM | `javascript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. | can be tried again |\n",
   "round": 1,
   "scope": "all",
   "selected": [
@@ -119,5 +139,5 @@
     "SQ-298b8516"
   ],
   "started_at": "2026-12-08T12:54:18.458290+00:00",
-  "status": "awaiting_review"
+  "status": "done"
 }
