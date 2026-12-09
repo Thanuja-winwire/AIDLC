@@ -3,7 +3,7 @@
 
 ## Steps
 1. [x] Backend foundation (shared, unlinked): `requirements.txt`, `app/__init__.py`, `core/` (config, database, security with bcrypt + JWT, deps `get_current_user`/`require_role`, errors → `{detail}`), `models.py` (all code-map tables), `main.py` (CORS, `/api` prefix, error handlers, create tables), `tests/conftest.py`
-2. [ ] Auth API: `POST /api/auth/register` (201, 409 duplicate email, 422 invalid input), `POST /api/auth/login` (token + user; 401 wrong credentials or deactivated account), `GET /api/auth/me`; bcrypt-hashed passwords
+2. [x] Auth API: `POST /api/auth/register` (201, 409 duplicate email, 422 invalid input), `POST /api/auth/login` (token + user; 401 wrong credentials or deactivated account), `GET /api/auth/me`; bcrypt-hashed passwords
 3. [ ] Frontend (register and sign-in slice): Vite/Tailwind foundation, API client (`meridian_token`, error parsing), `AuthContext`, `RequireRole`, ui components (Button, Input, Card, Spinner, ErrorState), minimal `Layout` (name, role, sign out), `Login.jsx`, `Register.jsx`, `App.jsx` routes (`/login`, `/register`, signed-in landing at `/`), styled to the enterprise baseline with loading, error and focus states and `data-testid`s
 4. [ ] Tests and docs: backend tests tagged US1-AC1–3, frontend vitest tests for Login/Register/AuthContext/client, root `README.md` (`## Setup`, `## Run`, `## Test`), `.gitignore`, backend/frontend READMEs
 
