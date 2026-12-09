@@ -1,4 +1,32 @@
+import pytest
+from fastapi import APIRouter, FastAPI
+from fastapi.testclient import TestClient
+
+from app.core.database import get_db
+from app.core.errors import register_error_handlers
+from app.instructor import router as instructor_router_module
+from app.instructor import schemas as instructor_schemas  # noqa: F401
+from app.instructor import service as instructor_service  # noqa: F401
+
 BASE = "/api/instructor"
+
+
+@pytest.fixture()
+def client(db_session):
+    """App that mounts the instructor router itself, so these tests load
+    router.py, schemas.py and service.py whether or not main.py includes it."""
+    app = FastAPI()
+    register_error_handlers(app)
+    api = APIRouter(prefix="/api")
+    api.include_router(instructor_router_module.router)
+    app.include_router(api)
+
+    def _override():
+        yield db_session
+
+    app.dependency_overrides[get_db] = _override
+    with TestClient(app) as c:
+        yield c
 
 
 def _create(client, headers, title="Python 101", description="Basics"):
