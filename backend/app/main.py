@@ -2,6 +2,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401  (registers tables on Base)
+from app.assessments.router import router as assessments_router
 from app.auth.router import router as auth_router
 from app.core.config import settings
 from app.core.database import Base, engine
@@ -29,6 +30,7 @@ def create_app() -> FastAPI:
     # Each story registers its feature router here.
     api.include_router(auth_router)
     api.include_router(enrollment_router)
+    api.include_router(assessments_router)
     app.include_router(api)
 
     @app.get("/health")
