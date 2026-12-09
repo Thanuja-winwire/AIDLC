@@ -41,7 +41,13 @@ cd backend && uvicorn app.main:app --reload --port 8000
 cd frontend && npm run dev
 ```
 
-API at http://localhost:8000/api (health check: http://localhost:8000/api/health, docs: http://localhost:8000/docs).
+Frontend (Vite dev server, proxies `/api` to the backend):
+```
+cd frontend
+npm run dev
+```
+
+Learner pages: `/my-courses` (dashboard with progress) and `/learn/:courseId` (read lessons, mark complete).
 
 Open http://localhost:5173, register an account (learner, instructor or admin), then sign in.
 
