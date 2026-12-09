@@ -2,7 +2,7 @@
 **Goal**: Learners take a multiple-choice quiz, get an automatic score and pass/fail against the pass mark (default 70%), can retake, and see best and latest scores · **Already in place**: backend foundation, `Assessment`/`Question` models and the courses feature on the main. No `frontend/` yet; US-1 (login) is not merged, so tests mint tokens directly.
 
 ## Steps
-1. [ ] Models (shared, edit `models.py`): add `Attempt` (code-map columns) and `Enrollment` only if missing (US-4 owns the feature; the table is needed to link attempts)
+1. [x] Models (shared, edit `models.py`): add `Attempt` (code-map columns) and `Enrollment` only if missing (US-4 owns the feature; the table is needed to link attempts)
 2. [ ] Backend assessments feature: `GET /api/courses/{id}/quiz` (enrolled learner, options WITHOUT `is_correct`/correct answer), `POST /api/courses/{id}/attempts` (grades server-side, 201 `{id,score,passed,pass_mark,certificate_id,created_at}`, retakes allowed, `certificate_id` null until US-7), `GET /api/courses/{id}/attempts/summary` (`best_score`, `latest_score`, `attempt_count`, `passed`); register router in `main.py` (add `app.assessments.router` to `ROUTER_MODULES`)
 3. [ ] Backend tests, tagged to each acceptance criterion
 4. [ ] Frontend foundation (shared, only if missing): `package.json` (vitest), Vite/Tailwind config, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `api/client.js`, `api/endpoints.js` (quiz, submit, summary), the `components/ui` pieces used (Button, Card, Badge, Spinner, EmptyState, ErrorState)
