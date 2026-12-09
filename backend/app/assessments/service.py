@@ -11,6 +11,9 @@ def _owned_course(db: Session, user: User, course_id: int) -> Course:
         raise not_found("Course not found")
     if course.instructor_id != user.id:
         raise forbidden("You can only manage assessments for your own courses")
+    # The session identity map may hold a stale (cached) `assessment` value, e.g. None
+    # from before an assessment was created through a separate insert. Reload it.
+    db.expire(course, ["assessment"])
     return course
 
 
@@ -41,4 +44,6 @@ def save_assessment(db: Session, user: User, course_id: int, data: AssessmentIn)
     ]
     db.commit()
     db.refresh(assessment)
+    # Make sure the course's cached relationship reflects the new row.
+    db.expire(course, ["assessment"])
     return assessment
