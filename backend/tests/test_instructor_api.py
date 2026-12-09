@@ -109,7 +109,7 @@ def test_US8_AC2_add_edit_delete_lessons(client, make_user, auth):
 
     assert client.delete(f"{BASE}/lessons/{a['id']}", headers=h).status_code == 204
     detail = client.get(f"{BASE}/courses/{cid}", headers=h).json()
-    assert [(l["id"], l["position"]) for l in detail["lessons"]] == [(b["id"], 0)]
+    assert [(item["id"], item["position"]) for item in detail["lessons"]] == [(b["id"], 0)]
 
 
 def test_US8_AC2_reorder_lessons(client, make_user, auth):
@@ -120,7 +120,7 @@ def test_US8_AC2_reorder_lessons(client, make_user, auth):
     r = client.put(f"{BASE}/courses/{cid}/lessons/order", json={"lesson_ids": new_order},
                    headers=h)
     assert r.status_code == 200
-    assert [l["id"] for l in r.json()["lessons"]] == new_order
+    assert [item["id"] for item in r.json()["lessons"]] == new_order
 
     # incomplete list is rejected
     r = client.put(f"{BASE}/courses/{cid}/lessons/order", json={"lesson_ids": ids[:2]},

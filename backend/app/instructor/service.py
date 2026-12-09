@@ -132,7 +132,7 @@ def delete_lesson(db: Session, user: User, lesson_id: int) -> None:
 
 def reorder_lessons(db: Session, user: User, course_id: int, lesson_ids: list[int]) -> dict:
     course = _own_course(db, user, course_id)
-    current = {l.id: l for l in course.lessons}
+    current = {lesson.id: lesson for lesson in course.lessons}
     if len(lesson_ids) != len(current) or set(lesson_ids) != set(current):
         raise AppError(422, "lesson_ids must list every lesson of the course exactly once")
     for i, lid in enumerate(lesson_ids):
