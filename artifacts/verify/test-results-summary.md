@@ -1,13 +1,15 @@
-# Test Results Summary — `ba-front-merge`
+# Test Results Summary — `ba-front-merge` (re-run after SonarQube fix round 1)
 
-Run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48062336966 — succeeded.
+**Result: PASSED** — 251 tests, 251 passed, 0 failed, 0 skipped.
 
-| Suite | Tests | Passed | Failed | Skipped |
-|---|---|---|---|---|
-| Backend (pytest) | 103 | 103 | 0 | 0 |
-| Frontend (vitest) | 148 | 148 | 0 | 0 |
-| **Total** | **251** | **251** | **0** | **0** |
+| Suite | Tests | Passed | Failed | Skipped | Run time |
+|---|---|---|---|---|---|
+| Backend (pytest) | 103 | 103 | 0 | 0 | 3.2 s |
+| Frontend (vitest) | 148 | 148 | 0 | 0 | 15.2 s |
 
-Backend tests cover US-1 to US-10, plus `test_merge_compat`. Frontend tests cover the shell, auth, orders, feedback, dashboard, services, users, tasks, payments, assignments and the staff order management screens.
+Read from `results/backend.xml` (run 2026-12-08T12:59Z) and `results/frontend.xml` (2026-12-08T13:00Z). The counts match the earlier run, so the 8 SonarQube fixes in the 7 frontend files did not break any test.
 
-Machine-readable results: `artifacts/verify/results/backend.xml` and `frontend.xml`.
+Notes:
+- Frontend output has React Router future-flag warnings and some `act(...)` warnings (`AuthProvider` in `ManageOrderDetail.test.jsx`, `OrdersPage` in `Us9Shell.test.jsx`). None fails a test.
+- Files in `results/` named `aidlc-*` and `aidlc-test-*` are stale, from the earlier two-folder run.
+- Performance tests were not run.
