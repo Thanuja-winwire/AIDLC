@@ -2,6 +2,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import RequireRole, { HOME_BY_ROLE } from "./auth/RequireRole.jsx";
 import Layout from "./components/Layout.jsx";
+import AdminCourses from "./pages/admin/AdminCourses.jsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
+import AdminUsers from "./pages/admin/AdminUsers.jsx";
 import Roster from "./pages/instructor/Roster.jsx";
 import Certificates from "./pages/learner/Certificates";
 
@@ -73,10 +76,26 @@ export default function App() {
           }
         />
         <Route
-          path="/admin/*"
+          path="/admin"
           element={
             <RequireRole roles={["admin"]}>
-              <AreaPlaceholder title="Admin area" />
+              <AdminDashboard />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <RequireRole roles={["admin"]}>
+              <AdminUsers />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/courses"
+          element={
+            <RequireRole roles={["admin"]}>
+              <AdminCourses />
             </RequireRole>
           }
         />
