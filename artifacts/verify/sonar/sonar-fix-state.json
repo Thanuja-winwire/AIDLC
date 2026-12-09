@@ -21,14 +21,27 @@
   "files": [
     "code/frontend/src/pages/admin/AdminCourses.jsx"
   ],
-  "history": [],
+  "history": [
+    {
+      "also_resolved": [],
+      "executed_at": "2026-12-09T09:52:41+0000",
+      "fixed": [],
+      "new": [],
+      "round": 1,
+      "still_open": [
+        "SQ-bcf4a6b6"
+      ]
+    }
+  ],
   "recheck_posted": 1,
   "requirement_version": 1,
+  "results_scan": "2026-12-09T09:52:41+0000",
+  "results_section": "## SonarQube fix results\n\nRound 1 of AI-DLC's SonarQube fixes, checked by the scan of 2026-12-09T09:52:41+0000. Written by AI-DLC from the scans before and after the fixes.\n\n| Result | Issues |\n|---|---|\n| Fixed | 0 |\n| Still open | 1 |\n| New since the fixes | 0 |\n\n### Still open\n\n| File | Line | Severity | Rule | Message | Next |\n|---|---|---|---|---|---|\n| `frontend/src/pages/admin/AdminCourses.jsx` | 91 | MEDIUM | `javascript:S9383` | Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. | can be tried again |\n",
   "round": 1,
   "scope": "all",
   "selected": [
     "SQ-bcf4a6b6"
   ],
   "started_at": "2026-12-09T09:48:05.376857+00:00",
-  "status": "awaiting_review"
+  "status": "done"
 }
