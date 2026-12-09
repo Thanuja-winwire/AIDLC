@@ -118,6 +118,9 @@ class Attempt(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"), index=True)
+    assessment_id: Mapped[int | None] = mapped_column(
+        ForeignKey("assessments.id"), nullable=True, index=True
+    )
     score: Mapped[int] = mapped_column(Integer, default=0)  # percent
     passed: Mapped[bool] = mapped_column(Boolean, default=False)
     answers_json: Mapped[str] = mapped_column(Text, default="{}")
@@ -133,19 +136,8 @@ class Certificate(Base):
         ForeignKey("enrollments.id", ondelete="SET NULL"), unique=True, nullable=True
     )
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    course_id: Mapped[int | None] = mapped_column(ForeignKey("courses.id"), nullable=True)
     learner_name: Mapped[str] = mapped_column(String(120), default="")
     course_title: Mapped[str] = mapped_column(String(200), default="")
     certificate_code: Mapped[str] = mapped_column(String(64), unique=True)
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    __table_args__ = (UniqueConstraint("user_id", "course_id", name="uq_enrollment"),)
-    user: Mapped[User] = relationship()
-    course: Mapped[Course] = relationship()
-    __table_args__ = (UniqueConstraint("enrollment_id", "lesson_id", name="uq_lesson_progress"),)
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
-    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"))
-    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
-    certificate_code: Mapped[str] = mapped_column(String(40), unique=True, index=True)
-    course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"))
-        ForeignKey("enrollments.id"), nullable=True, unique=True
-    learner_name: Mapped[str] = mapped_column(String(120))
-    course_title: Mapped[str] = mapped_column(String(200))
