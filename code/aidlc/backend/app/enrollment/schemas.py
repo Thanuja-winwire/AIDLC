@@ -1,0 +1,23 @@
+from datetime import datetime
+
+from pydantic import BaseModel
+
+
+class EnrollRequest(BaseModel):
+    course_id: int
+
+
+class EnrollmentOut(BaseModel):
+    id: int
+    course_id: int
+    enrolled_at: datetime
+
+
+class MyCourseOut(BaseModel):
+    course_id: int
+    title: str
+    percent_complete: int
+    completed_lessons: int
+    total_lessons: int
+    assessment_status: str
+    certificate_id: int | None
