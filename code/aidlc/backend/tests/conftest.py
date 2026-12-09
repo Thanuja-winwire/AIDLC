@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("DATABASE_URL", "sqlite://")
+os.environ.setdefault("SECRET_KEY", "test-secret")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest  # noqa: E402
@@ -33,6 +34,12 @@ def db_session():
 
 
 @pytest.fixture()
+def db(db_session):
+    """Alias of db_session."""
+    return db_session
+
+
+@pytest.fixture()
 def client(db_session):
     def _override():
         yield db_session
@@ -47,17 +54,19 @@ def client(db_session):
 def make_user(db_session):
     counter = {"n": 0}
 
-    def _make(role="learner", is_active=True):
+    def _make(role="learner", is_active=True, email=None, password="secret123",
+              full_name=None):
         counter["n"] += 1
         user = User(
-            email=f"{role}{counter['n']}@example.com",
-            full_name=f"{role.title()} {counter['n']}",
-            password_hash=hash_password("secret123"),
+            email=email or f"{role}{counter['n']}@example.com",
+            full_name=full_name or f"{role.title()} {counter['n']}",
+            password_hash=hash_password(password),
             role=role,
             is_active=is_active,
         )
         db_session.add(user)
         db_session.commit()
+        db_session.refresh(user)
         return user
 
     return _make
@@ -69,6 +78,12 @@ def auth():
         return {"Authorization": f"Bearer {create_access_token(user.id, user.role)}"}
 
     return _auth
+
+
+@pytest.fixture()
+def auth_header(auth):
+    """Alias of auth."""
+    return auth
 
 
 @pytest.fixture()
