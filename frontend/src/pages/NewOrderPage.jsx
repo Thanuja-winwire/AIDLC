@@ -130,20 +130,24 @@ export default function NewOrderPage() {
               const line = lines.find((l) => l.service_id === svc.id)
               return (
                 <li key={svc.id} className="flex items-center justify-between gap-4 py-3">
-                  <label className="flex flex-1 cursor-pointer items-center gap-3">
+                  <div className="flex flex-1 items-center gap-3">
                     <input
+                      id={`service-${svc.id}`}
                       type="checkbox"
                       checked={Boolean(line)}
                       onChange={() => toggleService(svc)}
                       className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                     />
-                    <span>
-                      <span className="block text-sm font-medium text-slate-900">{svc.name}</span>
-                      <span className="block text-xs text-slate-500">
+                    <label
+                      htmlFor={`service-${svc.id}`}
+                      className="cursor-pointer text-sm font-medium text-slate-900"
+                    >
+                      {svc.name}
+                      <span className="block text-xs font-normal text-slate-500">
                         {money(Number(svc.price))} per {svc.unit_type === 'kg' ? 'kg' : 'item'}
                       </span>
-                    </span>
-                  </label>
+                    </label>
+                  </div>
                   {line && (
                     <input
                       type="number"
