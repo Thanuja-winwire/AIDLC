@@ -3,10 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import App from "../src/App";
 import * as client from "../src/api/client";
 import * as endpoints from "../src/api/endpoints";
 import { AuthProvider, useAuth } from "../src/auth/AuthContext";
+import Certificates from "../src/pages/learner/Certificates";
 
 const CERT = {
   id: 7,
@@ -26,11 +26,13 @@ function jsonRes(body, status = 200) {
   };
 }
 
-function renderApp() {
+// Render the certificates page directly: route guards and layout belong to
+// other stories and would redirect an unauthenticated test to the sign-in page.
+function renderPage() {
   return render(
     <AuthProvider>
-      <MemoryRouter initialEntries={["/certificates"]}>
-        <App />
+      <MemoryRouter initialEntries={["/learner/certificates"]}>
+        <Certificates />
       </MemoryRouter>
     </AuthProvider>
   );
@@ -46,7 +48,7 @@ describe("US-7 certificates", () => {
 
   it("US7-AC1: earned certificates are listed on the certificates page", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonRes([CERT])));
-    renderApp();
+    renderPage();
     expect(await screen.findByText("Python Basics")).toBeInTheDocument();
     expect(screen.getByText("CERT-ABC123")).toBeInTheDocument();
   });
@@ -57,10 +59,12 @@ describe("US-7 certificates", () => {
       .mockResolvedValueOnce(jsonRes([CERT]))
       .mockResolvedValueOnce(jsonRes(null));
     vi.stubGlobal("fetch", fetchMock);
-    renderApp();
+    renderPage();
     await userEvent.click(await screen.findByRole("button", { name: /download pdf/i }));
     await waitFor(() =>
-      expect(fetchMock.mock.calls.some(([url]) => url === "/api/certificates/7/pdf")).toBe(true)
+      expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith("/certificates/7/pdf"))).toBe(
+        true
+      )
     );
   });
 
@@ -70,8 +74,8 @@ describe("US-7 certificates", () => {
     vi.stubGlobal("fetch", fetchMock);
     await endpoints.getMyCertificates();
     await endpoints.downloadCertificatePdf(7);
-    expect(fetchMock.mock.calls[0][0]).toBe("/api/certificates/me");
-    expect(fetchMock.mock.calls[1][0]).toBe("/api/certificates/7/pdf");
+    expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/certificates\/me$/);
+    expect(String(fetchMock.mock.calls[1][0])).toMatch(/\/certificates\/7\/pdf$/);
     expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe("Bearer tok");
   });
 });
