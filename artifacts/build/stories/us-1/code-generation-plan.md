@@ -21,6 +21,8 @@
 | `code/backend/tests/test_auth_api.py` | US-1: Register and sign in |
 | `code/frontend/src/pages/Login.jsx` | US-1: Register and sign in |
 | `code/frontend/src/pages/Register.jsx` | US-1: Register and sign in |
+| `code/frontend/src/auth/RequireRole.jsx` | US-1: Register and sign in |
+| `code/frontend/src/components/Layout.jsx` | US-1: Register and sign in |
 | `code/frontend/tests/auth.test.jsx` | US-1: Register and sign in |
 
 Shared/foundation files (not linked to a story, normal approval): backend `requirements.txt`, `app/__init__.py`, `app/main.py`, `app/models.py`, `app/core/*`, `tests/conftest.py`, `README.md`; frontend `package.json`, `vite.config.js`, `tailwind.config.js`, `postcss.config.js`, `index.html`, `src/main.jsx`, `src/App.jsx`, `src/index.css`, `src/api/*`, `src/auth/*`, `src/components/*`; root `README.md`, `.gitignore`.
