@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="33" failures="0" errors="0" time="5.396">
-    <testsuite name="tests/App.test.jsx" timestamp="2026-12-09T09:42:22.665Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.09038741">
-        <testcase classname="tests/App.test.jsx" name="App &gt; US6-AC1 renders the layout and a fallback for unknown routes" time="0.040855342">
+<testsuites name="vitest tests" tests="33" failures="0" errors="0" time="5.16">
+    <testsuite name="tests/App.test.jsx" timestamp="2026-12-09T09:51:31.435Z" hostname="runnervm5g69j" tests="2" failures="0" errors="0" skipped="0" time="0.073013309">
+        <testcase classname="tests/App.test.jsx" name="App &gt; US6-AC1 renders the layout and a fallback for unknown routes" time="0.039152317">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/App.test.jsx" name="App &gt; US6-AC3 routes /courses/:id/quiz to the quiz page without answer hints" time="0.048035013">
+        <testcase classname="tests/App.test.jsx" name="App &gt; US6-AC3 routes /courses/:id/quiz to the quiz page without answer hints" time="0.032417035">
         </testcase>
     </testsuite>
-    <testsuite name="tests/Quiz.test.jsx" timestamp="2026-12-09T09:42:22.666Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.533280861">
-        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC1 submit shows score and pass/fail, and retake resets the form" time="0.329038144">
+    <testsuite name="tests/Quiz.test.jsx" timestamp="2026-12-09T09:51:31.437Z" hostname="runnervm5g69j" tests="5" failures="0" errors="0" skipped="0" time="0.46015496">
+        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC1 submit shows score and pass/fail, and retake resets the form" time="0.279005367">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC1 shows a failed result below the pass mark" time="0.079975805">
+        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC1 shows a failed result below the pass mark" time="0.069704281">
         </testcase>
-        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC2 shows best and latest score after an attempt" time="0.092865145">
+        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC2 shows best and latest score after an attempt" time="0.078402843">
         </testcase>
-        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC3 shows no correct-answer hints before submit" time="0.017758729">
+        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; US6-AC3 shows no correct-answer hints before submit" time="0.020606302">
         </testcase>
-        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; shows an error state when the quiz cannot be loaded" time="0.011423483">
+        <testcase classname="tests/Quiz.test.jsx" name="Quiz &gt; shows an error state when the quiz cannot be loaded" time="0.010439816">
         </testcase>
     </testsuite>
-    <testsuite name="tests/admin.test.jsx" timestamp="2026-12-09T09:42:22.667Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.744412567">
-        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC1 lists users, searches and deactivates" time="0.317598921">
+    <testsuite name="tests/admin.test.jsx" timestamp="2026-12-09T09:51:31.438Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.785826671">
+        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC1 lists users, searches and deactivates" time="0.376295631">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC1 creates a user" time="0.304991157">
+        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC1 creates a user" time="0.303107684">
         </testcase>
-        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC2 unpublishes and deletes a course after confirming" time="0.102555204">
+        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC2 unpublishes and deletes a course after confirming" time="0.086251364">
             <system-err>
 Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?
 
@@ -55,17 +55,17 @@ Check the render method of `ConfirmDialog`.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC3 shows platform totals" time="0.013932247">
+        <testcase classname="tests/admin.test.jsx" name="admin console (US-11) &gt; US11-AC3 shows platform totals" time="0.018137825">
         </testcase>
     </testsuite>
-    <testsuite name="tests/certificates.test.jsx" timestamp="2026-12-09T09:42:22.668Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.223579621">
-        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; lists earned certificates" time="0.075712731">
+    <testsuite name="tests/certificates.test.jsx" timestamp="2026-12-09T09:51:31.439Z" hostname="runnervm5g69j" tests="4" failures="0" errors="0" skipped="0" time="0.202987093">
+        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; lists earned certificates" time="0.093776993">
         </testcase>
-        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; shows an empty state" time="0.007922368">
+        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; shows an empty state" time="0.007896964">
         </testcase>
-        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; shows an error state" time="0.010866632">
+        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; shows an error state" time="0.008850791">
         </testcase>
-        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; requests the PDF when download is clicked" time="0.127208361">
+        <testcase classname="tests/certificates.test.jsx" name="Certificates page &gt; requests the PDF when download is clicked" time="0.090569403">
             <system-err>
 Error: Not implemented: navigation (except hash changes)
     at module.exports (/home/runner/work/AIDLC/AIDLC/target/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
@@ -78,17 +78,17 @@ Error: Not implemented: navigation (except hash changes)
             </system-err>
         </testcase>
     </testsuite>
-    <testsuite name="tests/rbac.test.jsx" timestamp="2026-12-09T09:42:22.669Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.257806442">
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 learner sees only the learner navigation" time="0.164009165">
+    <testsuite name="tests/rbac.test.jsx" timestamp="2026-12-09T09:51:31.440Z" hostname="runnervm5g69j" tests="6" failures="0" errors="0" skipped="0" time="0.225558818">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 learner sees only the learner navigation" time="0.147545617">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 instructor sees only the instructor navigation" time="0.019900419">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 instructor sees only the instructor navigation" time="0.013067302">
         </testcase>
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 admin sees only the admin navigation" time="0.034189216">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 admin sees only the admin navigation" time="0.027940066">
             <system-err>
 Warning: An update to AdminDashboard inside a test was not wrapped in act(...).
 
@@ -115,35 +115,35 @@ This ensures that you&apos;re testing the behavior the user would see in the bro
 
             </system-err>
         </testcase>
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 RequireRole sends a learner away from the admin area" time="0.015301863">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 RequireRole sends a learner away from the admin area" time="0.013663707">
         </testcase>
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 RequireRole sends an instructor away from the learner area" time="0.009711014">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 RequireRole sends an instructor away from the learner area" time="0.008839645">
         </testcase>
-        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 a signed-out visitor is redirected to sign in" time="0.012717953">
+        <testcase classname="tests/rbac.test.jsx" name="role-based access (US-2) &gt; US2-AC2 a signed-out visitor is redirected to sign in" time="0.012592031">
         </testcase>
     </testsuite>
-    <testsuite name="tests/roster.test.jsx" timestamp="2026-12-09T09:42:22.671Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.202388694">
-        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC1 renders learner, percent, best score and certificate status" time="0.179108859">
+    <testsuite name="tests/roster.test.jsx" timestamp="2026-12-09T09:51:31.441Z" hostname="runnervm5g69j" tests="3" failures="0" errors="0" skipped="0" time="0.160482127">
+        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC1 renders learner, percent, best score and certificate status" time="0.122073281">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC1 shows an empty state when nobody is enrolled" time="0.009770468">
+        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC1 shows an empty state when nobody is enrolled" time="0.025571145">
         </testcase>
-        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC2 shows a no-access message on 403" time="0.011457738">
+        <testcase classname="tests/roster.test.jsx" name="learner roster (US-10) &gt; US10-AC2 shows a no-access message on 403" time="0.008825263">
         </testcase>
     </testsuite>
-    <testsuite name="tests/us7-acceptance.test.jsx" timestamp="2026-12-09T09:42:22.671Z" hostname="runnervm5g69j" tests="9" failures="0" errors="0" skipped="0" time="0.313566512">
-        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC1: earned certificates are listed on the certificates page" time="0.092205442">
+    <testsuite name="tests/us7-acceptance.test.jsx" timestamp="2026-12-09T09:51:31.442Z" hostname="runnervm5g69j" tests="9" failures="0" errors="0" skipped="0" time="0.280555839">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC1: earned certificates are listed on the certificates page" time="0.11606924">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC2: download requests the certificate PDF" time="0.151127869">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC2: download requests the certificate PDF" time="0.097524798">
             <system-err>
 Error: Not implemented: navigation (except hash changes)
     at module.exports (/home/runner/work/AIDLC/AIDLC/target/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
@@ -155,19 +155,19 @@ Error: Not implemented: navigation (except hash changes)
 
             </system-err>
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC2: endpoints call the certificate API paths with the auth token" time="0.001258649">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="US-7 certificates &gt; US7-AC2: endpoints call the certificate API paths with the auth token" time="0.001235493">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; throws ApiError with the server detail message" time="0.00330023">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; throws ApiError with the server detail message" time="0.003011399">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; falls back to a generic message on a non-JSON error" time="0.001616587">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; falls back to a generic message on a non-JSON error" time="0.001856779">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; returns null on 204 and supports post/put/delete" time="0.001059598">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; returns null on 204 and supports post/put/delete" time="0.000903051">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; stores and clears the token" time="0.000653109">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="api client &gt; stores and clears the token" time="0.000521356">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="AuthContext &gt; logs in and out" time="0.039939232">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="AuthContext &gt; logs in and out" time="0.036329012">
         </testcase>
-        <testcase classname="tests/us7-acceptance.test.jsx" name="AuthContext &gt; throws outside the provider" time="0.02009469">
+        <testcase classname="tests/us7-acceptance.test.jsx" name="AuthContext &gt; throws outside the provider" time="0.018866073">
         </testcase>
     </testsuite>
 </testsuites>
