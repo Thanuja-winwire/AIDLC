@@ -6,6 +6,7 @@ from app.auth.router import router as auth_router
 from app.core.config import settings
 from app.core.database import Base, engine
 from app.core.errors import register_error_handlers
+from app.enrollment.router import router as enrollment_router
 
 
 def create_app() -> FastAPI:
@@ -20,7 +21,14 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
 
     api = APIRouter(prefix="/api")
+
+    @api.get("/health")
+    def api_health():
+        return {"status": "ok"}
+
+    # Each story registers its feature router here.
     api.include_router(auth_router)
+    api.include_router(enrollment_router)
     app.include_router(api)
 
     @app.get("/health")

@@ -7,6 +7,7 @@ from app.core.config import settings
 
 
 def hash_password(password: str) -> str:
+    # bcrypt only uses the first 72 bytes; truncate so newer bcrypt versions don't raise.
     return bcrypt.hashpw(password.encode("utf-8")[:72], bcrypt.gensalt()).decode("utf-8")
 
 

@@ -13,13 +13,20 @@ class AppError(Exception):
         self.detail = detail
 
 
-def _validation_message(exc: RequestValidationError) -> str:
-    parts = []
-    for err in exc.errors():
-        loc = ".".join(str(p) for p in err.get("loc", []) if p != "body")
-        msg = err.get("msg", "Invalid value")
-        parts.append(f"{loc}: {msg}" if loc else msg)
-    return "; ".join(parts) or "Invalid input"
+def not_found(detail: str = "Not found") -> AppError:
+    return AppError(404, detail)
+
+
+def conflict(detail: str) -> AppError:
+    return AppError(409, detail)
+
+
+def forbidden(detail: str = "Forbidden") -> AppError:
+    return AppError(403, detail)
+
+
+def unauthorized(detail: str = "Not authenticated") -> AppError:
+    return AppError(401, detail)
 
 
 def register_error_handlers(app: FastAPI) -> None:
@@ -36,5 +43,10 @@ def register_error_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(RequestValidationError)
-    async def _validation_error(_: Request, exc: RequestValidationError):
-        return JSONResponse(status_code=422, content={"detail": _validation_message(exc)})
+    async def _validation(_: Request, exc: RequestValidationError):
+        first = exc.errors()[0] if exc.errors() else {}
+        loc = ".".join(str(p) for p in first.get("loc", []) if p != "body")
+        msg = first.get("msg", "Invalid input")
+        return JSONResponse(
+            status_code=422, content={"detail": f"{loc}: {msg}" if loc else msg}
+        )

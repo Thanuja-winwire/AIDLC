@@ -1,38 +1,31 @@
-from fastapi import Depends
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi import Depends, Header
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.errors import AppError
+from app.core.errors import forbidden, unauthorized
 from app.core.security import decode_access_token
 from app.models import User
 
-_bearer = HTTPBearer(auto_error=False)
-
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    authorization: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> User:
-    if credentials is None:
-        raise AppError(401, "Not authenticated")
-    payload = decode_access_token(credentials.credentials)
-    if payload is None or "sub" not in payload:
-        raise AppError(401, "Invalid or expired token")
-    try:
-        user_id = int(payload["sub"])
-    except (TypeError, ValueError):
-        raise AppError(401, "Invalid or expired token")
-    user = db.get(User, user_id)
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise unauthorized()
+    payload = decode_access_token(authorization.split(" ", 1)[1].strip())
+    if not payload or not str(payload.get("sub", "")).isdigit():
+        raise unauthorized("Invalid or expired token")
+    user = db.get(User, int(payload["sub"]))
     if user is None or not user.is_active:
-        raise AppError(401, "Account not found or deactivated")
+        raise unauthorized("Invalid or expired token")
     return user
 
 
 def require_role(*roles: str):
     def checker(user: User = Depends(get_current_user)) -> User:
         if user.role not in roles:
-            raise AppError(403, "You do not have permission to do that")
+            raise forbidden("You do not have access to this resource")
         return user
 
     return checker
