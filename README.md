@@ -1,10 +1,10 @@
 # Meridian Learning Portal
 
-FastAPI backend (`backend/`) and React frontend (`frontend/`). This README currently covers the backend, which is what is built so far.
+FastAPI backend (`backend/`) and React + Vite + Tailwind frontend (`frontend/`).
 
 ## Setup
 
-Prerequisites: Python 3.11+ (Node 18+ will be needed once the frontend is added).
+Backend (Python 3.11+):
 
 ```bash
 cd backend
@@ -19,21 +19,35 @@ Environment variables (all optional, defaults shown):
 export DATABASE_URL="sqlite:///./meridian.db"
 export SECRET_KEY="change-me-in-production"
 export ACCESS_TOKEN_MINUTES="60"
-export CORS_ORIGINS="http://localhost:5173"
+export CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
+```
+
+Frontend (Node 18+):
+
+```bash
+cd frontend
+npm install
 ```
 
 ## Run
 
+Start both halves; the frontend dev server proxies `/api` to the backend.
+
 ```bash
-cd backend
-uvicorn app.main:app --port 8000 --reload
+# terminal 1 - API on http://localhost:8000
+cd backend && uvicorn app.main:app --reload --port 8000
+
+# terminal 2 - UI on http://localhost:5173
+cd frontend && npm run dev
 ```
 
 API at http://localhost:8000/api (health check: http://localhost:8000/api/health, docs: http://localhost:8000/docs).
 
+Open http://localhost:5173, register an account (learner, instructor or admin), then sign in.
+
 ## Test
 
 ```bash
-cd backend
-python -m pytest
+cd backend && python -m pytest
+cd frontend && npm test
 ```
