@@ -1,6 +1,6 @@
 import { request, requestBlob } from "./client.js";
 
-// Assessments (US-6). Paths match the backend routes under /api/courses.
+// Assessments (US-6).
 export const getQuiz = (courseId) => request(`/courses/${courseId}/quiz`);
 
 // answers: { "<question_id>": <option_id> }
@@ -9,6 +9,8 @@ export const submitAttempt = (courseId, answers) =>
 
 export const getAttemptSummary = (courseId) => request(`/courses/${courseId}/attempts/summary`);
 
-// Certificates
+// Certificates (US-7).
 export const getMyCertificates = () => request("/certificates/me");
-export const downloadCertificatePdf = (id) => requestBlob(`/certificates/${id}/pdf`);
+
+export const downloadCertificatePdf = (certificateId) =>
+  requestBlob(`/certificates/${certificateId}/pdf`);
