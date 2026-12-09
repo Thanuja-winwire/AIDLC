@@ -3,13 +3,13 @@
 **Scope**: Whole app, 2 units (backend FastAPI, frontend React). Version 1. Inputs: specs.md, stories.md (US-01..US-11), unit-of-work.md.
 
 ## Plan Checklist
-- [ ] Generate components.md
-- [ ] Generate component-methods.md
-- [ ] Generate services.md
-- [ ] Generate component-dependency.md
-- [ ] Generate code-map.md (exact files, data fields, API fields)
-- [ ] Generate app-architecture.md (consolidated)
-- [ ] Validate completeness and consistency against US-01..US-11
+- [x] Generate components.md
+- [x] Generate component-methods.md
+- [x] Generate services.md
+- [x] Generate component-dependency.md
+- [x] Generate code-map.md (exact files, data fields, API fields)
+- [x] Generate app-architecture.md (consolidated)
+- [x] Validate completeness and consistency against US-01..US-11
 
 ## Questions
 
