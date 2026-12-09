@@ -135,9 +135,9 @@ class Certificate(Base):
     enrollment_id: Mapped[int | None] = mapped_column(
         ForeignKey("enrollments.id", ondelete="SET NULL"), unique=True, nullable=True
     )
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True, index=True)
     course_id: Mapped[int | None] = mapped_column(ForeignKey("courses.id"), nullable=True)
     learner_name: Mapped[str] = mapped_column(String(120), default="")
     course_title: Mapped[str] = mapped_column(String(200), default="")
-    certificate_code: Mapped[str] = mapped_column(String(64), unique=True)
+    certificate_code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

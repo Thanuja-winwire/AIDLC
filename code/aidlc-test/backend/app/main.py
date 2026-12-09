@@ -14,6 +14,7 @@ ROUTER_MODULES = [
     "app.courses.router",
     "app.certificates.router",
     "app.instructor.router",
+    "app.admin.router",
 ]
 
 
