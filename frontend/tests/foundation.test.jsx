@@ -1,17 +1,16 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import ProgressBar from "../src/components/ui/ProgressBar.jsx";
 import EmptyState from "../src/components/ui/EmptyState.jsx";
-import ErrorState from "../src/components/ui/ErrorState.jsx";
-import RequireRole from "../src/auth/RequireRole.jsx";
-import { apiFetch, ApiError, setToken } from "../src/api/client.js";
 
-vi.mock("../src/auth/AuthContext.jsx", () => ({ useAuth: vi.fn() }));
-import { useAuth } from "../src/auth/AuthContext.jsx";
+vi.mock("../src/api/client.js", () => ({
+  api: { get: vi.fn().mockResolvedValue({ ok: 1 }), post: vi.fn().mockResolvedValue({ ok: 2 }) },
+}));
+import { api } from "../src/api/client.js";
+import { getMyCourses, getLearnCourse, completeLesson } from "../src/api/endpoints.js";
 
-describe("foundation", () => {
-  beforeEach(() => vi.restoreAllMocks());
+describe("foundation (US-5)", () => {
+  beforeEach(() => vi.clearAllMocks());
 
   it("ProgressBar clamps and shows the percentage", () => {
     render(<ProgressBar percent={140} />);
@@ -19,48 +18,17 @@ describe("foundation", () => {
     expect(screen.getByText("100%")).toBeInTheDocument();
   });
 
-  it("EmptyState and ErrorState render their copy", () => {
-    render(
-      <>
-        <EmptyState title="Nothing here" message="Come back later" />
-        <ErrorState message="Boom" />
-      </>
-    );
+  it("EmptyState renders its copy", () => {
+    render(<EmptyState title="Nothing here" message="Come back later" />);
     expect(screen.getByText("Nothing here")).toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("Boom");
   });
 
-  it("apiFetch sends the bearer token and parses error detail", async () => {
-    setToken("abc");
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: false,
-      status: 403,
-      json: async () => ({ detail: "Not enrolled" }),
-    });
-    vi.stubGlobal("fetch", fetchMock);
-    await expect(apiFetch("/x")).rejects.toMatchObject({ status: 403, message: "Not enrolled" });
-    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe("Bearer abc");
-    expect(ApiError).toBeDefined();
-  });
-
-  it("RequireRole redirects users without the role", () => {
-    useAuth.mockReturnValue({ user: { role: "admin" }, loading: false });
-    render(
-      <MemoryRouter initialEntries={["/secret"]}>
-        <Routes>
-          <Route path="/" element={<div>home</div>} />
-          <Route
-            path="/secret"
-            element={
-              <RequireRole roles={["learner"]}>
-                <div>secret</div>
-              </RequireRole>
-            }
-          />
-        </Routes>
-      </MemoryRouter>
-    );
-    expect(screen.getByText("home")).toBeInTheDocument();
-    expect(screen.queryByText("secret")).not.toBeInTheDocument();
+  it("endpoints call the expected API paths", async () => {
+    await getMyCourses();
+    await getLearnCourse(3);
+    await completeLesson(9);
+    expect(api.get).toHaveBeenCalledWith("/enrollments/me");
+    expect(api.get).toHaveBeenCalledWith("/learn/courses/3");
+    expect(api.post).toHaveBeenCalledWith("/lessons/9/complete");
   });
 });

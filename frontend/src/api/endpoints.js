@@ -1,10 +1,11 @@
-import { apiFetch } from "./client.js";
+import { api } from "./client.js";
+
+// ASSUMPTION (confirmed by user): api.get(path) / api.post(path, body?) return parsed JSON.
 
 // Auth
-export const getMe = () => apiFetch("/auth/me");
+export const getMe = () => api.get("/auth/me");
 
 // Enrollment & learning (US-5)
-export const getMyCourses = () => apiFetch("/enrollments/me");
-export const getLearnCourse = (courseId) => apiFetch(`/learn/courses/${courseId}`);
-export const completeLesson = (lessonId) =>
-  apiFetch(`/lessons/${lessonId}/complete`, { method: "POST" });
+export const getMyCourses = () => api.get("/enrollments/me");
+export const getLearnCourse = (courseId) => api.get(`/learn/courses/${courseId}`);
+export const completeLesson = (lessonId) => api.post(`/lessons/${lessonId}/complete`);
