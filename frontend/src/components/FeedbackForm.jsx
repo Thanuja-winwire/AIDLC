@@ -37,7 +37,7 @@ export default function FeedbackForm({ orderId, onSubmitted }) {
     <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <h2 className="text-lg font-semibold">How was your order?</h2>
 
-      <div role="radiogroup" aria-label="Rating" className="mt-4 flex gap-1" onMouseLeave={() => setHover(0)}>
+      <div role="radiogroup" tabIndex={-1} aria-label="Rating" className="mt-4 flex gap-1" onMouseLeave={() => setHover(0)}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button
             key={n}
