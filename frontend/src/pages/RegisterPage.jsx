@@ -4,7 +4,7 @@ import { authApi } from "../api/authApi.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 import { AuthLayout, ErrorAlert, Field, Spinner } from "../components/AuthUi.jsx";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+\.[^\s@]+$/;
 
 export default function RegisterPage() {
   const { login } = useAuth();
