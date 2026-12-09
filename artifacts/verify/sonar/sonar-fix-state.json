@@ -1,6 +1,6 @@
 {
   "attempts": {
-    "SQ-bcf4a6b6": 1
+    "SQ-bcf4a6b6": 2
   },
   "baseline": {
     "analysis_id": "761e01d0-8ed7-4cb0-8965-e1460e5a9313",
@@ -18,7 +18,9 @@
       }
     ]
   },
-  "files": [],
+  "files": [
+    "code/frontend/src/pages/admin/AdminCourses.jsx"
+  ],
   "history": [
     {
       "also_resolved": [],
@@ -38,5 +40,5 @@
     "SQ-bcf4a6b6"
   ],
   "started_at": "2026-12-09T09:56:32.781615+00:00",
-  "status": "fixing"
+  "status": "awaiting_review"
 }
