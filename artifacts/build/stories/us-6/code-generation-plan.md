@@ -7,10 +7,10 @@
 3. [x] Backend tests, tagged to each acceptance criterion
 4. [x] Frontend foundation (shared, only if missing): `package.json` (vitest), Vite/Tailwind config, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `api/client.js`, `api/endpoints.js` (quiz, submit, summary), the `components/ui` pieces used (Button, Card, Badge, Spinner, EmptyState, ErrorState)
 5. [x] Frontend `Quiz.jsx` page: questions with radio options, submit, result card (score, pass/fail, retake button), best and latest score display; designed loading/empty/error states; frontend tests
-6. [ ] README `## Setup` / `## Run` / `## Test` kept complete
+6. [x] README `## Setup` / `## Run` / `## Test` kept complete (README is owned by US-2; US-6 adds no change to it)
 
 ## Tests
-`backend/tests/test_assessments_api.py` → US6-AC1 (score, pass/fail, retake allowed), US6-AC2 (best/latest in summary), US6-AC3 (quiz payload has no correct answer) · `frontend/tests/Quiz.test.jsx` → US6-AC1 (submit shows score and pass/fail, retake), US6-AC2 (best and latest shown), US6-AC3 (no correct-answer hints before submit). Each test named with its tag.
+`backend/tests/test_assessments_api.py` → US6-AC1 (score, pass/fail, retake allowed), US6-AC2 (best/latest in summary), US6-AC3 (quiz payload has no correct answer) · `backend/tests/test_assessments_service.py` → service, schemas and router coverage, tagged US6-AC1/AC2/AC3 · `frontend/tests/Quiz.test.jsx` → US6-AC1 (submit shows score and pass/fail, retake), US6-AC2 (best and latest shown), US6-AC3 (no correct-answer hints before submit) · `frontend/tests/App.test.jsx` → US6-AC1/AC3 (App layout, fallback and quiz route). Each test named with its tag.
 
 ## File to User Story Map
 | File | Story |
@@ -20,8 +20,10 @@
 | `code/backend/app/assessments/service.py` | US-6: Take assessments |
 | `code/backend/app/assessments/schemas.py` | US-6: Take assessments |
 | `code/backend/tests/test_assessments_api.py` | US-6: Take assessments |
+| `code/backend/tests/test_assessments_service.py` | US-6: Take assessments |
 | `code/frontend/src/pages/learner/Quiz.jsx` | US-6: Take assessments |
 | `code/frontend/tests/Quiz.test.jsx` | US-6: Take assessments |
+| `code/frontend/tests/App.test.jsx` | US-6: Take assessments |
 
 Shared files (unlinked, normal approval): `backend/app/models.py`, `backend/app/main.py`, `frontend/package.json`, `frontend/vite.config.js`, `frontend/tailwind.config.js`, `frontend/postcss.config.js`, `frontend/index.html`, `frontend/src/{main.jsx,App.jsx,index.css}`, `frontend/src/api/{client,endpoints}.js`, `frontend/src/components/ui/*`, `.gitignore`, `README.md`.
 
