@@ -1,9 +1,28 @@
-export const TOKEN_KEY = "lms_token";
+export const TOKEN_KEY = "meridian_token";
+const BASE_URL = import.meta.env?.VITE_API_URL || "/api";
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
-export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+export function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setToken(token) {
+  localStorage.setItem(TOKEN_KEY, token);
+}
+
+export function clearToken() {
+  localStorage.removeItem(TOKEN_KEY);
+}
+
 export const tokenStore = { get: getToken, set: setToken, clear: clearToken };
+
+export async function apiFetch(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  const token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
+  if (response.status === 401) clearToken();
+  return response;
+}
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -29,7 +48,7 @@ export async function parseError(res) {
 }
 
 export async function request(path, options = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${BASE_URL}${path}`, {
     ...options,
     headers: authHeaders({ "Content-Type": "application/json", ...(options.headers || {}) }),
   });
@@ -45,7 +64,7 @@ export const api = {
 };
 
 export async function requestBlob(path) {
-  const res = await fetch(`/api${path}`, { headers: authHeaders() });
+  const res = await fetch(`${BASE_URL}${path}`, { headers: authHeaders() });
   if (!res.ok) throw await parseError(res);
   return res.blob();
 }
