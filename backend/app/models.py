@@ -79,52 +79,70 @@ class Enrollment(Base):
     enrolled_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     course: Mapped[Course] = relationship(back_populates="enrollments")
+    progress: Mapped[list["LessonProgress"]] = relationship(cascade="all, delete-orphan")
+    attempts: Mapped[list["Attempt"]] = relationship(cascade="all, delete-orphan")
 
 
 class LessonProgress(Base):
-    """A learner's completion of one lesson (one row per user + lesson)."""
-
     __tablename__ = "lesson_progress"
-    __table_args__ = (UniqueConstraint("user_id", "lesson_id", name="uq_lesson_progress"),)
+    __table_args__ = (UniqueConstraint("enrollment_id", "lesson_id"),)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"), index=True)
-    completed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
-    progress: Mapped[list["LessonProgress"]] = relationship(cascade="all, delete-orphan")
-    attempts: Mapped[list["Attempt"]] = relationship(cascade="all, delete-orphan")
-    __table_args__ = (UniqueConstraint("enrollment_id", "lesson_id"),)
     enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"))
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lessons.id"))
+    completed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class Assessment(Base):
     __tablename__ = "assessments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     course_id: Mapped[int] = mapped_column(ForeignKey("courses.id"), unique=True)
     title: Mapped[str] = mapped_column(String)
     pass_mark: Mapped[int] = mapped_column(Integer, default=70)
+
     questions: Mapped[list["Question"]] = relationship(
         cascade="all, delete-orphan", order_by="Question.position"
     )
+
+
 class Question(Base):
     __tablename__ = "questions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"))
     text: Mapped[str] = mapped_column(Text)
     position: Mapped[int] = mapped_column(Integer, default=0)
+
     options: Mapped[list["Option"]] = relationship(cascade="all, delete-orphan")
+
+
 class Option(Base):
     __tablename__ = "options"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     question_id: Mapped[int] = mapped_column(ForeignKey("questions.id"))
     text: Mapped[str] = mapped_column(Text)
     is_correct: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
 class Attempt(Base):
     __tablename__ = "attempts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     enrollment_id: Mapped[int] = mapped_column(ForeignKey("enrollments.id"))
     score: Mapped[int] = mapped_column(Integer)
     passed: Mapped[bool] = mapped_column(Boolean)
     answers_json: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class Certificate(Base):
     """Certificates outlive their course: name/title are copied and enrollment is nullable."""
+
     __tablename__ = "certificates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
     enrollment_id: Mapped[int | None] = mapped_column(
         ForeignKey("enrollments.id", ondelete="SET NULL"), nullable=True, unique=True
     )

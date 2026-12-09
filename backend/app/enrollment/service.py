@@ -35,24 +35,18 @@ def unenroll(db: Session, user: User, course_id: int) -> None:
     db.commit()
 
 
-def _is_enrolled(db: Session, user: User, course_id: int) -> bool:
-    return (
-        db.scalar(
-            select(Enrollment.id).where(
-                Enrollment.user_id == user.id, Enrollment.course_id == course_id
-            )
+def _get_enrollment(db: Session, user: User, course_id: int) -> Enrollment | None:
+    return db.scalar(
+        select(Enrollment).where(
+            Enrollment.user_id == user.id, Enrollment.course_id == course_id
         )
-        is not None
     )
 
 
-def _completed_lesson_ids(db: Session, user: User, course: Course) -> set[int]:
-    lesson_ids = [lesson.id for lesson in course.lessons]
-    if not lesson_ids:
-        return set()
+def _completed_lesson_ids(db: Session, enrollment: Enrollment) -> set[int]:
     rows = db.scalars(
         select(LessonProgress.lesson_id).where(
-            LessonProgress.user_id == user.id, LessonProgress.lesson_id.in_(lesson_ids)
+            LessonProgress.enrollment_id == enrollment.id
         )
     ).all()
     return set(rows)
@@ -75,7 +69,7 @@ def list_my_courses(db: Session, user: User) -> list[dict]:
     ).all()
     result = []
     for e in enrollments:
-        done = _completed_lesson_ids(db, user, e.course)
+        done = _completed_lesson_ids(db, e)
         result.append(
             {
                 "course_id": e.course_id,
@@ -93,9 +87,10 @@ def get_learn_course(db: Session, user: User, course_id: int) -> dict:
     course = db.get(Course, course_id)
     if course is None:
         raise not_found("Course not found")
-    if not _is_enrolled(db, user, course_id):
+    enrollment = _get_enrollment(db, user, course_id)
+    if enrollment is None:
         raise forbidden("Enroll in this course to access its lessons")
-    done = _completed_lesson_ids(db, user, course)
+    done = _completed_lesson_ids(db, enrollment)
     return {
         "course_id": course.id,
         "title": course.title,
@@ -119,18 +114,20 @@ def complete_lesson(db: Session, user: User, lesson_id: int) -> dict:
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise not_found("Lesson not found")
-    if not _is_enrolled(db, user, lesson.course_id):
+    enrollment = _get_enrollment(db, user, lesson.course_id)
+    if enrollment is None:
         raise forbidden("Enroll in this course to complete its lessons")
     existing = db.scalar(
         select(LessonProgress).where(
-            LessonProgress.user_id == user.id, LessonProgress.lesson_id == lesson_id
+            LessonProgress.enrollment_id == enrollment.id,
+            LessonProgress.lesson_id == lesson_id,
         )
     )
     if existing is None:  # idempotent: completing twice changes nothing
-        db.add(LessonProgress(user_id=user.id, lesson_id=lesson_id))
+        db.add(LessonProgress(enrollment_id=enrollment.id, lesson_id=lesson_id))
         db.commit()
     course = lesson.course
-    done = _completed_lesson_ids(db, user, course)
+    done = _completed_lesson_ids(db, enrollment)
     return {
         "lesson_id": lesson_id,
         "course_id": course.id,
