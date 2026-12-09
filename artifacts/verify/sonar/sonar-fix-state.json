@@ -18,6 +18,7 @@
       }
     ]
   },
+  "closed_posted": 1,
   "files": [
     "code/frontend/src/pages/admin/AdminCourses.jsx"
   ],
