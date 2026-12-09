@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -58,8 +58,11 @@ describe("learner roster (US-10)", () => {
   });
 
   it("US10-AC2 shows a no-access message on 403", async () => {
-    getRoster.mockRejectedValue(Object.assign(new Error("forbidden"), { status: 403 }));
+    // Build the rejection lazily, at call time, so it is always handled by the component.
+    getRoster.mockImplementation(() =>
+      Promise.reject(Object.assign(new Error("forbidden"), { status: 403 }))
+    );
     renderRoster();
-    await waitFor(() => expect(screen.getByText("No access")).toBeInTheDocument());
+    expect(await screen.findByText("No access")).toBeInTheDocument();
   });
 });
