@@ -5,6 +5,7 @@ import Card from "./components/Card.jsx";
 import Layout from "./components/Layout.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
+import AssessmentEditor from "./pages/instructor/AssessmentEditor.jsx";
 
 // Signed-in landing page; later stories replace this with role dashboards.
 function Home() {
@@ -33,6 +34,14 @@ export default function App() {
         element={
           <RequireRole>
             <Home />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="/instructor/courses/:id/assessment"
+        element={
+          <RequireRole roles={["instructor"]}>
+            <AssessmentEditor />
           </RequireRole>
         }
       />
