@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import RequireRole, { HOME_BY_ROLE } from "./auth/RequireRole.jsx";
 import Layout from "./components/Layout.jsx";
+import Roster from "./pages/instructor/Roster.jsx";
 
 function AreaPlaceholder({ title }) {
   return (
@@ -35,6 +36,14 @@ export default function App() {
           element={
             <RequireRole roles={["learner"]}>
               <AreaPlaceholder title="Learner area" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/instructor/courses/:id/roster"
+          element={
+            <RequireRole roles={["instructor"]}>
+              <Roster />
             </RequireRole>
           }
         />
