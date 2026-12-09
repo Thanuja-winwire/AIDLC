@@ -18,7 +18,10 @@ function renderRoster() {
 }
 
 describe("learner roster (US-10)", () => {
-  beforeEach(() => getRoster.mockReset());
+  beforeEach(() => {
+    // Block body on purpose: returning the mock would make vitest call it as a cleanup hook.
+    getRoster.mockReset();
+  });
 
   it("US10-AC1 renders learner, percent, best score and certificate status", async () => {
     getRoster.mockResolvedValue([
@@ -58,7 +61,6 @@ describe("learner roster (US-10)", () => {
   });
 
   it("US10-AC2 shows a no-access message on 403", async () => {
-    // Build the rejection lazily, at call time, so it is always handled by the component.
     getRoster.mockImplementation(() =>
       Promise.reject(Object.assign(new Error("forbidden"), { status: 403 }))
     );
