@@ -1,8 +1,6 @@
 # Final Verification Report — `ba-front-merge`
 
-**Result: PASSED** — all 251 tests passed, 0 failed, 0 skipped. No code was changed, so there is no fix branch or pull request.
-
-Pipeline run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48062336966 (re-run with SonarQube completed)
+**Result: PASSED** — 251 tests, 251 passed, 0 failed, 0 skipped. Re-run after SonarQube fix round 1; the pipeline succeeded.
 
 ## Suites
 
@@ -11,41 +9,25 @@ Pipeline run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48062336966 
 | Backend (pytest) | 103 | 103 | 0 | 0 |
 | Frontend (vitest) | 148 | 148 | 0 | 0 |
 
-The backend and frontend builds, compile checks and both test suites ran against the merged tree (`backend/` and `frontend/`) and exited clean.
-
 ## Coverage
 
-| Area | Lines | Functions | Branches |
-|---|---|---|---|
-| Backend | 96.9% (1139 / 1175) | not reported | not reported |
-| Frontend | 95.9% (2974 / 3100) | 87.8% | 89.9% |
+- Backend: 96.9% lines (1139 / 1175), read from this run's `coverage.json`.
+- Frontend: this run's coverage file was not re-read. The earlier run reported 95.9% lines (2974 / 3100); SonarQube's latest scan reports 95.8% overall.
 
-### Gaps
-- `frontend/src/main.jsx`, `postcss.config.js` and `tailwind.config.js` have 0% coverage (bootstrap and config files).
-- `StatusHistory.jsx` is at 46%, `PaymentSummary.jsx` at 70%, and `ManageOrderNew.jsx` covers 7 of 15 functions.
-- `backend/app/core/security.py` is at 77%: `create_token`, `decode_token` and parts of `verify_password` are never called.
-- `config.py` (`secret_key`, `jwt_expire_minutes`), `database.init_db` and the `main.py` lifespan and health routes are not exercised.
+Known gaps (backend, from this run): `security.py` 77% (`create_token`, `decode_token`, parts of `verify_password` uncalled); `config.py` `secret_key` and `jwt_expire_minutes`; `database.init_db`; `main.py` lifespan and health routes. Frontend gaps from the earlier run: `main.jsx`, `postcss.config.js`, `tailwind.config.js` at 0%; `StatusHistory.jsx` 46%.
 
 ## SonarQube
 
-**PASS** (report-only). Analysis succeeded on the re-run; the earlier line-limit block cleared.
-- Dashboard: https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-e2e-test-us-38174318&branch=master
-- Analysed 2026-12-08T12:48:57+0000 on branch `master` (Free plan analyses the main branch only)
-- 4,503 lines, 95.8% coverage, 0.0% duplication
-- 8 issues, all MEDIUM, all frontend; none BLOCKER or HIGH:
-  - Promises not awaited or caught: `useOrders.js`, `useServices.js`, `FeedbackPage.jsx`, `UsersPage.jsx`
-  - Slow-prone regular expressions: `RegisterPage.jsx`, `UsersPage.jsx`
-  - Accessibility: `FeedbackForm.jsx`, `NewOrderPage.jsx`
+**PASS** (report-only), analysed 2026-12-08T13:00:59+0000 on `master`. 4,503 lines, 95.8% coverage, 0.0% duplication.
+Dashboard: https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-e2e-test-us-38174318&branch=master
 
-No code was changed to address these.
+It still reports the same 8 MEDIUM issues, all in the frontend, with the same keys and lines as before the fixes. The Free plan analyses only `master`, so the scan most likely never saw the fixed code. **The 8 fixes are neither confirmed nor disproved.** Confirming them needs SonarQube to scan the branch with the fixes. See `sonar/sonar-summary.md`.
+
+## Source changes in this phase
+
+None by Verify. The SonarQube fix round changed 7 frontend files (`FeedbackForm.jsx`, `useOrders.js`, `useServices.js`, `FeedbackPage.jsx`, `NewOrderPage.jsx`, `RegisterPage.jsx`, `UsersPage.jsx`), and all tests still pass with them. The regex fix now rejects emails with more than one dot in the domain.
 
 ## Not covered
 - Performance tests were not run.
-- The backend and frontend were not started together against each other; only the pytest and vitest suites ran.
-
-## Source changes
-None. No product code or tests were modified.
-
-## Notes
-- `artifacts/verify/results/` and `coverage/` still contain files from the earlier two-folder run (`aidlc-*`, `aidlc-test-*`). They are stale. The current run's files are `backend.xml`, `frontend.xml`, `coverage/backend` and `coverage/frontend`.
-- Frontend tests print React Router future-flag warnings and some `act(...)` warnings. None of them fail a test.
+- Backend and frontend were not started together; only pytest and vitest ran.
+- `lucide-react` is imported by `FeedbackPage.jsx` and `UsersPage.jsx`; the frontend suite and build passed in this run, so it did not block.
