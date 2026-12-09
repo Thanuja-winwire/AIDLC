@@ -46,6 +46,11 @@ function CertificateBadge({ issued }) {
   );
 }
 
+const NO_ACCESS_TEXT = "You do not have access to this course. Only the instructor who owns a course can see its roster.";
+const MISSING_TEXT = "This course does not exist or was removed.";
+const ERROR_TEXT = "Something went wrong. Please try again.";
+const EMPTY_TEXT = "Nobody has enrolled in this course. Learners will appear here once they do.";
+
 export default function Roster() {
   const { id } = useParams();
   const [state, setState] = useState({ status: "loading", rows: [] });
@@ -82,25 +87,25 @@ export default function Roster() {
 
       {state.status === "forbidden" && (
         <Notice tone="warning" title="No access">
-          You don't have access to this course's learners. Only the instructor who owns a course can see its roster.
+          {NO_ACCESS_TEXT}
         </Notice>
       )}
 
       {state.status === "missing" && (
         <Notice tone="neutral" title="Course not found">
-          This course doesn't exist or was removed.
+          {MISSING_TEXT}
         </Notice>
       )}
 
       {state.status === "error" && (
-        <Notice tone="error" title="Couldn't load the roster">
-          {state.message || "Something went wrong. Please try again."}
+        <Notice tone="error" title="Could not load the roster">
+          {state.message || ERROR_TEXT}
         </Notice>
       )}
 
       {state.status === "ready" && state.rows.length === 0 && (
         <Notice tone="neutral" title="No learners yet">
-          Nobody has enrolled in this course. Learners will appear here once they do.
+          {EMPTY_TEXT}
         </Notice>
       )}
 
