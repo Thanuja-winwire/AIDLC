@@ -1,20 +1,24 @@
-# Test Results Summary — Final Verification (`lms-merged`)
+# Test Results Summary — Final Verification re-run (`lms-merged`)
 
-Run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48273272325 — result: **succeeded**. No fixes were needed; no code was changed.
+Run: https://github.com/Thanuja-winwire/AIDLC/actions/runs/48274868099 — succeeded.
 
-| Suite | Tool | Tests | Passed | Failed | Skipped |
+| Suite | Tests | Passed | Failed | Errors | Skipped |
 |---|---|---|---|---|---|
-| Backend (`backend/tests`) | pytest | 53 | 53 | 0 | 0 |
-| Frontend (`frontend/tests`) | vitest | 33 | 33 | 0 | 0 |
-| **Total** | | **86** | **86** | **0** | **0** |
+| Backend (pytest) | 53 | 53 | 0 | 0 | 0 |
+| Frontend (vitest) | 33 | 33 | 0 | 0 | 0 |
 
-Backend test modules: assessments (9), auth (17), core (6), enrollment (11), instructor (7), learning (6) — about half are tagged to US-1, US-4, US-5, US-8 and US-9.
-Frontend test files: App, Quiz, admin, certificates, rbac, roster, us7-acceptance.
+Same totals as the first run.
 
-## Warnings seen (non-failing)
+## Backend
+Files: assessments, auth, core, enrollment, instructor, learning. Duration about 24 s.
+
+## Frontend
+Files: App, Quiz, admin, certificates, rbac, roster, us7-acceptance. Duration about 5 s.
+
+## Warnings (not failures)
 - React Router v7 future-flag warnings.
-- jsdom "Not implemented: navigation" in the two certificate PDF-download tests.
-- React "function components cannot be given refs" for `Button` inside `ConfirmDialog` (admin test).
-- A missing `act(...)` wrapper warning for `AdminDashboard` (rbac test).
+- jsdom "Not implemented: navigation" in the certificate download tests.
+- `Button` given a ref inside `ConfirmDialog` (function components cannot be given refs).
+- An `act(...)` warning for `AdminDashboard` in the RBAC test.
 
-Machine-readable results: `artifacts/verify/test-results-backend.xml`, `artifacts/verify/test-results-frontend.xml`.
+Machine-readable results: `test-results-backend.xml`, `test-results-frontend.xml`.
