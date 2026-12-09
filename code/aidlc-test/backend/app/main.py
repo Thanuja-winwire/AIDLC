@@ -12,6 +12,7 @@ from app.core.errors import register_error_handlers
 ROUTER_MODULES = [
     "app.auth.router",
     "app.courses.router",
+    "app.assessments.router",
     "app.certificates.router",
     "app.instructor.router",
     "app.admin.router",
