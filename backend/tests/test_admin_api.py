@@ -77,7 +77,15 @@ def test_US11_AC2_edit_unpublish_delete_courses(client, admin_h, course, users, 
 
 def test_US11_AC3_totals(client, admin_h, course, users, db_session):
     db_session.add(Enrollment(user_id=users["learner"].id, course_id=course.id))
-    db_session.add(Certificate(user_id=users["learner"].id, course_id=course.id))
+    db_session.add(
+        Certificate(
+            certificate_code="CERT-US11-0001",
+            user_id=users["learner"].id,
+            course_id=course.id,
+            learner_name="Learner",
+            course_title=course.title,
+        )
+    )
     db_session.commit()
     r = client.get("/api/admin/totals", headers=admin_h)
     assert r.status_code == 200
