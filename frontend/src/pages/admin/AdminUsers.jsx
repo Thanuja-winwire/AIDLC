@@ -16,7 +16,9 @@ export default function AdminUsers() {
     setError(null);
     listUsers(q).then(setUsers).catch((e) => setError(e.message));
   };
-  useEffect(() => load(""), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    load("");
+  }, []);
 
   const change = async (id, patch) => {
     try {
