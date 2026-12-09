@@ -95,6 +95,7 @@
       }
     ]
   },
+  "closed_posted": 1,
   "files": [
     "code/frontend/src/components/FeedbackForm.jsx",
     "code/frontend/src/hooks/useOrders.js",
