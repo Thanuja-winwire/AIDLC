@@ -1,5 +1,22 @@
-import { request } from "./client.js";
+import { api, request } from "./client.js";
 
+// ASSUMPTION (confirmed by user): api.get(path) / api.post(path, body?) return parsed JSON.
+
+// Auth
+export const getMe = () => api.get("/auth/me");
+
+// Enrollment & learning (US-5)
+export const getMyCourses = () => api.get("/enrollments/me");
+export const getLearnCourse = (courseId) => api.get(`/learn/courses/${courseId}`);
+export const completeLesson = (lessonId) => api.post(`/lessons/${lessonId}/complete`);
+
+// Assessments (US-9)
+export const getAssessment = (courseId) => request(`/instructor/courses/${courseId}/assessment`);
+
+export const saveAssessment = (courseId, payload) =>
+  request(`/instructor/courses/${courseId}/assessment`, { method: "PUT", body: payload });
+
+// Instructor course authoring (US-8)
 export const instructorApi = {
   listCourses: () => request("/instructor/courses"),
   createCourse: (payload) => request("/instructor/courses", { method: "POST", body: payload }),
