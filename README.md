@@ -53,6 +53,8 @@ Sign in as a user with the `admin` role to reach the admin console:
 
 The API lives under `/api/admin/*` (`totals`, `users`, `courses`) and returns 401 for anonymous callers and 403 for learners and instructors.
 
+Instructors can open the learner roster for a course they own at `/instructor/courses/<course id>/roster`
+(API: `GET /api/instructor/courses/<course id>/roster`).
 ## Test
 
 Backend:
