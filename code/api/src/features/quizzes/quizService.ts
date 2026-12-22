@@ -69,7 +69,7 @@ export function createQuizService({ courses, quizzes, learning, certificates }: 
       await findEnrolledCourse(courses, learning, learnerId, courseId);
       const quiz = await findInCourse(courseId, quizId);
       const { scorePercent, passed } = gradeAttempt(quiz, answers);
-      await learning.addAttempt({ learnerId, quizId, scorePercent, passed });
+      await quizzes.addAttempt({ learnerId, quizId, scorePercent, passed });
 
       const certificate = await certificates.issueIfEligible(learnerId, courseId);
       const [lessons, current, activity] = await Promise.all([
