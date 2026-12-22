@@ -129,6 +129,12 @@ export interface Certificate {
   completedAt: string;
 }
 
+/** What anyone can see about a certificate, without signing in. */
+export type VerifiedCertificate = Pick<
+  Certificate,
+  'number' | 'learnerName' | 'courseTitle' | 'completedAt'
+>;
+
 export interface CompletionResponse {
   progress: Progress;
   certificate: Certificate | null;

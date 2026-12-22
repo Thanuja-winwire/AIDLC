@@ -15,10 +15,17 @@ import { CourseDetailPage } from './learner/CourseDetailPage';
 import { LearnPage } from './learner/LearnPage';
 import { MyCoursesPage } from './learner/MyCoursesPage';
 import { QuizPage } from './learner/QuizPage';
+import { VerificationLayout } from './verification/VerificationLayout';
+import { VerifyPage } from './verification/VerifyPage';
 
 export function App() {
   return (
     <Routes>
+      {/* Public: open to visitors and signed-in users alike. */}
+      <Route element={<VerificationLayout />}>
+        <Route path="/verify" element={<VerifyPage />} />
+        <Route path="/verify/:certificateNumber" element={<VerifyPage />} />
+      </Route>
       <Route element={<GuestOnly />}>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />

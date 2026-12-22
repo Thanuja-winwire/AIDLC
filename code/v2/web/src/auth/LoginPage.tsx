@@ -3,6 +3,7 @@ import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
+import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Link from '@mui/material/Link';
@@ -98,6 +99,13 @@ export function LoginPage() {
           New to Meridian?{' '}
           <Link component={RouterLink} to="/register" state={location.state}>
             Create a learner account
+          </Link>
+        </Typography>
+        <Divider />
+        <Typography variant="body2" color="text.secondary" textAlign="center">
+          Checking someone's certificate?{' '}
+          <Link component={RouterLink} to="/verify" data-testid="verify-link">
+            Verify a certificate
           </Link>
         </Typography>
       </Stack>
