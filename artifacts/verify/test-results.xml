@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="70" failures="0" errors="0"><testsuite name="backend/tests/auth.test.ts" timestamp="2026-12-22T10:22:52.031Z" hostname="runnervmee2he" tests="8" failures="0" errors="0" skipped="0" time="1.463218138">
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; registers, signs the user in and never returns or stores the plain password" time="0.229726955">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; refuses an email that is already registered, ignoring case" time="0.166055603">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; gives the same answer for a wrong password and an unknown email" time="0.500269692">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; ends the session on sign out" time="0.12341366">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; rejects an expired session" time="0.435275571">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; refuses a change sent from another origin" time="0.002727129">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; reports invalid input by field" time="0.002063046">
+        </testcase>
+        <testcase classname="tests/auth.test.ts" name="accounts and sessions &gt; reports a malformed body as a validation error" time="0.002258768">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/content.test.ts" timestamp="2026-12-22T10:22:52.034Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="1.907801897">
+        <testcase classname="tests/content.test.ts" name="options, pros and cons &gt; adds, edits and removes them" time="0.169171522">
+        </testcase>
+        <testcase classname="tests/content.test.ts" name="options, pros and cons &gt; refuses an option that belongs to a different decision" time="0.501146643">
+        </testcase>
+        <testcase classname="tests/content.test.ts" name="criteria, ratings and scores &gt; scores complete options and updates as ratings and criteria change" time="0.615394484">
+        </testcase>
+        <testcase classname="tests/content.test.ts" name="criteria, ratings and scores &gt; rejects a rating outside 1 to 5" time="0.620412614">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/decisions.test.ts" timestamp="2026-12-22T10:22:52.034Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="1.03444634">
+        <testcase classname="tests/decisions.test.ts" name="decisions &gt; requires a session" time="0.02292129">
+        </testcase>
+        <testcase classname="tests/decisions.test.ts" name="decisions &gt; creates, reads, edits and deletes a decision" time="0.481574909">
+        </testcase>
+        <testcase classname="tests/decisions.test.ts" name="decisions &gt; lists the most recently updated decision first" time="0.107416856">
+        </testcase>
+        <testcase classname="tests/decisions.test.ts" name="decisions &gt; hides another user's decisions" time="0.420937018">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/lifecycle.test.ts" timestamp="2026-12-22T10:22:52.035Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="1.888939608">
+        <testcase classname="tests/lifecycle.test.ts" name="saving a final decision &gt; stores a snapshot and locks the comparison" time="0.259472012">
+        </testcase>
+        <testcase classname="tests/lifecycle.test.ts" name="saving a final decision &gt; refuses an option from outside the decision and leaves it open" time="0.116609246">
+        </testcase>
+        <testcase classname="tests/lifecycle.test.ts" name="saving a final decision &gt; discards the final record on reopen" time="0.448383922">
+        </testcase>
+        <testcase classname="tests/lifecycle.test.ts" name="reviews &gt; flags due and overdue decisions" time="0.827648211">
+        </testcase>
+        <testcase classname="tests/lifecycle.test.ts" name="reviews &gt; records an outcome once, after which the decision cannot be reopened" time="0.139599602">
+        </testcase>
+        <testcase classname="tests/lifecycle.test.ts" name="reviews &gt; refuses a review while the decision is open" time="0.095191303">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/reviewState.test.ts" timestamp="2026-12-22T10:22:52.036Z" hostname="runnervmee2he" tests="3" failures="0" errors="0" skipped="0" time="0.002619347">
+        <testcase classname="tests/reviewState.test.ts" name="reviewState &gt; is overdue after the review date and due on it" time="0.001168517">
+        </testcase>
+        <testcase classname="tests/reviewState.test.ts" name="reviewState &gt; applies only to decided decisions" time="0.000131216">
+        </testcase>
+        <testcase classname="tests/reviewState.test.ts" name="localToday &gt; formats the local calendar date with padding" time="0.000235552">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/schemas.test.ts" timestamp="2026-12-22T10:22:52.037Z" hostname="runnervmee2he" tests="15" failures="0" errors="0" skipped="0" time="0.007010524">
+        <testcase classname="tests/schemas.test.ts" name="registerSchema &gt; normalises the email and keeps the password exactly as typed" time="0.002723103">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="registerSchema &gt; rejects short passwords and passwords over 72 bytes" time="0.000585335">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="decision schemas &gt; trims text and stores an empty description as null" time="0.000229393">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="decision schemas &gt; rejects a blank title and an empty update" time="0.000235152">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="decision schemas &gt; leaves an omitted description untouched in an update" time="0.000119919">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="criterion schemas &gt; rejects the weight 0" time="0.000296083">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="criterion schemas &gt; rejects the weight 6" time="0.000109134">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="criterion schemas &gt; rejects the weight 2.5" time="0.000085548">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="criterion schemas &gt; rejects the weight 3" time="0.000303484">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="criterion schemas &gt; accepts a partial update" time="0.000150144">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="finalSchema &gt; accepts today as the review date" time="0.000433548">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="finalSchema &gt; rejects the review date 2000-01-01" time="0.000166399">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="finalSchema &gt; rejects the review date 2999-02-30" time="0.000096955">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="finalSchema &gt; rejects the review date 2999-13-01" time="0.000081842">
+        </testcase>
+        <testcase classname="tests/schemas.test.ts" name="finalSchema &gt; rejects the review date tomorrow" time="0.00010053">
+        </testcase>
+    </testsuite>
+    <testsuite name="backend/tests/scoring.test.ts" timestamp="2026-12-22T10:22:52.040Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="0.003189841">
+        <testcase classname="tests/scoring.test.ts" name="scoreOptions &gt; weights ratings and marks the highest complete option" time="0.001647604">
+        </testcase>
+        <testcase classname="tests/scoring.test.ts" name="scoreOptions &gt; marks every option tied on the highest total" time="0.00017402">
+        </testcase>
+        <testcase classname="tests/scoring.test.ts" name="scoreOptions &gt; never marks an incomplete option, even with the largest total" time="0.000158828">
+        </testcase>
+        <testcase classname="tests/scoring.test.ts" name="scoreOptions &gt; treats every option as incomplete when there are no criteria" time="0.000122844">
+        </testcase>
+    </testsuite>
+<testsuite name="frontend/tests/AuthPages.test.tsx" timestamp="2026-12-22T10:23:13.103Z" hostname="runnervmee2he" tests="3" failures="0" errors="0" skipped="0" time="0.544168953">
+        <testcase classname="tests/AuthPages.test.tsx" name="sign in and registration &gt; sends a signed-out visitor to the sign-in page" time="0.125139313">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/AuthPages.test.tsx" name="sign in and registration &gt; shows the server message for wrong details" time="0.249595573">
+        </testcase>
+        <testcase classname="tests/AuthPages.test.tsx" name="sign in and registration &gt; shows a field error when registering a short password" time="0.16786466">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/ComparisonView.test.tsx" timestamp="2026-12-22T10:23:13.105Z" hostname="runnervmee2he" tests="2" failures="0" errors="0" skipped="0" time="0.037310402">
+        <testcase classname="tests/ComparisonView.test.tsx" name="comparison view &gt; highlights every tied option and marks incomplete ones" time="0.033561287">
+        </testcase>
+        <testcase classname="tests/ComparisonView.test.tsx" name="comparison view &gt; explains what to add when there are no criteria" time="0.002631714">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/DecidePanel.test.tsx" timestamp="2026-12-22T10:23:13.105Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="0.369201415">
+        <testcase classname="tests/DecidePanel.test.tsx" name="decide and review &gt; requires an option and a review date" time="0.122538845">
+        </testcase>
+        <testcase classname="tests/DecidePanel.test.tsx" name="decide and review &gt; reopens a decided decision after confirmation" time="0.074034583">
+        </testcase>
+        <testcase classname="tests/DecidePanel.test.tsx" name="decide and review &gt; sends the outcome review" time="0.157959316">
+        </testcase>
+        <testcase classname="tests/DecidePanel.test.tsx" name="decide and review &gt; shows the choice with its outcome and no reopen once reviewed" time="0.012964758">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/DecisionListPage.test.tsx" timestamp="2026-12-22T10:23:13.106Z" hostname="runnervmee2he" tests="3" failures="0" errors="0" skipped="0" time="0.198541334">
+        <testcase classname="tests/DecisionListPage.test.tsx" name="decision list &gt; shows statuses and tells overdue apart from due today" time="0.067557082">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/DecisionListPage.test.tsx" name="decision list &gt; explains how to start when there are none" time="0.006726466">
+        </testcase>
+        <testcase classname="tests/DecisionListPage.test.tsx" name="decision list &gt; offers a retry when loading fails" time="0.11969937">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/DecisionPage.test.tsx" timestamp="2026-12-22T10:23:13.106Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="0.350556431">
+        <testcase classname="tests/DecisionPage.test.tsx" name="decision page &gt; adds an option and shows the returned decision" time="0.255382028">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/DecisionPage.test.tsx" name="decision page &gt; saves a rating as soon as it changes" time="0.064685656">
+        </testcase>
+        <testcase classname="tests/DecisionPage.test.tsx" name="decision page &gt; locks options once decided" time="0.020287141">
+        </testcase>
+        <testcase classname="tests/DecisionPage.test.tsx" name="decision page &gt; explains when the decision does not exist" time="0.008465624">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/client.test.ts" timestamp="2026-12-22T10:23:13.107Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.013671579">
+        <testcase classname="tests/client.test.ts" name="API client &gt; sends a rating to the exact API path and unwraps the decision" time="0.008478183">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="API client &gt; returns nothing for an empty 204 response" time="0.000457503">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="API client &gt; keeps the message and field errors from the API" time="0.001438066">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="API client &gt; reports an expired session" time="0.000767726">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="API client &gt; does not treat wrong sign-in details as an expired session" time="0.000651091">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="API client &gt; explains when the server cannot be reached" time="0.000552124">
+        </testcase>
+    </testsuite>
+    <testsuite name="frontend/tests/ui.test.tsx" timestamp="2026-12-22T10:23:13.108Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="0.183369721">
+        <testcase classname="tests/ui.test.tsx" name="UI kit &gt; disables a button while it is loading" time="0.084933918">
+        </testcase>
+        <testcase classname="tests/ui.test.tsx" name="UI kit &gt; links a field to its label and error" time="0.011382262">
+        </testcase>
+        <testcase classname="tests/ui.test.tsx" name="UI kit &gt; closes a dialog with the Escape key" time="0.023587315">
+        </testcase>
+        <testcase classname="tests/ui.test.tsx" name="UI kit &gt; moves between tabs with the arrow keys" time="0.062041907">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,33 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-git-test-112-ca864be5",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-git-test-112-ca864be5&branch=master",
+  "analysis": {
+    "ce_task_id": "AaKdR4bCqgBbS30DbPgz",
+    "status": "SUCCESS",
+    "processing_seconds": 0.7,
+    "analysis_id": "1d93753d-fd50-44a9-a12c-9e2952ac6627",
+    "executed_at": "2026-12-22T10:24:02+0000"
+  },
+  "summary": {
+    "total_issues": 0,
+    "exported_issues": 0,
+    "by_severity": {},
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "88.0",
+    "duplicated_lines_density": "3.6",
+    "ncloc": "2752"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [],
+  "rules": {}
+}
