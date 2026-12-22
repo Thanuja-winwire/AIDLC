@@ -3,15 +3,15 @@
   "total": {
    "lines": {
     "total": 1496,
-    "covered": 937,
+    "covered": 952,
     "skipped": 0,
-    "pct": 62.63
+    "pct": 63.63
    },
    "statements": {
     "total": 1496,
-    "covered": 937,
+    "covered": 952,
     "skipped": 0,
-    "pct": 62.63
+    "pct": 63.63
    },
    "functions": {
     "total": 121,
@@ -20,10 +20,10 @@
     "pct": 79.33
    },
    "branches": {
-    "total": 237,
-    "covered": 210,
+    "total": 240,
+    "covered": 214,
     "skipped": 0,
-    "pct": 88.6
+    "pct": 89.16
    },
    "branchesTrue": {
     "total": 0,
@@ -686,9 +686,9 @@
    "src/features/quizzes/quizService.ts": {
     "lines": {
      "total": 60,
-     "covered": 43,
+     "covered": 58,
      "skipped": 0,
-     "pct": 71.66
+     "pct": 96.66
     },
     "functions": {
      "total": 7,
@@ -698,15 +698,15 @@
     },
     "statements": {
      "total": 60,
-     "covered": 43,
+     "covered": 58,
      "skipped": 0,
-     "pct": 71.66
+     "pct": 96.66
     },
     "branches": {
-     "total": 12,
-     "covered": 9,
+     "total": 15,
+     "covered": 13,
      "skipped": 0,
-     "pct": 75
+     "pct": 86.66
     }
    },
    "src/features/reporting/reportingRepository.ts": {
