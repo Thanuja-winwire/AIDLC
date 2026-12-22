@@ -1,0 +1,273 @@
+name: aidlc-verify
+
+on:
+  push:
+    branches: ['aidlc/git-test-112']
+    paths: ['artifacts/verify/.aidlc-run-verify']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ---------- Backend API ----------
+      - name: Backend - install and set up
+        working-directory: code/backend
+        run: |
+          npm install
+          npm run setup
+
+      - name: Backend - type-check
+        if: ${{ !cancelled() }}
+        working-directory: code/backend
+        run: npm run typecheck
+
+      - name: Backend - build
+        if: ${{ !cancelled() }}
+        working-directory: code/backend
+        run: |
+          npm run build
+          test -f dist/server.js
+
+      - name: Backend - tests with coverage
+        if: ${{ !cancelled() }}
+        working-directory: code/backend
+        run: |
+          npx prisma generate
+          npx vitest run --coverage \
+            --coverage.reportOnFailure \
+            --coverage.reportsDirectory="${{ github.workspace }}/artifacts/verify/coverage/backend" \
+            --coverage.reporter=text --coverage.reporter=json-summary \
+            --coverage.reporter=html --coverage.reporter=lcov \
+            --reporter=default --reporter=junit --outputFile=test-results/junit.xml
+
+      # ---------- Web app ----------
+      - name: Web app - install
+        if: ${{ !cancelled() }}
+        working-directory: code/frontend
+        run: npm install
+
+      - name: Web app - type-check
+        if: ${{ !cancelled() }}
+        working-directory: code/frontend
+        run: npm run typecheck
+
+      - name: Web app - build
+        if: ${{ !cancelled() }}
+        working-directory: code/frontend
+        run: |
+          npm run build
+          test -f dist/index.html
+
+      - name: Web app - tests with coverage
+        if: ${{ !cancelled() }}
+        working-directory: code/frontend
+        run: |
+          npx vitest run --coverage \
+            --coverage.include='src/**/*.{ts,tsx}' \
+            --coverage.reportOnFailure \
+            --coverage.reportsDirectory="${{ github.workspace }}/artifacts/verify/coverage/frontend" \
+            --coverage.reporter=text --coverage.reporter=json-summary \
+            --coverage.reporter=html --coverage.reporter=lcov \
+            --reporter=default --reporter=junit --outputFile=test-results/junit.xml
+
+      - name: Combine test results
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts/verify
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          merged = ET.Element('testsuites')
+          totals = {'tests': 0, 'failures': 0, 'errors': 0}
+          for unit in ('backend', 'frontend'):
+              path = f'code/{unit}/test-results/junit.xml'
+              if not os.path.exists(path):
+                  print(f'No test results for {unit}')
+                  continue
+              for suite in ET.parse(path).getroot().iter('testsuite'):
+                  suite.set('name', f"{unit}/{suite.get('name')}")
+                  for key in totals:
+                      totals[key] += int(suite.get(key, 0))
+                  merged.append(suite)
+          for key, value in totals.items():
+              merged.set(key, str(value))
+          ET.ElementTree(merged).write('artifacts/verify/test-results.xml', encoding='utf-8', xml_declaration=True)
+          print(totals)
+          PY
+
+      # ---------- Both units running together ----------
+      - name: Integration checks (both units running)
+        if: ${{ !cancelled() }}
+        run: |
+          cat > "${{ runner.temp }}/integration.sh" <<'SCRIPT'
+          set -euo pipefail
+          BASE=http://localhost:5173
+          ORIGIN=http://localhost:5173
+          TMP=$(mktemp -d)
+          RUN=$(date +%s)
+
+          # req USER METHOD PATH EXPECTED_STATUS [JSON_BODY]
+          req() {
+            local args=(-s -o "$TMP/body" -w '%{http_code}' -X "$2" -H "Origin: $ORIGIN"
+                        -b "$TMP/$1.jar" -c "$TMP/$1.jar")
+            [ $# -ge 5 ] && args+=(-H 'Content-Type: application/json' -d "$5")
+            local status
+            status=$(curl "${args[@]}" "$BASE$3")
+            if [ "$status" != "$4" ]; then
+              echo "FAIL $2 $3: expected $4, got $status: $(cat "$TMP/body")" >&2
+              return 1
+            fi
+            cat "$TMP/body"
+          }
+          check() { echo "$1" | jq -e "$2" > /dev/null || { echo "FAIL check: $2" >&2; exit 1; }; }
+
+          # 1. Accounts
+          CREDS="{\"email\":\"a$RUN@example.com\",\"password\":\"correct-horse\"}"
+          req a POST /api/auth/register 201 "$CREDS" > /dev/null
+          req a POST /api/auth/register 409 "$CREDS" > /dev/null
+          req a POST /api/auth/login 200 "$CREDS" > /dev/null
+
+          # 2. Record and compare
+          D=$(req a POST /api/decisions 201 '{"title":"Choose a laptop"}')
+          ID=$(echo "$D" | jq -r .decision.id)
+          D=$(req a POST /api/decisions/$ID/options 201 '{"name":"Laptop A"}')
+          OPT=$(echo "$D" | jq -r '.decision.options[-1].id')
+          req a POST /api/decisions/$ID/options/$OPT/points 201 '{"type":"pro","text":"Light"}' > /dev/null
+          req a POST /api/decisions/$ID/options/$OPT/points 201 '{"type":"con","text":"Costly"}' > /dev/null
+          D=$(req a POST /api/decisions/$ID/criteria 201 '{"name":"Cost","weight":5}')
+          CRIT=$(echo "$D" | jq -r '.decision.criteria[-1].id')
+          D=$(req a PUT /api/decisions/$ID/options/$OPT/ratings/$CRIT 200 '{"value":4}')
+          check "$D" '.decision.options[0] | .total == 20 and .percentage == 80 and .complete and .isHighest'
+
+          # 3. Decide, reopen, decide again, review
+          FINAL="{\"optionId\":\"$OPT\",\"rationale\":\"Best fit\",\"reviewDate\":\"$(date +%F)\"}"
+          D=$(req a POST /api/decisions/$ID/final 200 "$FINAL")
+          check "$D" '.decision.status == "decided" and .decision.reviewState == "due"'
+          req a POST /api/decisions/$ID/final 409 "$FINAL" > /dev/null
+          req a POST /api/decisions/$ID/reopen 200 > /dev/null
+          req a POST /api/decisions/$ID/final 200 "$FINAL" > /dev/null
+          D=$(req a POST /api/decisions/$ID/review 200 '{"outcome":"Works well","successRating":4}')
+          check "$D" '.decision.status == "reviewed" and (.decision.final.snapshot.options | length) == 1'
+          req a POST /api/decisions/$ID/reopen 409 > /dev/null
+
+          # 4. Data isolation and origin check
+          req b POST /api/auth/register 201 "{\"email\":\"b$RUN@example.com\",\"password\":\"correct-horse\"}" > /dev/null
+          req b GET /api/decisions/$ID 404 > /dev/null
+          req b DELETE /api/decisions/$ID 404 > /dev/null
+          check "$(req b GET /api/decisions 200)" '.decisions | length == 0'
+          ORIGIN=http://evil.example
+          req a POST /api/decisions 403 '{"title":"x"}' > /dev/null
+          ORIGIN=http://localhost:5173
+
+          # 5. Delete and sign out
+          req a DELETE /api/decisions/$ID 204 > /dev/null
+          req a POST /api/auth/logout 204 > /dev/null
+          req a GET /api/decisions 401 > /dev/null
+
+          rm -rf "$TMP"
+          echo "ALL INTEGRATION CHECKS PASSED"
+          SCRIPT
+
+          (cd code/backend && npm start > /tmp/api.log 2>&1) &
+          (cd code/frontend && npm run dev > /tmp/web.log 2>&1) &
+          trap 'echo "--- API log ---"; cat /tmp/api.log; echo "--- Web log ---"; cat /tmp/web.log' EXIT
+          for i in $(seq 1 60); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:5173/api/auth/me)" = "401" ] && break
+            sleep 1
+          done
+          bash "${{ runner.temp }}/integration.sh"
+
+      # ---------- Dependency audit (report only) ----------
+      - name: Backend - dependency audit
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: code/backend
+        run: npm audit --omit=dev
+
+      - name: Web app - dependency audit
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: code/frontend
+        run: npm audit --omit=dev
+
+      # ---------- SonarQube (report only) ----------
+      - name: SonarQube - create project (if missing)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_CA864 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_CA864 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_CA864 }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_CA864 }}
+        run: |
+          code=$(curl -sS -o "${{ runner.temp }}/sonar-create.json" -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $SONAR_TOKEN" \
+            --data-urlencode "organization=$SONAR_ORG" \
+            --data-urlencode "project=$SONAR_PROJECT_KEY" \
+            --data-urlencode "name=$SONAR_PROJECT_KEY" \
+            --data-urlencode "visibility=private" \
+            "$SONAR_HOST_URL/api/projects/create")
+          echo "api/projects/create -> HTTP $code"; cat "${{ runner.temp }}/sonar-create.json"; echo
+
+      - name: SonarQube - scan
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: code
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_CA864 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_CA864 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_CA864 }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_CA864 }}
+          SONAR_BRANCH_MODE: ${{ vars.AIDLC_SONAR_BRANCH_MODE_CA864 }}
+        run: |
+          # lcov paths are relative to each unit; make them relative to code/
+          for unit in backend frontend; do
+            report="${{ github.workspace }}/artifacts/verify/coverage/$unit/lcov.info"
+            if [ -f "$report" ]; then sed -i "s|^SF:src/|SF:$unit/src/|" "$report"; fi
+          done
+          MAIN=$(python3 "${{ github.workspace }}/artifacts/verify/sonar/sonar-export.py" --scan-branch || true)
+          npx --yes @sonar/scan@5.0.2 \
+            -Dsonar.host.url="$SONAR_HOST_URL" \
+            -Dsonar.organization="$SONAR_ORG" \
+            -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+            -Dsonar.sources=backend/src,frontend/src \
+            -Dsonar.tests=backend/tests,frontend/tests \
+            -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/build/**,**/coverage/**,**/*.test.*,**/*.spec.*" \
+            -Dsonar.test.inclusions="**/*.test.*,**/*.spec.*" \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/backend/lcov.info,${{ github.workspace }}/artifacts/verify/coverage/frontend/lcov.info \
+            ${MAIN:+-Dsonar.branch.name="$MAIN"}
+
+      - name: SonarQube - export results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_CA864 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_CA864 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_CA864 }}
+        run: |
+          python3 artifacts/verify/sonar/sonar-export.py \
+            --report-task "${{ github.workspace }}" \
+            --out artifacts/verify/sonar/sonar-issues.json
+
+      - name: Commit coverage artifacts back to branch
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          git config user.email "aidlc-ci@pipeline"
+          git config user.name "AIDLC CI"
+          git add -f artifacts/verify/
+          git commit -m "ci: publish verify artifacts [skip ci]" || echo "Nothing to commit"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
