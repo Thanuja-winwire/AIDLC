@@ -3,10 +3,10 @@
 Unit: Portal API. Covers US-01 to US-13 (server side). Builds on the approved application architecture.
 
 ## Plan
-- [ ] Define domain entities and relationships (`domain-entities.md`)
-- [ ] Define business rules and validation (`business-rules.md`)
-- [ ] Define workflows for progress, grading and certificates (`business-logic-model.md`)
-- [ ] Define error handling for edge cases
+- [x] Define domain entities and relationships (`domain-entities.md`)
+- [x] Define business rules and validation (`business-rules.md`)
+- [x] Define workflows for progress, grading and certificates (`business-logic-model.md`)
+- [x] Define error handling for edge cases
 
 ## Questions
 
