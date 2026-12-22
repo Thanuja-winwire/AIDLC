@@ -5,12 +5,12 @@
 
 ## Steps
 
-- [ ] Define domain entities and their relationships
-- [ ] Define validation rules for every input
-- [ ] Define scoring, tie and incomplete-option logic
-- [ ] Define the status lifecycle (Open, Decided, Reviewed) and which actions each allows
-- [ ] Define the saved record and review-due logic
-- [ ] Define account, session, ownership and error rules
+- [x] Define domain entities and their relationships
+- [x] Define validation rules for every input
+- [x] Define scoring, tie and incomplete-option logic
+- [x] Define the status lifecycle (Open, Decided, Reviewed) and which actions each allows
+- [x] Define the saved record and review-due logic
+- [x] Define account, session, ownership and error rules
 
 ## Proposed rules (say if any are wrong)
 
