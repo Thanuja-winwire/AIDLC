@@ -19,12 +19,12 @@ It covers requirements FR-1 to FR-14 and user stories US-1 to US-10.
 ## Plan Steps
 
 - [x] Review the requirements, user stories and units
-- [ ] Define components and their responsibilities (`components.md`)
-- [ ] Define method signatures (`component-methods.md`)
-- [ ] Define services and how they work together (`services.md`)
-- [ ] Define dependencies, data flow and the API contract (`component-dependency.md`)
-- [ ] Combine these into one architecture document (`app-architecture.md`)
-- [ ] Check the design is complete and consistent with the stories
+- [x] Define components and their responsibilities (`components.md`)
+- [x] Define method signatures (`component-methods.md`)
+- [x] Define services and how they work together (`services.md`)
+- [x] Define dependencies, data flow and the API contract (`component-dependency.md`)
+- [x] Combine these into one architecture document (`app-architecture.md`)
+- [x] Check the design is complete and consistent with the stories
 
 ## Questions
 
