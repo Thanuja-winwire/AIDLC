@@ -17,7 +17,7 @@
 
 ## Steps
 
-- [ ] **Step 1: Foundation** (US-1 to US-10): project setup, styling, typed API client, sign-in state and shared UI components, with unit tests
+- [x] **Step 1: Foundation** (US-1 to US-10): project setup, styling, typed API client, sign-in state and shared UI components, with unit tests
 - [ ] **Step 2: Screens** (US-1 to US-10): sign-in pages, decision list, decision page and its tabs, with empty, loading, error and locked states, and tests
 - [ ] **Step 3: Documentation**: setup guides and unit summary (`artifacts/build/web-app/docs/summary.md`)
 
