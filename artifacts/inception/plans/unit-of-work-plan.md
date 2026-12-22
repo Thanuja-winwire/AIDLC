@@ -7,12 +7,12 @@ The approved execution plan splits the portal into two units, built API first:
 2. **Portal Web** (React, TypeScript): the Learner, Instructor and Administrator screens
 
 ## Plan Steps
-- [ ] Define both units and their responsibilities (`unit-of-work.md`)
-- [ ] Document how the code is organised (`unit-of-work.md`)
-- [ ] Record dependencies and build order (`unit-of-work-dependency.md`)
-- [ ] Map stories US-01 to US-13 to the units (`unit-of-work-story-map.md`)
-- [ ] Check unit boundaries and dependencies
-- [ ] Confirm every story is assigned
+- [x] Define both units and their responsibilities (`unit-of-work.md`)
+- [x] Document how the code is organised (`unit-of-work.md`)
+- [x] Record dependencies and build order (`unit-of-work-dependency.md`)
+- [x] Map stories US-01 to US-13 to the units (`unit-of-work-story-map.md`)
+- [x] Check unit boundaries and dependencies
+- [x] Confirm every story is assigned
 
 ## Decisions Already Settled
 - **Grouping:** by application layer (API and web app), as approved in the execution plan.
