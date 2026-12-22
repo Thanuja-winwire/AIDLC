@@ -9,12 +9,12 @@
 | Persona based | Highlights different needs | Adds little, as there is one user role |
 
 ## Steps
-- [ ] Confirm the breakdown approach and level of detail from the answers below
-- [ ] Generate `personas.md` with user archetypes and characteristics
-- [ ] Generate `stories.md` with stories that follow INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable)
-- [ ] Include acceptance criteria for each story
-- [ ] Map personas to the relevant stories
-- [ ] Check that every requirement from FR-1 to FR-14 is covered
+- [x] Confirm the breakdown approach and level of detail from the answers below
+- [x] Generate `personas.md` with user archetypes and characteristics
+- [x] Generate `stories.md` with stories that follow INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable)
+- [x] Include acceptance criteria for each story
+- [x] Map personas to the relevant stories
+- [x] Check that every requirement from FR-1 to FR-14 is covered
 
 Story headings use the form `### US-<n>: <short action title> (<FR ids>)`.
 
