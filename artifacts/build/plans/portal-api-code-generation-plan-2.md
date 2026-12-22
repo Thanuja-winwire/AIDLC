@@ -15,7 +15,7 @@ This plan is the single source of truth for generating Portal API.
 - [x] **Step 1: Foundation** (version 1, carried over). Project setup, configuration, database schema, shared errors and validation, data access.
 - [x] **Step 2: Business logic and API** (version 1, carried over). Access control, services, routes, certificate PDF, first administrator script, tests.
 - [x] **Step 3: Documentation** (version 1, carried over). Setup guide and unit summary.
-- [ ] **Step 4: Certificate verification** (version 2). Public lookup, lookup limit, address on the PDF, configuration, tests, setup guide and unit summary (`artifacts/build/portal-api/docs/code-summary-2.md`). Stories: US-02, US-06, US-14 to US-16.
+- [x] **Step 4: Certificate verification** (version 2). Public lookup, lookup limit, address on the PDF, configuration, tests, setup guide and unit summary (`artifacts/build/portal-api/docs/code-summary-2.md`). Stories: US-02, US-06, US-14 to US-16.
 
 Layering follows the architecture: routes validate input, services apply rules, only repositories use Prisma. Nothing is run during code generation; compiling, starting and testing are covered by Build and Test and run in Verify.
 
