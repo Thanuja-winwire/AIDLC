@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  LEARNER
+  INSTRUCTOR
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  sessions     Session[]
+  courses      Course[]
+  enrollments  Enrollment[]
+  completions  LessonCompletion[]
+  attempts     QuizAttempt[]
+  certificates Certificate[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model Course {
+  id           String    @id @default(uuid())
+  instructorId String
+  title        String
+  description  String
+  published    Boolean   @default(false)
+  removedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  instructor   User          @relation(fields: [instructorId], references: [id])
+  lessons      Lesson[]
+  quizzes      Quiz[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+
+  @@index([instructorId])
+}
+
+model Lesson {
+  id        String    @id @default(uuid())
+  courseId  String
+  title     String
+  content   String
+  videoUrl  String?
+  position  Int
+  removedAt DateTime?
+
+  course      Course             @relation(fields: [courseId], references: [id])
+  completions LessonCompletion[]
+
+  @@index([courseId])
+}
+
+model Quiz {
+  id        String    @id @default(uuid())
+  courseId  String
+  title     String
+  passMark  Int       @default(70)
+  createdAt DateTime  @default(now())
+  removedAt DateTime?
+
+  course    Course        @relation(fields: [courseId], references: [id])
+  questions Question[]
+  attempts  QuizAttempt[]
+
+  @@index([courseId])
+}
+
+model Question {
+  id       String @id @default(uuid())
+  quizId   String
+  text     String
+  position Int
+
+  quiz    Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options Option[]
+
+  @@index([quizId])
+}
+
+model Option {
+  id         String  @id @default(uuid())
+  questionId String
+  text       String
+  isCorrect  Boolean
+  position   Int
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+}
+
+model Enrollment {
+  id         String   @id @default(uuid())
+  learnerId  String
+  courseId   String
+  enrolledAt DateTime @default(now())
+
+  learner User   @relation(fields: [learnerId], references: [id])
+  course  Course @relation(fields: [courseId], references: [id])
+
+  @@unique([learnerId, courseId])
+  @@index([courseId])
+}
+
+model LessonCompletion {
+  id          String   @id @default(uuid())
+  learnerId   String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  learner User   @relation(fields: [learnerId], references: [id])
+  lesson  Lesson @relation(fields: [lessonId], references: [id])
+
+  @@unique([learnerId, lessonId])
+  @@index([lessonId])
+}
+
+model QuizAttempt {
+  id           String   @id @default(uuid())
+  learnerId    String
+  quizId       String
+  scorePercent Int
+  passed       Boolean
+  submittedAt  DateTime @default(now())
+
+  learner User @relation(fields: [learnerId], references: [id])
+  quiz    Quiz @relation(fields: [quizId], references: [id])
+
+  @@index([learnerId, quizId])
+  @@index([quizId])
+}
+
+model Certificate {
+  id          String   @id @default(uuid())
+  learnerId   String
+  courseId    String
+  number      String   @unique
+  learnerName String
+  courseTitle String
+  completedAt DateTime @default(now())
+
+  learner User   @relation(fields: [learnerId], references: [id])
+  course  Course @relation(fields: [courseId], references: [id])
+
+  @@unique([learnerId, courseId])
+  @@index([courseId])
+}
