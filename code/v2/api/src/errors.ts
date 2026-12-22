@@ -9,6 +9,7 @@ export type ErrorCode =
   | 'NO_LESSONS'
   | 'QUIZ_CHANGED'
   | 'CANNOT_DEACTIVATE_SELF'
+  | 'RATE_LIMITED'
   | 'INTERNAL_ERROR';
 
 /** An expected failure, returned to the client as `{ error: { code, message, fields? } }`. */
@@ -39,4 +40,6 @@ export const errors = {
     new AppError(409, 'QUIZ_CHANGED', 'This quiz has changed. Reload it and try again.'),
   cannotDeactivateSelf: () =>
     new AppError(409, 'CANNOT_DEACTIVATE_SELF', 'You cannot deactivate your own account.'),
+  rateLimited: () =>
+    new AppError(429, 'RATE_LIMITED', 'Too many lookups. Please try again later.'),
 };

@@ -153,6 +153,7 @@ describe('API against PostgreSQL', () => {
       .send({ answers: [{ questionId: question.id, optionId: right.id }] })
       .expect(201);
     const certificateId: string = attempt.body.certificate.id;
+    const certificateNumber: string = attempt.body.certificate.number;
 
     const report = await instructor.get(`${coursePath}/progress`).expect(200);
     expect(report.body.learners[0].progress.completed).toBe(true);
@@ -164,6 +165,18 @@ describe('API against PostgreSQL', () => {
       .get(`/api/certificates/${certificateId}/pdf`)
       .expect('Content-Type', /application\/pdf/)
       .expect(200);
+
+    // A visitor with no session can still verify it, although the course has been removed.
+    const verified = await request(app)
+      .get(`/api/verify/${certificateNumber.toLowerCase()}`)
+      .expect(200);
+    expect(verified.body.certificate).toEqual({
+      number: certificateNumber,
+      learnerName: 'Lee',
+      courseTitle: 'Safety',
+      completedAt: attempt.body.certificate.completedAt,
+    });
+    await request(app).get('/api/verify/MLP-1999-22222222').expect(404);
 
     await admin
       .post(`/api/admin/users/${staff.body.user.id}/deactivate`)

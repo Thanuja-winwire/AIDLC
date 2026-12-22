@@ -16,6 +16,7 @@ interface Dependencies {
   learning: LearningRepository;
   users: UserRepository;
   now: () => Date;
+  verificationUrl: string;
 }
 
 // Leaves out characters that are easily confused, such as 0 and O.
@@ -38,7 +39,7 @@ export function toCertificate(record: CertificateRecord): Certificate {
 }
 
 export function createCertificateService(deps: Dependencies) {
-  const { certificates, courses, quizzes, learning, users, now } = deps;
+  const { certificates, courses, quizzes, learning, users, now, verificationUrl } = deps;
 
   /** The only place certificates are created. Returns null if the learner is not eligible. */
   async function issueIfEligible(
@@ -93,7 +94,10 @@ export function createCertificateService(deps: Dependencies) {
     async pdf(learnerId: string, certificateId: string) {
       const record = await certificates.findOwned(certificateId, learnerId);
       if (!record) throw errors.notFound('Certificate');
-      return { number: record.number, content: await renderCertificate(record) };
+      return {
+        number: record.number,
+        content: await renderCertificate(record, verificationUrl),
+      };
     },
   };
 }

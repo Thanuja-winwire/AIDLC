@@ -1,6 +1,6 @@
 import cookieParser from 'cookie-parser';
 import express, { Express } from 'express';
-import type { Config } from './config';
+import { Config, DEFAULT_VERIFICATION_URL } from './config';
 import type { Db } from './db';
 import { errors } from './errors';
 import { accountRoutes } from './features/accounts/accountRoutes';
@@ -31,7 +31,10 @@ import { createReportingService } from './features/reporting/reportingService';
 import { createUserRepository, UserRepository } from './features/users/userRepository';
 import { userRoutes } from './features/users/userRoutes';
 import { createUserService } from './features/users/userService';
+import { verificationRoutes } from './features/verification/verificationRoutes';
+import { createVerificationService } from './features/verification/verificationService';
 import { errorHandler } from './middleware/errorHandler';
+import { createLookupLimiter } from './middleware/lookupLimiter';
 import { originCheck } from './middleware/originCheck';
 
 export interface Repositories {
@@ -59,10 +62,15 @@ export function createRepositories(db: Db): Repositories {
 export interface ServiceOptions {
   passwordHasher?: PasswordHasher;
   now?: () => Date;
+  verificationUrl?: string;
 }
 
 export function createServices(repositories: Repositories, options: ServiceOptions = {}) {
-  const { passwordHasher = bcryptHasher, now = () => new Date() } = options;
+  const {
+    passwordHasher = bcryptHasher,
+    now = () => new Date(),
+    verificationUrl = DEFAULT_VERIFICATION_URL,
+  } = options;
   const { users, sessions, courses, quizzes, learning, reporting } = repositories;
 
   const certificates = createCertificateService({
@@ -72,6 +80,7 @@ export function createServices(repositories: Repositories, options: ServiceOptio
     learning,
     users,
     now,
+    verificationUrl,
   });
 
   return {
@@ -82,26 +91,36 @@ export function createServices(repositories: Repositories, options: ServiceOptio
     learning: createLearningService({ courses, quizzes, learning, certificates }),
     certificates,
     reporting: createReportingService({ courses, quizzes, reporting }),
+    verification: createVerificationService({ certificates: repositories.certificates }),
   };
 }
 
-export interface AppOptions extends ServiceOptions {
-  config: Pick<Config, 'webOrigin' | 'isProduction'>;
+export interface AppOptions extends Omit<ServiceOptions, 'verificationUrl'> {
+  config: Pick<Config, 'webOrigin' | 'isProduction'> &
+    Partial<Pick<Config, 'verificationUrl' | 'trustProxyHops'>>;
   repositories: Repositories;
 }
 
 export function createApp({ config, repositories, ...options }: AppOptions): Express {
-  const services = createServices(repositories, options);
+  const services = createServices(repositories, {
+    ...options,
+    verificationUrl: config.verificationUrl,
+  });
   const { accounts } = services;
+  const limiter = createLookupLimiter(options.now ?? (() => new Date()));
   const app = express();
 
   app.disable('x-powered-by');
+  // Decides which address the lookup limit counts.
+  app.set('trust proxy', config.trustProxyHops ?? 0);
   app.use(cookieParser());
   app.use(originCheck(config.webOrigin));
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  // Public, and mounted first so that no session is ever read for a lookup.
+  app.use('/api', verificationRoutes(services.verification, limiter));
   app.use('/api', accountRoutes(accounts, config));
   app.use('/api', userRoutes(services.users, accounts));
   app.use('/api', courseRoutes(services.courses, accounts));

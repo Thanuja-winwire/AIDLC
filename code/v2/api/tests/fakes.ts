@@ -270,6 +270,8 @@ export function createFakeRepositories() {
         store.certificates.find(
           (item) => item.id === certificateId && item.learnerId === learnerId,
         ) ?? null,
+      findByNumber: async (number) =>
+        store.certificates.find((item) => item.number === number) ?? null,
       listByLearner: async (learnerId) =>
         store.certificates.filter((item) => item.learnerId === learnerId).reverse(),
       async create(certificate) {

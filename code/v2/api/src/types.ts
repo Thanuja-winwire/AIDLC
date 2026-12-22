@@ -135,6 +135,14 @@ export interface Certificate {
   completedAt: string;
 }
 
+/** What a visitor sees when verifying a certificate. Exactly these four fields, never more. */
+export interface VerifiedCertificate {
+  number: string;
+  learnerName: string;
+  courseTitle: string;
+  completedAt: string;
+}
+
 export interface CompletionResponse {
   progress: Progress;
   certificate: Certificate | null;

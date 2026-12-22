@@ -1,7 +1,23 @@
+import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { renderCertificate } from '../src/features/certificates/pdfRenderer';
 import { createTestWorld } from './fakes';
 
 const lesson = { title: 'Extra', content: 'More', videoUrl: null };
+
+/** The text drawn in a PDF, which pdfkit stores as hex strings inside compressed streams. */
+function pdfText(pdf: Buffer): string {
+  const streams = pdf.toString('latin1').matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g);
+  return Array.from(streams, ([, data]) => inflateSync(Buffer.from(data, 'latin1')).toString())
+    .flatMap((stream) =>
+      Array.from(stream.matchAll(/<([0-9a-fA-F]+)>/g), ([, hex]) =>
+        Buffer.from(hex, 'hex').toString('latin1'),
+      ),
+    )
+    .join('');
+}
+
+const pageCount = (pdf: Buffer) => pdf.toString('latin1').match(/\/Type \/Page(?!s)/g)!.length;
 
 async function setup() {
   const world = createTestWorld(() => new Date('2027-03-01T10:00:00Z'));
@@ -54,5 +70,30 @@ describe('certificate service', () => {
     await expect(services.certificates.pdf(stranger.id, certificate!.id)).rejects.toMatchObject({
       code: 'NOT_FOUND',
     });
+  });
+
+  it('prints the verification page address on the PDF', async () => {
+    const { services, learner, courseId, lessonId } = await setup();
+    const { certificate } = await services.learning.completeLesson(learner.id, courseId, lessonId);
+
+    const { content } = await services.certificates.pdf(learner.id, certificate!.id);
+
+    expect(pdfText(content)).toContain(
+      'Verify this certificate at http://localhost:5173/verify',
+    );
+    expect(pageCount(content)).toBe(1);
+  });
+
+  it('stays on one page with the longest names', async () => {
+    const pdf = await renderCertificate(
+      {
+        number: 'MLP-2027-ABCD2345',
+        learnerName: 'W'.repeat(100),
+        courseTitle: 'W'.repeat(150),
+        completedAt: new Date('2027-03-01T10:00:00Z'),
+      },
+      'https://learning.meridian.example.com/verify',
+    );
+    expect(pageCount(pdf)).toBe(1);
   });
 });

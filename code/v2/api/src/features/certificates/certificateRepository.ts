@@ -16,6 +16,8 @@ export interface CertificateRecord extends NewCertificate {
 export interface CertificateRepository {
   find(learnerId: string, courseId: string): Promise<CertificateRecord | null>;
   findOwned(certificateId: string, learnerId: string): Promise<CertificateRecord | null>;
+  /** Exact match on the whole certificate number. */
+  findByNumber(number: string): Promise<CertificateRecord | null>;
   /** Newest first. */
   listByLearner(learnerId: string): Promise<CertificateRecord[]>;
   /**
@@ -34,6 +36,8 @@ export function createCertificateRepository(db: Db): CertificateRepository {
 
     findOwned: (certificateId, learnerId) =>
       db.certificate.findFirst({ where: { id: certificateId, learnerId } }),
+
+    findByNumber: (number) => db.certificate.findUnique({ where: { number } }),
 
     listByLearner: (learnerId) =>
       db.certificate.findMany({ where: { learnerId }, orderBy: { completedAt: 'desc' } }),

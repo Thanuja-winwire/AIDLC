@@ -1,23 +1,23 @@
 # Meridian Learning Portal API
 
-The server for the Meridian Learning Portal. It holds the data and enforces the rules for accounts, courses, quizzes, progress, certificates and reporting.
+The server for the Meridian Learning Portal. It holds the data and enforces the rules for accounts, courses, quizzes, progress, certificates, certificate verification and reporting.
 
 Built with Node.js, TypeScript, Express 5, Prisma and PostgreSQL.
 
 ## Requirements
 
 - Node.js 20 or later
-- PostgreSQL 16, either your own or the Docker setup in `code/docker-compose.yml`
+- PostgreSQL 16, either your own or the Docker setup in `docker-compose.yml`, in the folder above this one
 
 ## Local setup
 
-Start the database from the `code/` folder:
+Start the database from the folder above this one:
 
 ```bash
 docker compose up -d
 ```
 
-Then, from `code/api/`:
+Then, from the `api/` folder:
 
 ```bash
 cp .env.example .env
@@ -52,8 +52,24 @@ If an administrator already exists, nothing changes. Learners register themselve
 | `DATABASE_URL` | Always | none | PostgreSQL connection string |
 | `PORT` | No | `4000` | Port the API listens on |
 | `WEB_ORIGIN` | In production | `http://localhost:5173` | The only origin allowed to make changes |
+| `VERIFICATION_URL` | In production | `http://localhost:5173/verify` | The web app's `/verify` page, printed on certificate PDFs |
+| `TRUST_PROXY_HOPS` | No | `0` | Number of reverse proxies in front of the API |
 | `NODE_ENV` | No | none | `production` sends the session cookie over HTTPS only |
 | `TEST_DATABASE_URL` | Integration test | none | A schema other than `public` |
+
+## Certificate verification
+
+Anyone can look up a certificate by its number, without signing in:
+
+```bash
+curl http://localhost:4000/api/verify/MLP-2027-ABCD2345
+```
+
+The answer holds only the certificate number, learner name, course title and completion date. Letter case and surrounding spaces are ignored. An unknown or badly formed number gives 404.
+
+Each client address can make 10 lookups in any 60 seconds. After that the API answers 429 with a `Retry-After` header. The counts are held in memory: they reset on restart and are not shared between several API instances.
+
+Set `TRUST_PROXY_HOPS` to match the real number of proxies. If it is too low, visitors share one limit. If it is too high, a visitor can fake their address and avoid the limit. In local development all visitors reach the API through the web app's proxy, so they share one limit.
 
 ## Calling the API directly
 
@@ -84,16 +100,18 @@ curl -b cookies.txt http://localhost:4000/api/auth/me
 
 ## Production notes
 
-- Set `DATABASE_URL`, `WEB_ORIGIN` and `NODE_ENV=production`, and serve over HTTPS.
+- Set `DATABASE_URL`, `WEB_ORIGIN`, `VERIFICATION_URL` and `NODE_ENV=production`, and serve over HTTPS.
+- Set `TRUST_PROXY_HOPS` if the API runs behind reverse proxies.
 - Run `npm run build`, `npm run db:migrate`, then `npm start`.
 - `db:migrate`, `admin:create` and the install step use development dependencies (`prisma`, `tsx`), so do not install with `--omit=dev`.
+- `admin:create` reads the same settings, so it needs `VERIFICATION_URL` in production too.
 
 ## Layout
 
 ```text
 src/
   features/<area>/   routes, service and repository for each area
-  middleware/        access control, origin check, error handling
+  middleware/        access control, origin check, lookup limit, error handling
   app.ts             wires everything together
   server.ts          entry point
 prisma/              data model and migrations
