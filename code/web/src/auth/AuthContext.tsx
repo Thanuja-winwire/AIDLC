@@ -13,6 +13,8 @@ interface AuthState {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  /** Applies saved changes to the signed-in user's own details. */
+  updateUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
@@ -63,7 +65,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, retry, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, loading, error, retry, login, register, logout, updateUser: setUser }}
+    >
       {children}
     </AuthContext.Provider>
   );
