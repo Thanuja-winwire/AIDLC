@@ -13,10 +13,10 @@ Version 2 adds public certificate verification (US-14 to US-16) and the verifica
 - [x] Define error handling for edge cases
 
 ### Version 2
-- [ ] Define the data a public lookup may return
-- [ ] Define certificate ID matching and lookup limit rules
-- [ ] Define the lookup workflow and the PDF verification address
-- [ ] Define error handling for unknown, badly formed and over-limit lookups
+- [x] Define the data a public lookup may return
+- [x] Define certificate ID matching and lookup limit rules
+- [x] Define the lookup workflow and the PDF verification address
+- [x] Define error handling for unknown, badly formed and over-limit lookups
 
 ## Questions
 
