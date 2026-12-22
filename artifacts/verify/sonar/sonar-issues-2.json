@@ -1,0 +1,76 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-lms-meridian-c8960aa8",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-lms-meridian-c8960aa8&branch=master",
+  "analysis": {
+    "ce_task_id": "AaKdBotGjC73ujlQAnqb",
+    "status": "SUCCESS",
+    "processing_seconds": 0.5,
+    "analysis_id": "1adb50c4-f667-4867-9cc5-27a596d9b85f",
+    "executed_at": "2026-12-22T09:13:03+0000"
+  },
+  "summary": {
+    "total_issues": 0,
+    "exported_issues": 0,
+    "by_severity": {},
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "75.5",
+    "duplicated_lines_density": "4.5",
+    "ncloc": "5822"
+  },
+  "quality_gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_coverage",
+        "comparator": "LT",
+        "threshold": "80",
+        "actual": "98.1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "threshold": "3",
+        "actual": "0.0",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "threshold": "100",
+        "actual": "100.0",
+        "status": "OK"
+      }
+    ]
+  },
+  "files": [],
+  "rules": {}
+}
