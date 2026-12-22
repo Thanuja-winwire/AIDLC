@@ -17,7 +17,7 @@ This plan is the single source of truth for generating Portal Web. It is built a
 - [x] **Step 1: Foundation and sign-in** (version 1, carried over). Stories: US-01, US-02.
 - [x] **Step 2: Learner screens** (version 1, carried over). Stories: US-03 to US-06.
 - [x] **Step 3: Instructor and Administrator screens, and documentation** (version 1, carried over). Stories: US-07 to US-13.
-- [ ] **Step 4: Verification page** (version 2). Public page, sign-in link, routes, API call, tests, repository setup guide and unit summary (`artifacts/build/portal-web/docs/code-summary-2.md`). Stories: US-02, US-14 to US-16.
+- [x] **Step 4: Verification page** (version 2). Public page, sign-in link, routes, API call, tests, repository setup guide and unit summary (`artifacts/build/portal-web/docs/code-summary-2.md`). Stories: US-02, US-14 to US-16.
 
 ## Step 4 Changes
 
