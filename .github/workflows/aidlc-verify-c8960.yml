@@ -35,34 +35,34 @@ jobs:
           node-version: '20'
 
       - name: Install portal-api
-        working-directory: code/api
+        working-directory: code/v2/api
         run: |
           cp .env.example .env
           npm install
 
       - name: Install portal-web
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: npm install
 
       - name: Type check portal-api
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: npm run typecheck
 
       - name: Build portal-api
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: npm run build
 
       - name: Apply migrations
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: npm run db:migrate
 
       - name: Check migration matches data model
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: |
           set -a; . ./.env; set +a
           npx prisma migrate diff \
@@ -72,47 +72,47 @@ jobs:
 
       - name: Type check portal-web
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: npm run typecheck
 
       - name: Build portal-web
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: npm run build
 
       - name: Unit tests portal-api
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: |
           npx vitest run \
             --coverage.enabled \
             --coverage.reportOnFailure=true \
-            --coverage.reportsDirectory="$GITHUB_WORKSPACE/artifacts/verify/coverage/api" \
+            --coverage.reportsDirectory="$GITHUB_WORKSPACE/artifacts/verify/coverage-2/api" \
             --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=lcovonly \
             --reporter=default --reporter=junit \
             --outputFile.junit="$RUNNER_TEMP/junit-api-unit.xml"
 
       - name: Unit tests portal-web
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: |
           npx vitest run \
             --coverage.enabled \
             --coverage.reportOnFailure=true \
-            --coverage.reportsDirectory="$GITHUB_WORKSPACE/artifacts/verify/coverage/web" \
+            --coverage.reportsDirectory="$GITHUB_WORKSPACE/artifacts/verify/coverage-2/web" \
             --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=lcovonly \
             --reporter=default --reporter=junit \
             --outputFile.junit="$RUNNER_TEMP/junit-web-unit.xml"
 
       - name: Integration test (API against PostgreSQL)
         if: ${{ !cancelled() }}
-        working-directory: code/api
+        working-directory: code/v2/api
         run: |
           npm run test:integration -- \
             --reporter=default --reporter=junit \
             --outputFile.junit="$RUNNER_TEMP/junit-api-integration.xml"
 
-      - name: Smoke test (both applications together)
+      - name: Smoke test (both applications and public lookup)
         if: ${{ !cancelled() }}
         env:
           ADMIN_NAME: Portal Admin
@@ -120,11 +120,11 @@ jobs:
           ADMIN_PASSWORD: password123
         run: |
           set -euo pipefail
-          (cd code/api && npm run admin:create)
+          (cd code/v2/api && npm run admin:create)
 
-          (cd code/api && exec node dist/src/server.js) > "$RUNNER_TEMP/api.log" 2>&1 &
+          (cd code/v2/api && exec node dist/src/server.js) > "$RUNNER_TEMP/api.log" 2>&1 &
           API_PID=$!
-          (cd code/web && exec node_modules/.bin/vite) > "$RUNNER_TEMP/web.log" 2>&1 &
+          (cd code/v2/web && exec node_modules/.bin/vite) > "$RUNNER_TEMP/web.log" 2>&1 &
           WEB_PID=$!
           trap 'kill $API_PID $WEB_PID 2>/dev/null || true; echo "--- api.log"; cat "$RUNNER_TEMP/api.log"; echo "--- web.log"; cat "$RUNNER_TEMP/web.log"' EXIT
 
@@ -141,10 +141,22 @@ jobs:
           curl -sSf -b "$JAR" "$WEB/api/admin/users"; echo
           curl -sSf -b "$JAR" "$WEB/api/manage/courses"; echo
 
+          # Public lookup, no session: 10 unknown IDs give 404, the 11th is limited
+          curl -sSf "$WEB/verify/MLP-1999-22222222" > /dev/null
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$WEB/api/verify/MLP-1999-22222222")
+            echo "Lookup $i: $code"
+            [ "$code" = "404" ] || { echo "Lookup $i: expected 404, got $code"; exit 1; }
+          done
+          code=$(curl -s -D "$RUNNER_TEMP/limit.txt" -o /dev/null -w '%{http_code}' "$WEB/api/verify/MLP-1999-22222222")
+          echo "Lookup 11: $code"
+          [ "$code" = "429" ] || { echo "Expected 429, got $code"; exit 1; }
+          grep -i '^retry-after:' "$RUNNER_TEMP/limit.txt"
+
       - name: Combine test results and coverage
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p artifacts/verify/coverage
+          mkdir -p artifacts/verify/coverage-2
           python3 -I - <<'EOF'
           import json, os
           import xml.etree.ElementTree as ET
@@ -165,26 +177,26 @@ jobs:
                   root.append(suite)
           for key, value in totals.items():
               root.set(key, str(value))
-          ET.ElementTree(root).write("artifacts/verify/test-results.xml", encoding="utf-8", xml_declaration=True)
+          ET.ElementTree(root).write("artifacts/verify/test-results-2.xml", encoding="utf-8", xml_declaration=True)
           print("Totals:", totals)
 
           summary = {}
           for unit in ("api", "web"):
-              path = f"artifacts/verify/coverage/{unit}/coverage-summary.json"
+              path = f"artifacts/verify/coverage-2/{unit}/coverage-summary.json"
               if os.path.exists(path):
                   with open(path) as handle:
                       data = json.load(handle)
                   summary[unit] = {
                       "total": data.pop("total"),
-                      "files": {k.split(f"/code/{unit}/")[-1]: v for k, v in data.items()},
+                      "files": {k.split(f"/code/v2/{unit}/")[-1]: v for k, v in data.items()},
                   }
-          with open("artifacts/verify/coverage/coverage.json", "w") as handle:
+          with open("artifacts/verify/coverage-2/coverage.json", "w") as handle:
               json.dump(summary, handle, indent=1)
           for unit, data in summary.items():
               print(unit, {k: v["pct"] for k, v in data["total"].items()})
           EOF
           for unit in api web; do
-            file="artifacts/verify/coverage/$unit/lcov.info"
+            file="artifacts/verify/coverage-2/$unit/lcov.info"
             if [ -f "$file" ]; then sed -i "s|^SF:src/|SF:$unit/src/|" "$file"; fi
           done
 
@@ -209,7 +221,7 @@ jobs:
       - name: SonarQube - scan
         if: ${{ !cancelled() }}
         continue-on-error: true
-        working-directory: code
+        working-directory: code/v2
         env:
           SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_C8960 }}
           SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_C8960 }}
@@ -225,7 +237,7 @@ jobs:
             -Dsonar.sources=api/src,api/scripts,web/src \
             -Dsonar.tests=api/tests,web/tests \
             -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/build/**,**/coverage/**" \
-            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/api/lcov.info,${{ github.workspace }}/artifacts/verify/coverage/web/lcov.info \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage-2/api/lcov.info,${{ github.workspace }}/artifacts/verify/coverage-2/web/lcov.info \
             ${MAIN:+-Dsonar.branch.name="$MAIN"}
 
       - name: SonarQube - export results
@@ -238,7 +250,7 @@ jobs:
         run: |
           python3 artifacts/verify/sonar/sonar-export.py \
             --report-task "${{ github.workspace }}" \
-            --out artifacts/verify/sonar/sonar-issues.json
+            --out artifacts/verify/sonar/sonar-issues-2.json
 
       - name: Commit coverage artifacts back to branch
         if: ${{ !cancelled() }}
