@@ -10,12 +10,12 @@ Two units from Inception: **portal-api** (Node.js, Express, TypeScript, PostgreS
 - Detailed business rules are left to Functional Design.
 
 ## Plan
-- [ ] Generate `components.md` with component definitions and responsibilities
-- [ ] Generate `component-methods.md` with method signatures and input and output types
-- [ ] Generate `services.md` with service definitions and how they work together
-- [ ] Generate `component-dependency.md` with dependencies, communication and data flow
-- [ ] Generate `app-architecture.md` consolidating the design, including the API endpoint contract
-- [ ] Check the design covers all 13 stories and is consistent
+- [x] Generate `components.md` with component definitions and responsibilities
+- [x] Generate `component-methods.md` with method signatures and input and output types
+- [x] Generate `services.md` with service definitions and how they work together
+- [x] Generate `component-dependency.md` with dependencies, communication and data flow
+- [x] Generate `app-architecture.md` consolidating the design, including the API endpoint contract
+- [x] Check the design covers all 13 stories and is consistent
 
 ## Design Questions
 
