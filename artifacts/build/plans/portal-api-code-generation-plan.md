@@ -13,7 +13,7 @@ This plan is the single source of truth for generating Portal API.
 
 ## Steps
 
-- [ ] **Step 1: Foundation.** Project setup, configuration, database schema and first migration, shared errors and validation, data access for every feature, validation tests. Stories: US-01 to US-13.
+- [x] **Step 1: Foundation.** Project setup, configuration, database schema and first migration, shared errors and validation, data access for every feature, validation tests. Stories: US-01 to US-13.
 - [ ] **Step 2: Business logic and API.** Access control, services, routes, certificate PDF, first administrator script, unit tests and one end-to-end API test against a real database. Stories: US-01 to US-13.
 - [ ] **Step 3: Documentation.** API setup guide and unit summary (`artifacts/build/portal-api/docs/code-summary.md`).
 
