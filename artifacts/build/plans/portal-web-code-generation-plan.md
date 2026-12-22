@@ -16,7 +16,7 @@ This plan is the single source of truth for generating Portal Web. It is built a
 
 - [x] **Step 1: Foundation and sign-in.** Project setup, theme, app layout, API client, sign-in, registration, route guards, shared screen states and their tests. Stories: US-01, US-02.
 - [x] **Step 2: Learner screens.** Catalog, course details, My courses, lessons, quizzes, certificates and tests. Stories: US-03 to US-06.
-- [ ] **Step 3: Instructor and Administrator screens, and documentation.** Course, lesson and quiz authoring, publishing, learner progress, user management, course oversight, tests, the repository setup guide and unit summary (`artifacts/build/portal-web/docs/code-summary.md`). Stories: US-07 to US-13.
+- [x] **Step 3: Instructor and Administrator screens, and documentation.** Course, lesson and quiz authoring, publishing, learner progress, user management, course oversight, tests, the repository setup guide and unit summary (`artifacts/build/portal-web/docs/code-summary.md`). Stories: US-07 to US-13.
 
 `App.tsx` is created in Step 1 and gains routes in Steps 2 and 3, so no step imports a screen that does not exist yet.
 
