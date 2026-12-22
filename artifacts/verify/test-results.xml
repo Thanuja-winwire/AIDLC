@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="87" failures="4" errors="0"><testsuite name="api-unit: tests/accessControl.test.ts" timestamp="2026-12-22T08:13:03.625Z" hostname="runnervmee2he" tests="8" failures="0" errors="0" skipped="0" time="0.102509543">
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; answers the health check without signing in" time="0.03412545">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; refuses a state-changing request from another origin before anything else" time="0.010398239">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; requires a session" time="0.00535335">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; refuses the wrong role before looking at the input" time="0.019577313">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; reports malformed JSON as a validation error" time="0.004767357">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; keeps the session in an HTTP-only cookie and never returns the password hash" time="0.008205772">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; ends the session on sign-out" time="0.013827323">
+        </testcase>
+        <testcase classname="tests/accessControl.test.ts" name="access control &gt; returns the error shape for unknown paths" time="0.004801201">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/accountService.test.ts" timestamp="2026-12-22T08:13:03.627Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.009132632">
+        <testcase classname="tests/accountService.test.ts" name="account service &gt; registers an active learner and signs them in" time="0.005487217">
+        </testcase>
+        <testcase classname="tests/accountService.test.ts" name="account service &gt; refuses a duplicate email" time="0.001066857">
+        </testcase>
+        <testcase classname="tests/accountService.test.ts" name="account service &gt; stores only a hash of the session token" time="0.000485265">
+        </testcase>
+        <testcase classname="tests/accountService.test.ts" name="account service &gt; gives the same error for an unknown email, wrong password or deactivated account" time="0.000546365">
+        </testcase>
+        <testcase classname="tests/accountService.test.ts" name="account service &gt; expires a session 8 hours after sign-in" time="0.000302412">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/certificateService.test.ts" timestamp="2026-12-22T08:13:03.628Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="0.076004786">
+        <testcase classname="tests/certificateService.test.ts" name="certificate service &gt; issues nothing until every lesson is complete" time="0.003837036">
+        </testcase>
+        <testcase classname="tests/certificateService.test.ts" name="certificate service &gt; keeps the certificate unchanged after content and names change" time="0.002250505">
+        </testcase>
+        <testcase classname="tests/certificateService.test.ts" name="certificate service &gt; is issued on the next visit after the unfinished lesson is removed" time="0.001242172">
+        </testcase>
+        <testcase classname="tests/certificateService.test.ts" name="certificate service &gt; gives the PDF to its owner only" time="0.067424671">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/courseService.test.ts" timestamp="2026-12-22T08:13:03.628Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.012300751">
+        <testcase classname="tests/courseService.test.ts" name="course service &gt; hides another instructor’s course but lets an administrator open it" time="0.007082552">
+        </testcase>
+        <testcase classname="tests/courseService.test.ts" name="course service &gt; needs a lesson before publishing" time="0.000774347">
+        </testcase>
+        <testcase classname="tests/courseService.test.ts" name="course service &gt; keeps the only lesson of a published course" time="0.000835088">
+        </testcase>
+        <testcase classname="tests/courseService.test.ts" name="course service &gt; reorders only when every lesson is listed once" time="0.000981876">
+        </testcase>
+        <testcase classname="tests/courseService.test.ts" name="course service &gt; hides a removed course from everyone" time="0.000882981">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/grading.test.ts" timestamp="2026-12-22T08:13:03.629Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.007281025">
+        <testcase classname="tests/grading.test.ts" name="grading &gt; rounds the score down and passes at the pass mark" time="0.002642497">
+        </testcase>
+        <testcase classname="tests/grading.test.ts" name="grading &gt; fails below the pass mark" time="0.000339497">
+        </testcase>
+        <testcase classname="tests/grading.test.ts" name="grading &gt; requires exactly one answer for every question" time="0.001543104">
+        </testcase>
+        <testcase classname="tests/grading.test.ts" name="grading &gt; reports answers that no longer match the quiz" time="0.00055926">
+        </testcase>
+        <testcase classname="tests/grading.test.ts" name="grading &gt; removes the answer key for learners" time="0.000521694">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/learningService.test.ts" timestamp="2026-12-22T08:13:03.630Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.023233518">
+        <testcase classname="tests/learningService.test.ts" name="learning service &gt; enrolls once and returns the existing enrollment afterwards" time="0.012068737">
+        </testcase>
+        <testcase classname="tests/learningService.test.ts" name="learning service &gt; hides an unpublished course from learners who are not enrolled" time="0.004283534">
+        </testcase>
+        <testcase classname="tests/learningService.test.ts" name="learning service &gt; lets an enrolled learner finish a course that was unpublished" time="0.002273229">
+        </testcase>
+        <testcase classname="tests/learningService.test.ts" name="learning service &gt; records a lesson completion once" time="0.000811053">
+        </testcase>
+        <testcase classname="tests/learningService.test.ts" name="learning service &gt; requires enrollment for lesson content" time="0.000635984">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/quizService.test.ts" timestamp="2026-12-22T08:13:03.631Z" hostname="runnervmee2he" tests="5" failures="2" errors="0" skipped="0" time="0.018546982">
+        <testcase classname="tests/quizService.test.ts" name="quiz service &gt; grades an attempt and allows retakes, keeping an earlier pass" time="0.009369328">
+            <failure message="learning.addAttempt is not a function" type="TypeError">
+TypeError: learning.addAttempt is not a function
+ ❯ Object.submit src/features/quizzes/quizService.ts:72:22
+ ❯ tests/quizService.test.ts:18:19
+            </failure>
+        </testcase>
+        <testcase classname="tests/quizService.test.ts" name="quiz service &gt; issues the certificate when the last requirement is met" time="0.00188461">
+            <failure message="learning.addAttempt is not a function" type="TypeError">
+TypeError: learning.addAttempt is not a function
+ ❯ Object.submit src/features/quizzes/quizService.ts:72:22
+ ❯ tests/quizService.test.ts:35:21
+            </failure>
+        </testcase>
+        <testcase classname="tests/quizService.test.ts" name="quiz service &gt; stores nothing when the quiz has changed" time="0.004554998">
+        </testcase>
+        <testcase classname="tests/quizService.test.ts" name="quiz service &gt; requires enrollment" time="0.000692341">
+        </testcase>
+        <testcase classname="tests/quizService.test.ts" name="quiz service &gt; rejects a quiz that belongs to another course" time="0.000671511">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/reportingService.test.ts" timestamp="2026-12-22T08:13:03.633Z" hostname="runnervmee2he" tests="3" failures="1" errors="0" skipped="0" time="0.013470951">
+        <testcase classname="tests/reportingService.test.ts" name="reporting service &gt; shows each learner’s progress and quiz results, deactivated learners included" time="0.008467294">
+            <failure message="learning.addAttempt is not a function" type="TypeError">
+TypeError: learning.addAttempt is not a function
+ ❯ Object.submit src/features/quizzes/quizService.ts:72:22
+ ❯ tests/reportingService.test.ts:17:5
+            </failure>
+        </testcase>
+        <testcase classname="tests/reportingService.test.ts" name="reporting service &gt; never issues certificates" time="0.002103852">
+        </testcase>
+        <testcase classname="tests/reportingService.test.ts" name="reporting service &gt; is hidden from other instructors" time="0.001727506">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/userService.test.ts" timestamp="2026-12-22T08:13:03.634Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.010484291">
+        <testcase classname="tests/userService.test.ts" name="user service &gt; creates staff accounts without exposing the password hash" time="0.003873813">
+        </testcase>
+        <testcase classname="tests/userService.test.ts" name="user service &gt; stops administrators deactivating themselves" time="0.002196951">
+        </testcase>
+        <testcase classname="tests/userService.test.ts" name="user service &gt; deactivates a user, ends their sessions and keeps the record" time="0.00188931">
+        </testcase>
+        <testcase classname="tests/userService.test.ts" name="user service &gt; reports an unknown user" time="0.000325641">
+        </testcase>
+        <testcase classname="tests/userService.test.ts" name="user service &gt; creates the first administrator only once" time="0.000325628">
+        </testcase>
+        <testcase classname="tests/userService.test.ts" name="user service &gt; fails if the first administrator email belongs to another account" time="0.000440339">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-unit: tests/validation.test.ts" timestamp="2026-12-22T08:13:03.635Z" hostname="runnervmee2he" tests="16" failures="0" errors="0" skipped="0" time="0.014812595">
+        <testcase classname="tests/validation.test.ts" name="registration input &gt; trims text, lower-cases the email and drops unknown fields" time="0.004260911">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="registration input &gt; reports every invalid field" time="0.001435839">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="registration input &gt; refuses a password longer than 72 bytes" time="0.000773054">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="registration input &gt; reports a missing body" time="0.000742346">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="sign-in input &gt; accepts a short password so that it fails as incorrect credentials" time="0.000347544">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="lesson input &gt; treats a missing video link as null" time="0.000402678">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="lesson input &gt; accepts only http and https links" time="0.000560783">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; defaults the pass mark to 70" time="0.000956123">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a pass mark of 0" time="0.000511059">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a pass mark of 101" time="0.000393103">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a pass mark of 70.5" time="0.000356367">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a question with no correct option" time="0.000448477">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a question with two correct options" time="0.00036132">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a question with only one option" time="0.000335869">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a question with seven options" time="0.000462144">
+        </testcase>
+        <testcase classname="tests/validation.test.ts" name="quiz input &gt; refuses a quiz with no questions" time="0.000396622">
+        </testcase>
+    </testsuite>
+<testsuite name="web-unit: tests/admin.test.tsx" timestamp="2026-12-22T08:13:11.827Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="2.500848376">
+        <testcase classname="tests/admin.test.tsx" name="administrator screens &gt; does not let administrators deactivate themselves" time="0.611041019">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/admin.test.tsx" name="administrator screens &gt; deactivates a user after confirmation" time="0.506429031">
+        </testcase>
+        <testcase classname="tests/admin.test.tsx" name="administrator screens &gt; shows why a staff account was refused" time="1.111702477">
+        </testcase>
+        <testcase classname="tests/admin.test.tsx" name="administrator screens &gt; asks before removing a course" time="0.270118956">
+        </testcase>
+    </testsuite>
+    <testsuite name="web-unit: tests/auth.test.tsx" timestamp="2026-12-22T08:13:11.829Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="1.387235031">
+        <testcase classname="tests/auth.test.tsx" name="sign-in and registration &gt; sends a signed-out visitor to sign-in" time="0.526904544">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="sign-in and registration &gt; signs in and shows the signed-in user" time="0.510867667">
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="sign-in and registration &gt; shows one message when sign-in is refused" time="0.08116798">
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="sign-in and registration &gt; shows field errors on registration" time="0.077437694">
+        </testcase>
+        <testcase classname="tests/auth.test.tsx" name="sign-in and registration &gt; signs out and returns to sign-in" time="0.189244228">
+        </testcase>
+    </testsuite>
+    <testsuite name="web-unit: tests/client.test.ts" timestamp="2026-12-22T08:13:11.830Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.019609343">
+        <testcase classname="tests/client.test.ts" name="request &gt; sends JSON with the session cookie and returns the response body" time="0.009961875">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="request &gt; returns nothing for 204" time="0.000576592">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="request &gt; turns an API error into ApiError with its code and fields" time="0.001520881">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="request &gt; reports a lost session, but not a wrong password" time="0.00289174">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="request &gt; gives a readable error when the server cannot be reached" time="0.000872288">
+        </testcase>
+        <testcase classname="tests/client.test.ts" name="request &gt; gives a generic error for a response that is not JSON" time="0.002030225">
+        </testcase>
+    </testsuite>
+    <testsuite name="web-unit: tests/courseEditor.test.tsx" timestamp="2026-12-22T08:13:11.830Z" hostname="runnervmee2he" tests="4" failures="0" errors="0" skipped="0" time="3.465891876">
+        <testcase classname="tests/courseEditor.test.tsx" name="course editor &gt; cannot publish a course with no lessons" time="0.48752707">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/courseEditor.test.tsx" name="course editor &gt; publishes a course that has a lesson" time="0.466957896">
+        </testcase>
+        <testcase classname="tests/courseEditor.test.tsx" name="course editor &gt; adds a lesson, sending an empty video link as null" time="1.076916543">
+        </testcase>
+        <testcase classname="tests/courseEditor.test.tsx" name="course editor &gt; builds a quiz with one correct answer and the default pass mark" time="1.432778146">
+        </testcase>
+    </testsuite>
+    <testsuite name="web-unit: tests/learner.test.tsx" timestamp="2026-12-22T08:13:11.831Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="1.429138691">
+        <testcase classname="tests/learner.test.tsx" name="learner screens &gt; shows an empty catalog" time="0.267687448">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/learner.test.tsx" name="learner screens &gt; enrolls in a course" time="0.362913631">
+        </testcase>
+        <testcase classname="tests/learner.test.tsx" name="learner screens &gt; completes a lesson and offers the certificate" time="0.226355335">
+        </testcase>
+        <testcase classname="tests/learner.test.tsx" name="learner screens &gt; needs every answer before submitting a quiz, then shows the result" time="0.38992932">
+        </testcase>
+        <testcase classname="tests/learner.test.tsx" name="learner screens &gt; links each certificate to its PDF" time="0.180572314">
+        </testcase>
+    </testsuite>
+<testsuite name="api-integration: tests/integration/api.test.ts" timestamp="2026-12-22T08:13:16.073Z" hostname="runnervmee2he" tests="1" failures="1" errors="0" skipped="0" time="3.108288953">
+        <testcase classname="tests/integration/api.test.ts" name="API against PostgreSQL &gt; takes a course from creation to certificate and keeps records after removal" time="1.836480282">
+            <system-err>
+TypeError: learning.addAttempt is not a function
+    at Object.submit [90m(/home/runner/work/AIDLC/AIDLC/code/api/[39msrc/features/quizzes/quizService.ts:72:22[90m)[39m
+    at [90m/home/runner/work/AIDLC/AIDLC/code/api/[39msrc/features/quizzes/quizRoutes.ts:56:23
+
+            </system-err>
+            <failure message="expected 201 &quot;Created&quot;, got 500 &quot;Internal Server Error&quot;" type="Error">
+Error: expected 201 "Created", got 500 "Internal Server Error"
+ ❯ tests/integration/api.test.ts:154:8
+ ❯ Test._assertStatus node_modules/supertest/lib/test.js:535:14
+ ❯ node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert node_modules/supertest/lib/test.js:382:38
+ ❯ Server.&lt;anonymous&gt; node_modules/supertest/lib/test.js:126:7
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>

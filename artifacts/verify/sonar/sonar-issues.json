@@ -1,0 +1,33 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-lms-meridian-c8960aa8",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-lms-meridian-c8960aa8&branch=master",
+  "analysis": {
+    "ce_task_id": "AaKc0JRaThlwnxbdW215",
+    "status": "SUCCESS",
+    "processing_seconds": 0.4,
+    "analysis_id": "28dd7cd2-60c7-42e7-ab69-f06e461ff215",
+    "executed_at": "2026-12-22T08:14:06+0000"
+  },
+  "summary": {
+    "total_issues": 0,
+    "exported_issues": 0,
+    "by_severity": {},
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "72.7",
+    "duplicated_lines_density": "4.9",
+    "ncloc": "5415"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [],
+  "rules": {}
+}
