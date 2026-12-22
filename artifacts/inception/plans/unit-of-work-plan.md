@@ -11,12 +11,12 @@ The Web App depends on the Backend API. The API does not depend on the Web App.
 
 ## Generation Steps
 
-- [ ] Generate the unit definitions and responsibilities (`unit-of-work.md`)
-- [ ] Document how the code is organised (in `unit-of-work.md`)
-- [ ] Generate the dependency matrix (`unit-of-work-dependency.md`)
-- [ ] Map stories to units (`unit-of-work-story-map.md`)
-- [ ] Check unit boundaries and dependencies
-- [ ] Check that all 10 stories are assigned
+- [x] Generate the unit definitions and responsibilities (`unit-of-work.md`)
+- [x] Document how the code is organised (in `unit-of-work.md`)
+- [x] Generate the dependency matrix (`unit-of-work-dependency.md`)
+- [x] Map stories to units (`unit-of-work-story-map.md`)
+- [x] Check unit boundaries and dependencies
+- [x] Check that all 10 stories are assigned
 
 ## Decisions Not Needing a Question
 
