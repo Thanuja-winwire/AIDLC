@@ -11,15 +11,15 @@
 The role and journey approach chosen for version 1 is kept. Certificate verification gets its own visitor group.
 
 ## Execution Checklist
-- [ ] Update `personas.md`: keep one persona for each role and add a visitor who has no account
-- [ ] Update `stories.md`: keep the version 1 stories and their numbers, covering FR-01 to FR-13
-- [ ] Add visitor stories covering FR-14 to FR-18, numbered after the last version 1 story
-- [ ] Update the affected version 1 stories for the public page exception (FR-05) and the address on PDF downloads (FR-19)
-- [ ] Use the heading format `### US-<n>: <short action title> (<FR ids>)`, with no persona names in titles
-- [ ] Write each story as "As a <role>, I want <action>, so that <benefit>"
-- [ ] Add testable acceptance criteria to each story, including access control, privacy, lookup limit and failure cases
-- [ ] Map personas to their stories
-- [ ] Check that stories are Independent, Negotiable, Valuable, Estimable, Small and Testable
+- [x] Update `personas.md`: keep one persona for each role and add a visitor who has no account
+- [x] Update `stories.md`: keep the version 1 stories and their numbers, covering FR-01 to FR-13
+- [x] Add visitor stories covering FR-14 to FR-18, numbered after the last version 1 story
+- [x] Update the affected version 1 stories for the public page exception (FR-05) and the address on PDF downloads (FR-19)
+- [x] Use the heading format `### US-<n>: <short action title> (<FR ids>)`, with no persona names in titles
+- [x] Write each story as "As a <role>, I want <action>, so that <benefit>"
+- [x] Add testable acceptance criteria to each story, including access control, privacy, lookup limit and failure cases
+- [x] Map personas to their stories
+- [x] Check that stories are Independent, Negotiable, Valuable, Estimable, Small and Testable
 
 ## Questions
 
