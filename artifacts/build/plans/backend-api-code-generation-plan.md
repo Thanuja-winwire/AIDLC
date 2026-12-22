@@ -16,8 +16,8 @@
 ## Steps
 
 - [x] **Step 1: Foundation** (US-1 to US-10): project setup, database schema and migration, configuration, errors, types, input validation, scoring and review-due functions, with unit tests
-- [ ] **Step 2: Business logic and API** (US-1 to US-10): services, middleware, routes and server, with API tests for sign-in, ownership and the decide-and-review flow
-- [ ] **Step 3: Documentation**: backend README and unit summary (`artifacts/build/backend-api/docs/summary.md`)
+- [x] **Step 2: Business logic and API** (US-1 to US-10): services, middleware, routes and server, with API tests for sign-in, ownership and the decide-and-review flow
+- [x] **Step 3: Documentation**: backend README and unit summary (`artifacts/build/backend-api/docs/summary.md`)
 
 ## File to User Story Map
 
