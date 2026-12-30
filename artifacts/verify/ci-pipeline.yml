@@ -1,0 +1,267 @@
+name: aidlc-verify
+
+on:
+  push:
+    branches: ['aidlc/skill-track']
+    paths: ['artifacts/verify/.aidlc-run-verify']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ---------- API ----------
+      - name: API - install dependencies
+        working-directory: code/api
+        run: pip install -r requirements.txt pytest-cov
+
+      - name: API - compile check
+        working-directory: code/api
+        run: python -m compileall -q app
+
+      - name: API - unit tests with coverage
+        working-directory: code/api
+        env:
+          JWT_SECRET: ci-only-test-secret-not-used-anywhere-else
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/verify/coverage"
+          python -m pytest tests -v \
+            --cov=app \
+            --cov-report=term-missing \
+            --cov-report=xml:$GITHUB_WORKSPACE/artifacts/verify/coverage/coverage.xml \
+            --cov-report=json:$GITHUB_WORKSPACE/artifacts/verify/coverage/coverage.json \
+            --cov-report=html:$GITHUB_WORKSPACE/artifacts/verify/coverage/html \
+            --junitxml=${{ runner.temp }}/junit-api.xml
+
+      # ---------- Web ----------
+      - name: Web - install dependencies
+        if: ${{ !cancelled() }}
+        working-directory: code/web
+        run: |
+          npm install
+          npm install --no-save @vitest/coverage-v8@^2.1.8
+
+      - name: Web - typecheck and build
+        if: ${{ !cancelled() }}
+        working-directory: code/web
+        run: npm run build
+
+      - name: Web - unit tests with coverage
+        if: ${{ !cancelled() }}
+        working-directory: code/web
+        run: |
+          npx vitest run \
+            --reporter=default --reporter=junit \
+            --outputFile.junit=${{ runner.temp }}/junit-web.xml \
+            --coverage.enabled \
+            --coverage.include='src/**/*.{ts,tsx}' \
+            --coverage.exclude='src/**/*.test.*' \
+            --coverage.exclude='src/test/**' \
+            --coverage.reportsDirectory=$GITHUB_WORKSPACE/artifacts/verify/coverage/web \
+            --coverage.reporter=text \
+            --coverage.reporter=json-summary \
+            --coverage.reporter=lcov
+
+      - name: Merge test results
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p artifacts/verify
+          python3 - "${{ runner.temp }}/junit-api.xml" "${{ runner.temp }}/junit-web.xml" <<'PY'
+          import os, sys
+          import xml.etree.ElementTree as ET
+
+          merged = ET.Element("testsuites")
+          for path in sys.argv[1:]:
+              if not os.path.exists(path):
+                  print("missing results file:", path)
+                  continue
+              root = ET.parse(path).getroot()
+              merged.extend([root] if root.tag == "testsuite" else list(root))
+          ET.ElementTree(merged).write(
+              "artifacts/verify/test-results.xml", encoding="utf-8", xml_declaration=True
+          )
+          PY
+
+      # ---------- Integration: both units running together ----------
+      - name: Integration - sign-in, reads and writes, denials
+        if: ${{ !cancelled() }}
+        env:
+          JWT_SECRET: ci-only-integration-secret-not-used-anywhere-else
+          DATABASE_URL: sqlite:///${{ runner.temp }}/integration.db
+        run: |
+          (cd code/api && python -m app.seed)
+          (cd code/api && exec python -m uvicorn app.main:create_app --factory --port 8000 > "${{ runner.temp }}/api.log" 2>&1) &
+          API_PID=$!
+          (cd code/web && exec node_modules/.bin/vite > "${{ runner.temp }}/web.log" 2>&1) &
+          WEB_PID=$!
+          trap 'kill $API_PID $WEB_PID 2>/dev/null || true; echo "--- API log"; cat "${{ runner.temp }}/api.log"; echo "--- Web log"; cat "${{ runner.temp }}/web.log"' EXIT
+
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8000/api/health >/dev/null && curl -sf http://localhost:5173/ >/dev/null && break
+            sleep 1
+          done
+
+          python - <<'PY'
+          import httpx
+
+          # Every call goes through the web dev server's /api proxy, as the browser's do.
+          http = httpx.Client(base_url="http://localhost:5173/api", timeout=20)
+
+          def call(label, method, path, expect, token=None, body=None):
+              headers = {"Authorization": f"Bearer {token}"} if token else {}
+              response = http.request(method, path, headers=headers, json=body)
+              allowed = expect if isinstance(expect, tuple) else (expect,)
+              ok = response.status_code in allowed
+              print(f"{'PASS' if ok else 'FAIL'} {label}: {method} {path} -> {response.status_code}")
+              if not ok:
+                  raise SystemExit(f"expected {allowed}, got {response.status_code}: {response.text}")
+              return response.json() if response.content else None
+
+          def login(email, password, role):
+              data = call(f"sign in ({role})", "POST", "/auth/login", 200,
+                          body={"email": email, "password": password})
+              me = call(f"current user ({role})", "GET", "/auth/me", 200, data["access_token"])
+              assert me["role"] == role, me
+              return data["access_token"], me
+
+          admin, _ = login("admin@skilltrack.example", "SkillTrack123!", "admin")
+          manager, boss = login("manager@skilltrack.example", "SkillTrack123!", "manager")
+          demo, demo_user = login("employee@skilltrack.example", "SkillTrack123!", "employee")
+
+          # Administrator: writes and reads for every managed record
+          department = call("create department", "POST", "/admin/departments", 201, admin, {"name": "CI Department"})
+          call("rename department", "PATCH", f"/admin/departments/{department['id']}", 200, admin, {"name": "CI Team"})
+          call("list departments", "GET", "/admin/departments", 200, admin)
+          duplicate = call("duplicate department", "POST", "/admin/departments", (400, 409, 422), admin, {"name": "ci team"})
+          assert "detail" in duplicate and "code" in duplicate, duplicate
+          skill = call("create skill", "POST", "/admin/skills", 201, admin, {"name": "CI Skill"})
+          call("list skills", "GET", "/skills", 200, admin)
+          program = call("create program", "POST", "/admin/programs", 201, admin,
+                         {"title": "CI Program", "description": "Integration check", "skill_ids": [skill["id"]]})
+          call("list programs (admin)", "GET", "/admin/programs", 200, admin)
+          hire = call("create employee", "POST", "/admin/employees", 201, admin,
+                      {"full_name": "CI Employee", "email": "ci.employee@skilltrack.example",
+                       "password": "CiPassword123!", "role": "employee",
+                       "department_id": department["id"], "manager_id": boss["id"]})
+          call("list employees", "GET", "/admin/employees", 200, admin)
+          call("read employee", "GET", f"/admin/employees/{hire['id']}", 200, admin)
+          call("delete department in use", "DELETE", f"/admin/departments/{department['id']}", (400, 409), admin)
+
+          # Employee: own profile
+          employee, _ = login("ci.employee@skilltrack.example", "CiPassword123!", "employee")
+          call("add own skill", "POST", "/me/skills", 201, employee, {"skill_id": skill["id"], "level": "beginner"})
+          call("change level", "PATCH", f"/me/skills/{skill['id']}", 200, employee, {"level": "advanced"})
+          skills = call("list own skills", "GET", "/me/skills", 200, employee)
+          assert [s["level"] for s in skills] == ["advanced"], skills
+          call("list catalog", "GET", "/programs", 200, employee)
+
+          # Manager: team and assignment
+          team = call("list team", "GET", "/team", 200, manager)
+          assert hire["id"] in [m["id"] for m in team], team
+          assignment = call("assign training", "POST", f"/team/{hire['id']}/assignments", 201, manager,
+                            {"program_id": program["id"]})
+          call("assign twice", "POST", f"/team/{hire['id']}/assignments", (400, 409), manager,
+               {"program_id": program["id"]})
+          overview = call("view report", "GET", f"/team/{hire['id']}", 200, manager)
+          assert overview["summary"]["total"] == 1, overview
+
+          # Employee: training and progress
+          call("list own training", "GET", "/me/assignments", 200, employee)
+          for state in ("in_progress", "completed"):
+              call(f"set status {state}", "PATCH", f"/me/assignments/{assignment['id']}", 200, employee, {"status": state})
+          progress = call("read progress", "GET", "/me/progress", 200, employee)
+          assert progress["completed"] == 1, progress
+
+          # Denials
+          call("employee calls admin API", "GET", "/admin/employees", 403, employee)
+          call("employee calls team API", "GET", "/team", 403, employee)
+          call("admin calls team API", "GET", "/team", 403, admin)
+          call("manager views non-report", "GET", f"/team/{boss['id']}", (403, 404), manager)
+          call("no token", "GET", "/me/skills", 401)
+          call("remove own skill", "DELETE", f"/me/skills/{skill['id']}", 204, employee)
+          call("deactivate employee", "PATCH", f"/admin/employees/{hire['id']}", 200, admin, {"is_active": False})
+          call("deactivated token", "GET", "/me/skills", (401, 403), employee)
+          print("Integration scenarios passed")
+          PY
+
+      # ---------- SonarQube (report only) ----------
+      - name: SonarQube - create project (if missing)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_A2674 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_A2674 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_A2674 }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_A2674 }}
+        run: |
+          code=$(curl -sS -o "${{ runner.temp }}/sonar-create.json" -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $SONAR_TOKEN" \
+            --data-urlencode "organization=$SONAR_ORG" \
+            --data-urlencode "project=$SONAR_PROJECT_KEY" \
+            --data-urlencode "name=$SONAR_PROJECT_KEY" \
+            --data-urlencode "visibility=private" \
+            "$SONAR_HOST_URL/api/projects/create")
+          echo "api/projects/create -> HTTP $code"; cat "${{ runner.temp }}/sonar-create.json"; echo
+
+      - name: SonarQube - scan
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: code
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_A2674 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_A2674 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_A2674 }}
+          SONAR_PROJECT_KEY: ${{ vars.AIDLC_SONAR_PROJECT_KEY_A2674 }}
+          SONAR_BRANCH_MODE: ${{ vars.AIDLC_SONAR_BRANCH_MODE_A2674 }}
+        run: |
+          MAIN=$(python3 "${{ github.workspace }}/artifacts/verify/sonar/sonar-export.py" --scan-branch || true)
+          # LCOV paths are relative to web/; the scan runs from code/.
+          sed -i 's#^SF:src/#SF:web/src/#' "${{ github.workspace }}/artifacts/verify/coverage/web/lcov.info" || true
+          npx --yes @sonar/scan@5.0.2 \
+            -Dsonar.host.url="$SONAR_HOST_URL" \
+            -Dsonar.organization="$SONAR_ORG" \
+            -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
+            -Dsonar.sources=api/app,web/src \
+            -Dsonar.tests=api/tests,web/src \
+            -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/coverage/**,**/*.test.*,web/src/test/**" \
+            -Dsonar.test.inclusions="api/tests/**,web/src/**/*.test.*,web/src/test/**" \
+            -Dsonar.python.version=3.11 \
+            -Dsonar.python.coverage.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/coverage.xml \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/web/lcov.info \
+            ${MAIN:+-Dsonar.branch.name="$MAIN"}
+
+      - name: SonarQube - export results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_A2674 }}
+          SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_A2674 }}
+          SONAR_ORG: ${{ vars.AIDLC_SONAR_ORG_A2674 }}
+        run: |
+          python3 artifacts/verify/sonar/sonar-export.py \
+            --report-task "${{ github.workspace }}" \
+            --out artifacts/verify/sonar/sonar-issues.json
+
+      - name: Commit coverage artifacts back to branch
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          git config user.email "aidlc-ci@pipeline"
+          git config user.name "AIDLC CI"
+          git add artifacts/verify/
+          git commit -m "ci: publish verify artifacts [skip ci]" || echo "Nothing to commit"
+          git push origin "HEAD:${{ github.ref_name }}"
