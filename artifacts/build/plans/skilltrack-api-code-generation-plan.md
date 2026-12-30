@@ -22,7 +22,7 @@ This plan is the single source of truth for generating the API. It is built firs
 
 - [x] **Step 1: Foundation.** Project setup, configuration, database session, error format, models, password and token helpers, and their tests.
 - [x] **Step 2: Business logic and API.** Schemas, access guards, services, routes, application entry point, and API tests.
-- [ ] **Step 3: Demo data and documentation.** Repeatable seed command, its test, setup instructions, and the unit summary (`artifacts/build/skilltrack-api/docs/summary.md`).
+- [x] **Step 3: Demo data and documentation.** Repeatable seed command, its test, setup instructions, and the unit summary (`artifacts/build/skilltrack-api/docs/summary.md`).
 
 Installing, running and testing the code happen in Build and Test and in Verify.
 
@@ -56,8 +56,8 @@ Installing, running and testing the code happen in Build and Test and in Verify.
 | code/api/app/__init__.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/config.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/database.py | US-01: Sign in to SkillTrack (FR-1) |
-| code/api/app/errors.py | US-01: Sign in to SkillTrack (FR-1); US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5); US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8); US-09: Manage departments (FR-10); US-10: Manage employees (FR-9); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
-| code/api/app/models.py | US-01: Sign in to SkillTrack (FR-1); US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5); US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8); US-09: Manage departments (FR-10); US-10: Manage employees (FR-9); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
+| code/api/app/errors.py | US-01 to US-12 (all stories) |
+| code/api/app/models.py | US-01 to US-12 (all stories) |
 | code/api/app/security.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/tests/__init__.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/tests/conftest.py | US-01: Sign in to SkillTrack (FR-1) |
@@ -67,7 +67,7 @@ Installing, running and testing the code happen in Build and Test and in Verify.
 
 | File path | User stories |
 |---|---|
-| code/api/app/schemas.py | US-01: Sign in to SkillTrack (FR-1); US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5); US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8); US-09: Manage departments (FR-10); US-10: Manage employees (FR-9); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
+| code/api/app/schemas.py | US-01 to US-12 (all stories) |
 | code/api/app/dependencies.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/services/__init__.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/services/auth.py | US-01: Sign in to SkillTrack (FR-1) |
@@ -76,20 +76,20 @@ Installing, running and testing the code happen in Build and Test and in Verify.
 | code/api/app/services/skills.py | US-11: Manage the skills catalog (FR-11) |
 | code/api/app/services/profiles.py | US-02: Maintain my skills profile (FR-2); US-08: Review a team member's skills and progress (FR-8) |
 | code/api/app/services/programs.py | US-03: Browse the training catalog (FR-3); US-12: Manage training programs (FR-12) |
-| code/api/app/services/assignments.py | US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8) |
-| code/api/app/services/team.py | US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8) |
+| code/api/app/services/assignments.py | US-04, US-05, US-07, US-08 |
+| code/api/app/services/team.py | US-06, US-07, US-08 |
 | code/api/app/routes/__init__.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/routes/auth.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/app/routes/catalog.py | US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3) |
-| code/api/app/routes/me.py | US-02: Maintain my skills profile (FR-2); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5) |
-| code/api/app/routes/team.py | US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8) |
-| code/api/app/routes/admin.py | US-09: Manage departments (FR-10); US-10: Manage employees (FR-9); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
-| code/api/app/main.py | US-01: Sign in to SkillTrack (FR-1); US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5); US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8); US-09: Manage departments (FR-10); US-10: Manage employees (FR-9); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
+| code/api/app/routes/me.py | US-02, US-04, US-05 |
+| code/api/app/routes/team.py | US-06, US-07, US-08 |
+| code/api/app/routes/admin.py | US-09, US-10, US-11, US-12 |
+| code/api/app/main.py | US-01 to US-12 (all stories) |
 | code/api/tests/test_auth.py | US-01: Sign in to SkillTrack (FR-1) |
 | code/api/tests/test_employees.py | US-10: Manage employees (FR-9) |
-| code/api/tests/test_admin_catalog.py | US-09: Manage departments (FR-10); US-11: Manage the skills catalog (FR-11); US-12: Manage training programs (FR-12) |
-| code/api/tests/test_me.py | US-02: Maintain my skills profile (FR-2); US-03: Browse the training catalog (FR-3); US-04: Update progress on assigned training (FR-4); US-05: See my development progress (FR-5) |
-| code/api/tests/test_team.py | US-06: View my team (FR-6); US-07: Assign training to a team member (FR-7); US-08: Review a team member's skills and progress (FR-8) |
+| code/api/tests/test_admin_catalog.py | US-09, US-11, US-12 |
+| code/api/tests/test_me.py | US-02, US-03, US-04, US-05 |
+| code/api/tests/test_team.py | US-06, US-07, US-08 |
 
 ### Step 3
 
