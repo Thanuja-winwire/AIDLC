@@ -1,0 +1,29 @@
+{
+  "attempts": {},
+  "baseline": {
+    "analysis_id": "e5e22b92-e5e8-445e-9141-bee43b1b1ed6",
+    "executed_at": "2026-12-30T08:58:05+0000",
+    "issues": [
+      {
+        "id": "SQ-a577f9b9",
+        "key": "AaLFn8rpUfvcyUP9RXNt",
+        "line": 14,
+        "message": "\"password\" detected here, review this potentially hard-coded credential.",
+        "must_fix": false,
+        "path": "api/app/config.py",
+        "rule": "python:S2068",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "files": [],
+  "history": [],
+  "requirement_version": 2,
+  "round": 1,
+  "scope": "all",
+  "selected": [
+    "SQ-a577f9b9"
+  ],
+  "started_at": "2026-12-30T09:01:06.354197+00:00",
+  "status": "fixing"
+}
