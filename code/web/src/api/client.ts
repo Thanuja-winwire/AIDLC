@@ -1,10 +1,22 @@
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+/** A loop rather than a regular expression, so the run time stays linear. */
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (url[end - 1] === '/') end -= 1;
+  return url.slice(0, end);
+}
+
+const BASE_URL = trimTrailingSlashes(import.meta.env.VITE_API_BASE_URL || '/api');
 const TOKEN_KEY = 'skilltrack.token';
+/** The characters a bearer token may contain (RFC 6750). */
+const TOKEN_PATTERN = /^[A-Za-z0-9._~+/=-]+$/;
 
 /** The token lives for the browser tab only. */
 export const tokenStore = {
   get: (): string | null => sessionStorage.getItem(TOKEN_KEY),
-  set: (token: string): void => sessionStorage.setItem(TOKEN_KEY, token),
+  set: (token: string): void => {
+    if (!TOKEN_PATTERN.test(token)) throw new Error('The sign-in token is not valid.');
+    sessionStorage.setItem(TOKEN_KEY, token);
+  },
   clear: (): void => sessionStorage.removeItem(TOKEN_KEY),
 };
 
