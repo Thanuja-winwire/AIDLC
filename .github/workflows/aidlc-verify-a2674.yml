@@ -24,45 +24,45 @@ jobs:
         with:
           node-version: '20'
 
-      # ---------- API ----------
+      # ---------- API (version 2) ----------
       - name: API - install dependencies
-        working-directory: code/api
+        working-directory: code/v2/api
         run: pip install -r requirements.txt pytest-cov
 
       - name: API - compile check
-        working-directory: code/api
+        working-directory: code/v2/api
         run: python -m compileall -q app
 
       - name: API - unit tests with coverage
-        working-directory: code/api
+        working-directory: code/v2/api
         env:
           JWT_SECRET: ci-only-test-secret-not-used-anywhere-else
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/artifacts/verify/coverage"
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/verify/coverage-2"
           python -m pytest tests -v \
             --cov=app \
             --cov-report=term-missing \
-            --cov-report=xml:$GITHUB_WORKSPACE/artifacts/verify/coverage/coverage.xml \
-            --cov-report=json:$GITHUB_WORKSPACE/artifacts/verify/coverage/coverage.json \
-            --cov-report=html:$GITHUB_WORKSPACE/artifacts/verify/coverage/html \
+            --cov-report=xml:$GITHUB_WORKSPACE/artifacts/verify/coverage-2/coverage.xml \
+            --cov-report=json:$GITHUB_WORKSPACE/artifacts/verify/coverage-2/coverage.json \
+            --cov-report=html:$GITHUB_WORKSPACE/artifacts/verify/coverage-2/html \
             --junitxml=${{ runner.temp }}/junit-api.xml
 
-      # ---------- Web ----------
+      # ---------- Web (version 2) ----------
       - name: Web - install dependencies
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: |
           npm install
           npm install --no-save @vitest/coverage-v8@^2.1.8
 
       - name: Web - typecheck and build
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: npm run build
 
       - name: Web - unit tests with coverage
         if: ${{ !cancelled() }}
-        working-directory: code/web
+        working-directory: code/v2/web
         run: |
           npx vitest run \
             --reporter=default --reporter=junit \
@@ -72,7 +72,7 @@ jobs:
             --coverage.include='src/**/*.{ts,tsx}' \
             --coverage.exclude='src/**/*.test.*' \
             --coverage.exclude='src/test/**' \
-            --coverage.reportsDirectory=$GITHUB_WORKSPACE/artifacts/verify/coverage/web \
+            --coverage.reportsDirectory=$GITHUB_WORKSPACE/artifacts/verify/coverage-2/web \
             --coverage.reporter=text \
             --coverage.reporter=json-summary \
             --coverage.reporter=lcov
@@ -93,21 +93,21 @@ jobs:
               root = ET.parse(path).getroot()
               merged.extend([root] if root.tag == "testsuite" else list(root))
           ET.ElementTree(merged).write(
-              "artifacts/verify/test-results.xml", encoding="utf-8", xml_declaration=True
+              "artifacts/verify/test-results-2.xml", encoding="utf-8", xml_declaration=True
           )
           PY
 
       # ---------- Integration: both units running together ----------
-      - name: Integration - sign-in, reads and writes, denials
+      - name: Integration - skill gaps, sign-in, reads and writes, denials
         if: ${{ !cancelled() }}
         env:
           JWT_SECRET: ci-only-integration-secret-not-used-anywhere-else
           DATABASE_URL: sqlite:///${{ runner.temp }}/integration.db
         run: |
-          (cd code/api && python -m app.seed)
-          (cd code/api && exec python -m uvicorn app.main:create_app --factory --port 8000 > "${{ runner.temp }}/api.log" 2>&1) &
+          (cd code/v2/api && python -m app.seed)
+          (cd code/v2/api && exec python -m uvicorn app.main:create_app --factory --port 8000 > "${{ runner.temp }}/api.log" 2>&1) &
           API_PID=$!
-          (cd code/web && exec node_modules/.bin/vite > "${{ runner.temp }}/web.log" 2>&1) &
+          (cd code/v2/web && exec node_modules/.bin/vite > "${{ runner.temp }}/web.log" 2>&1) &
           WEB_PID=$!
           trap 'kill $API_PID $WEB_PID 2>/dev/null || true; echo "--- API log"; cat "${{ runner.temp }}/api.log"; echo "--- Web log"; cat "${{ runner.temp }}/web.log"' EXIT
 
@@ -139,9 +139,53 @@ jobs:
               assert me["role"] == role, me
               return data["access_token"], me
 
-          admin, _ = login("admin@skilltrack.example", "SkillTrack123!", "admin")
+          def shortages(overview):
+              return {g["skill_name"]: g["people_short"] for g in overview["summary"]["common_gaps"]}
+
+          def by_name(report):
+              return {s["skill_name"]: s for s in report["skills"]}
+
+          admin, admin_user = login("admin@skilltrack.example", "SkillTrack123!", "admin")
           manager, boss = login("manager@skilltrack.example", "SkillTrack123!", "manager")
           demo, demo_user = login("employee@skilltrack.example", "SkillTrack123!", "employee")
+          assert admin_user["job_role_name"] is None, admin_user
+          assert boss["job_role_name"] == "Engineering Manager", boss
+          assert demo_user["job_role_name"] == "Software Developer", demo_user
+
+          # Skill gaps on the untouched demo data
+          mine = call("my gaps", "GET", "/skill-gaps/me", 200, demo)
+          skills = by_name(mine)
+          assert mine["state"] == "compared" and skills["Python"]["met"], mine
+          for name in ("Communication", "Data Analysis"):
+              assert not skills[name]["met"] and skills[name]["programs"], mine
+              assert all(p["assignment_status"] is None for p in skills[name]["programs"]), mine
+          team_gaps = call("team gaps", "GET", "/skill-gaps/team", 200, manager)
+          assert team_gaps["summary"]["people_compared"] == 1, team_gaps
+          assert team_gaps["summary"]["meeting_all"] == 0, team_gaps
+          assert shortages(team_gaps) == {"Communication": 1, "Data Analysis": 1}, team_gaps
+          org = call("organisation gaps", "GET", "/skill-gaps/organisation", 200, admin)
+          assert len(org["people"]) == 3, org
+          assert org["summary"]["people_compared"] == 2, org
+          assert org["summary"]["meeting_all"] == 0, org
+          assert shortages(org)["Communication"] == 2, org
+          states = {p["user_id"]: p["state"] for p in org["people"]}
+          assert states[admin_user["id"]] == "no_job_role", org
+          call("one person (admin)", "GET", f"/skill-gaps/organisation/{demo_user['id']}", 200, admin)
+
+          # Assign from a gap, then close it
+          member_path = f"/skill-gaps/team/{demo_user['id']}"
+          report = call("direct report gaps", "GET", member_path, 200, manager)
+          communication = by_name(report)["Communication"]
+          suggested = {"program_id": communication["programs"][0]["id"]}
+          call("assign from gap", "POST", f"/team/{demo_user['id']}/assignments", 201, manager, suggested)
+          report = call("gaps after assigning", "GET", member_path, 200, manager)
+          assert by_name(report)["Communication"]["programs"][0]["assignment_status"] == "not_started", report
+          again = call("assign from gap twice", "POST", f"/team/{demo_user['id']}/assignments", 409, manager, suggested)
+          assert again["code"] == "already_assigned", again
+          call("record the skill", "POST", "/me/skills", 201, demo,
+               {"skill_id": communication["skill_id"], "level": "intermediate"})
+          mine = call("my gaps after update", "GET", "/skill-gaps/me", 200, demo)
+          assert by_name(mine)["Communication"]["met"], mine
 
           # Administrator: writes and reads for every managed record
           department = call("create department", "POST", "/admin/departments", 201, admin, {"name": "CI Department"})
@@ -162,12 +206,37 @@ jobs:
           call("read employee", "GET", f"/admin/employees/{hire['id']}", 200, admin)
           call("delete department in use", "DELETE", f"/admin/departments/{department['id']}", (400, 409), admin)
 
+          # Administrator: job roles
+          required = [{"skill_id": skill["id"], "minimum_level": "beginner"}]
+          job_role = call("create job role", "POST", "/admin/job-roles", 201, admin,
+                          {"name": "CI Role", "skills": required})
+          role_path = f"/admin/job-roles/{job_role['id']}"
+          required[0]["minimum_level"] = "advanced"
+          changed = call("change minimum level", "PATCH", role_path, 200, admin, {"skills": required})
+          assert changed["skills"][0]["minimum_level"] == "advanced", changed
+          call("list job roles", "GET", "/admin/job-roles", 200, admin)
+          error = call("duplicate job role", "POST", "/admin/job-roles", 409, admin, {"name": "ci role"})
+          assert error["code"] == "duplicate_name", error
+          error = call("skill listed twice", "POST", "/admin/job-roles", 422, admin,
+                       {"name": "CI Twice", "skills": required * 2})
+          assert error["code"] == "invalid_input", error
+          call("rejected rename", "PATCH", role_path, 409, admin, {"name": "software developer"})
+          given = call("give job role", "PATCH", f"/admin/employees/{hire['id']}", 200, admin,
+                       {"job_role_id": job_role["id"]})
+          assert given["job_role_name"] == "CI Role", given
+          error = call("delete job role in use", "DELETE", role_path, 409, admin)
+          assert error["code"] == "in_use", error
+          error = call("delete required skill", "DELETE", f"/admin/skills/{skill['id']}", 409, admin)
+          assert error["code"] == "in_use", error
+          roles = call("job role unchanged", "GET", "/admin/job-roles", 200, admin)
+          assert "CI Role" in [r["name"] for r in roles], roles
+
           # Employee: own profile
           employee, _ = login("ci.employee@skilltrack.example", "CiPassword123!", "employee")
           call("add own skill", "POST", "/me/skills", 201, employee, {"skill_id": skill["id"], "level": "beginner"})
           call("change level", "PATCH", f"/me/skills/{skill['id']}", 200, employee, {"level": "advanced"})
-          skills = call("list own skills", "GET", "/me/skills", 200, employee)
-          assert [s["level"] for s in skills] == ["advanced"], skills
+          own = call("list own skills", "GET", "/me/skills", 200, employee)
+          assert [s["level"] for s in own] == ["advanced"], own
           call("list catalog", "GET", "/programs", 200, employee)
 
           # Manager: team and assignment
@@ -190,14 +259,91 @@ jobs:
           # Denials
           call("employee calls admin API", "GET", "/admin/employees", 403, employee)
           call("employee calls team API", "GET", "/team", 403, employee)
+          call("employee calls job roles", "GET", "/admin/job-roles", 403, employee)
+          call("employee calls team gaps", "GET", "/skill-gaps/team", 403, employee)
+          call("employee calls organisation gaps", "GET", "/skill-gaps/organisation", 403, employee)
+          call("manager calls organisation gaps", "GET", "/skill-gaps/organisation", 403, manager)
           call("admin calls team API", "GET", "/team", 403, admin)
+          call("admin calls team gaps", "GET", "/skill-gaps/team", 403, admin)
           call("manager views non-report", "GET", f"/team/{boss['id']}", (403, 404), manager)
+          call("manager views non-report gaps", "GET", f"/skill-gaps/team/{admin_user['id']}", (403, 404), manager)
           call("no token", "GET", "/me/skills", 401)
+          call("no token gaps", "GET", "/skill-gaps/me", 401)
+
+          # Clearing, removing and deactivating
+          cleared = call("clear job role", "PATCH", f"/admin/employees/{hire['id']}", 200, admin, {"job_role_id": None})
+          assert cleared["job_role_id"] is None, cleared
+          call("delete unused job role", "DELETE", role_path, 204, admin)
           call("remove own skill", "DELETE", f"/me/skills/{skill['id']}", 204, employee)
           call("deactivate employee", "PATCH", f"/admin/employees/{hire['id']}", 200, admin, {"is_active": False})
           call("deactivated token", "GET", "/me/skills", (401, 403), employee)
+          org = call("organisation after deactivation", "GET", "/skill-gaps/organisation", 200, admin)
+          assert hire["id"] not in [p["user_id"] for p in org["people"]], org
           print("Integration scenarios passed")
           PY
+
+      # ---------- Upgrade: version 1 database opened by version 2 ----------
+      # Version 1 is run here only to create a real version 1 database.
+      - name: Integration - upgrade a version 1 database
+        if: ${{ !cancelled() }}
+        env:
+          JWT_SECRET: ci-only-upgrade-secret-not-used-anywhere-else
+          DATABASE_URL: sqlite:///${{ runner.temp }}/upgrade.db
+        run: |
+          cat > "${{ runner.temp }}/upgrade_check.py" <<'PY'
+          import json, sys, time
+          import httpx
+
+          stage, snapshot = sys.argv[1], sys.argv[2]
+          http = httpx.Client(base_url="http://127.0.0.1:8001/api", timeout=20)
+          for _ in range(60):
+              try:
+                  if http.get("/health").status_code == 200:
+                      break
+              except httpx.TransportError:
+                  pass
+              time.sleep(1)
+
+          def token(email):
+              response = http.post("/auth/login", json={"email": email, "password": "SkillTrack123!"})
+              assert response.status_code == 200, response.text
+              return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+          employee = token("employee@skilltrack.example")
+          data = {path: http.get(path, headers=employee).json() for path in ("/me/skills", "/me/assignments")}
+          assert data["/me/skills"] and data["/me/assignments"], data
+
+          if stage == "before":
+              with open(snapshot, "w") as handle:
+                  json.dump(data, handle)
+          else:
+              with open(snapshot) as handle:
+                  assert json.load(handle) == data, data
+              admin = token("admin@skilltrack.example")
+              users = http.get("/admin/employees", headers=admin).json()
+              assert users and all(u["job_role_id"] is None for u in users), users
+              created = http.post("/admin/job-roles", headers=admin, json={"name": "Upgrade Role"})
+              assert created.status_code == 201, created.text
+              given = http.patch(f"/admin/employees/{users[0]['id']}", headers=admin,
+                                 json={"job_role_id": created.json()["id"]})
+              assert given.status_code == 200, given.text
+          print(f"PASS upgrade check ({stage})")
+          PY
+
+          start_api() {
+            (cd "$1" && exec python -m uvicorn app.main:create_app --factory --port 8001 > "${{ runner.temp }}/upgrade-api.log" 2>&1) &
+            API_PID=$!
+          }
+          trap 'kill $API_PID 2>/dev/null || true; echo "--- API log"; cat "${{ runner.temp }}/upgrade-api.log"' EXIT
+
+          (cd code/api && python -m app.seed)
+          start_api code/api
+          python "${{ runner.temp }}/upgrade_check.py" before "${{ runner.temp }}/before.json"
+          kill $API_PID
+          wait $API_PID || true
+
+          start_api code/v2/api
+          python "${{ runner.temp }}/upgrade_check.py" after "${{ runner.temp }}/before.json"
 
       # ---------- SonarQube (report only) ----------
       - name: SonarQube - create project (if missing)
@@ -221,7 +367,7 @@ jobs:
       - name: SonarQube - scan
         if: ${{ !cancelled() }}
         continue-on-error: true
-        working-directory: code
+        working-directory: code/v2
         env:
           SONAR_TOKEN: ${{ secrets.AIDLC_SONAR_TOKEN_A2674 }}
           SONAR_HOST_URL: ${{ vars.AIDLC_SONAR_HOST_URL_A2674 }}
@@ -230,8 +376,8 @@ jobs:
           SONAR_BRANCH_MODE: ${{ vars.AIDLC_SONAR_BRANCH_MODE_A2674 }}
         run: |
           MAIN=$(python3 "${{ github.workspace }}/artifacts/verify/sonar/sonar-export.py" --scan-branch || true)
-          # LCOV paths are relative to web/; the scan runs from code/.
-          sed -i 's#^SF:src/#SF:web/src/#' "${{ github.workspace }}/artifacts/verify/coverage/web/lcov.info" || true
+          # LCOV paths are relative to web/; the scan runs from code/v2/.
+          sed -i 's#^SF:src/#SF:web/src/#' "${{ github.workspace }}/artifacts/verify/coverage-2/web/lcov.info" || true
           npx --yes @sonar/scan@5.0.2 \
             -Dsonar.host.url="$SONAR_HOST_URL" \
             -Dsonar.organization="$SONAR_ORG" \
@@ -241,8 +387,8 @@ jobs:
             -Dsonar.exclusions="**/node_modules/**,**/dist/**,**/coverage/**,**/*.test.*,web/src/test/**" \
             -Dsonar.test.inclusions="api/tests/**,web/src/**/*.test.*,web/src/test/**" \
             -Dsonar.python.version=3.11 \
-            -Dsonar.python.coverage.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/coverage.xml \
-            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage/web/lcov.info \
+            -Dsonar.python.coverage.reportPaths=${{ github.workspace }}/artifacts/verify/coverage-2/coverage.xml \
+            -Dsonar.javascript.lcov.reportPaths=${{ github.workspace }}/artifacts/verify/coverage-2/web/lcov.info \
             ${MAIN:+-Dsonar.branch.name="$MAIN"}
 
       - name: SonarQube - export results
@@ -255,7 +401,7 @@ jobs:
         run: |
           python3 artifacts/verify/sonar/sonar-export.py \
             --report-task "${{ github.workspace }}" \
-            --out artifacts/verify/sonar/sonar-issues.json
+            --out artifacts/verify/sonar/sonar-issues-2.json
 
       - name: Commit coverage artifacts back to branch
         if: ${{ !cancelled() }}
