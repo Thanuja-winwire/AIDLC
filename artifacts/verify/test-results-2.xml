@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="122" time="14.612" timestamp="2026-12-30T08:56:11.355374+00:00" hostname="runnervmee2he"><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/departments-name-Engineering]" time="0.369" /><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/skills-name-Python]" time="0.043" /><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/programs-title-Python Fundamentals]" time="0.045" /><testcase classname="tests.test_admin_catalog" name="test_department_can_be_recased_and_deleted_when_unused" time="0.100" /><testcase classname="tests.test_admin_catalog" name="test_department_with_an_employee_cannot_be_deleted" time="0.057" /><testcase classname="tests.test_admin_catalog" name="test_skill_used_by_a_program_cannot_be_deleted" time="0.039" /><testcase classname="tests.test_admin_catalog" name="test_skill_required_by_a_job_role_cannot_be_deleted" time="0.084" /><testcase classname="tests.test_admin_catalog" name="test_unused_skill_can_be_deleted" time="0.052" /><testcase classname="tests.test_admin_catalog" name="test_create_program_stores_repeated_skills_once" time="0.039" /><testcase classname="tests.test_admin_catalog" name="test_unknown_linked_skill_is_rejected_and_changes_nothing" time="0.049" /><testcase classname="tests.test_admin_catalog" name="test_unassigned_program_can_be_deleted" time="0.051" /><testcase classname="tests.test_admin_catalog" name="test_assigned_program_can_only_be_made_inactive" time="0.092" /><testcase classname="tests.test_auth" name="test_health_is_public" time="0.015" /><testcase classname="tests.test_auth" name="test_sign_in_ignores_email_case_and_returns_a_working_token" time="0.313" /><testcase classname="tests.test_auth" name="test_every_sign_in_failure_looks_the_same" time="1.118" /><testcase classname="tests.test_auth" name="test_protected_routes_need_a_valid_token[headers0]" time="0.018" /><testcase classname="tests.test_auth" name="test_protected_routes_need_a_valid_token[headers1]" time="0.017" /><testcase classname="tests.test_auth" name="test_deactivation_applies_to_the_next_request" time="0.041" /><testcase classname="tests.test_auth" name="test_role_change_applies_to_the_next_request" time="0.046" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[employee-/api/team]" time="0.033" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[admin-/api/team]" time="0.031" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[employee-/api/admin/departments]" time="0.031" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[manager-/api/admin/departments]" time="0.032" /><testcase classname="tests.test_employees" name="test_create_employee_who_can_then_sign_in" time="0.590" /><testcase classname="tests.test_employees" name="test_create_employee_with_a_job_role" time="0.317" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides0-409-duplicate_email]" time="0.036" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides1-422-invalid_input]" time="0.033" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides2-422-invalid_input]" time="0.034" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides3-422-invalid_input]" time="0.037" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides4-422-invalid_input]" time="0.040" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides5-422-unknown_department]" time="0.037" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides6-422-invalid_manager]" time="0.036" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides7-422-unknown_job_role]" time="0.038" /><testcase classname="tests.test_employees" name="test_job_role_can_be_set_changed_and_removed_without_touching_anything_else" time="0.096" /><testcase classname="tests.test_employees" name="test_unknown_job_role_is_rejected_and_changes_nothing" time="0.132" /><testcase classname="tests.test_employees" name="test_administrator_may_set_their_own_job_role" time="0.050" /><testcase classname="tests.test_employees" name="test_manager_must_hold_the_manager_role" time="0.051" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change0]" time="0.058" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change1]" time="0.046" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change2]" time="0.041" /><testcase classname="tests.test_employees" name="test_manager_can_change_role_once_reports_are_unassigned" time="0.056" /><testcase classname="tests.test_employees" name="test_administrator_cannot_lock_themself_out[change0-cannot_change_own_role]" time="0.037" /><testcase classname="tests.test_employees" name="test_administrator_cannot_lock_themself_out[change1-cannot_deactivate_self]" time="0.037" /><testcase classname="tests.test_employees" name="test_resending_own_current_role_is_not_a_change" time="0.038" /><testcase classname="tests.test_employees" name="test_null_is_rejected_for_required_fields" time="0.036" /><testcase classname="tests.test_employees" name="test_unknown_employee_is_not_found" time="0.033" /><testcase classname="tests.test_job_roles" name="test_create_job_role_with_required_skills" time="0.054" /><testcase classname="tests.test_job_roles" name="test_job_role_may_have_no_required_skills" time="0.039" /><testcase classname="tests.test_job_roles" name="test_create_rejects_invalid_data[body0-422-invalid_input]" time="0.040" /><testcase classname="tests.test_job_roles" name="test_create_rejects_invalid_data[body1-409-duplicate_name]" time="0.044" /><testcase classname="tests.test_job_roles" name="test_create_rejects_invalid_data[body2-422-unknown_skill]" time="0.038" /><testcase classname="tests.test_job_roles" name="test_create_rejects_invalid_data[body3-422-invalid_input]" time="0.037" /><testcase classname="tests.test_job_roles" name="test_create_rejects_invalid_data[body4-422-invalid_input]" time="0.037" /><testcase classname="tests.test_job_roles" name="test_update_replaces_the_required_skills_and_can_recase_the_name" time="0.044" /><testcase classname="tests.test_job_roles" name="test_update_with_an_empty_list_removes_all_requirements" time="0.042" /><testcase classname="tests.test_job_roles" name="test_rejected_update_changes_nothing" time="0.053" /><testcase classname="tests.test_job_roles" name="test_null_is_rejected" time="0.037" /><testcase classname="tests.test_job_roles" name="test_unused_job_role_can_be_deleted" time="0.053" /><testcase classname="tests.test_job_roles" name="test_job_role_held_by_anyone_cannot_be_deleted_even_if_deactivated" time="0.087" /><testcase classname="tests.test_job_roles" name="test_unknown_job_role_is_not_found" time="0.050" /><testcase classname="tests.test_job_roles" name="test_only_administrators_manage_job_roles" time="0.066" /><testcase classname="tests.test_me" name="test_add_change_and_remove_a_skill" time="0.075" /><testcase classname="tests.test_me" name="test_skill_profile_rules" time="0.143" /><testcase classname="tests.test_me" name="test_catalog_lists_active_programs_with_skills" time="0.035" /><testcase classname="tests.test_me" name="test_status_moves_freely_and_keeps_its_time_when_unchanged" time="0.091" /><testcase classname="tests.test_me" name="test_inactive_program_can_still_be_completed" time="0.072" /><testcase classname="tests.test_me" name="test_another_users_assignment_is_not_found" time="0.055" /><testcase classname="tests.test_me" name="test_progress_counts_by_status" time="0.069" /><testcase classname="tests.test_me" name="test_progress_is_all_zero_without_training" time="0.033" /><testcase classname="tests.test_models" name="test_relationships_and_derived_values" time="0.023" /><testcase classname="tests.test_models" name="test_email_is_stored_lowercase_and_unique" time="0.010" /><testcase classname="tests.test_models" name="test_names_are_unique_ignoring_case[Department]" time="0.009" /><testcase classname="tests.test_models" name="test_names_are_unique_ignoring_case[Skill]" time="0.009" /><testcase classname="tests.test_models" name="test_names_are_unique_ignoring_case[JobRole]" time="0.010" /><testcase classname="tests.test_models" name="test_program_is_assigned_only_once" time="0.024" /><testcase classname="tests.test_models" name="test_department_in_use_cannot_be_deleted" time="0.012" /><testcase classname="tests.test_models" name="test_levels_are_ranked_in_order_not_as_text" time="0.001" /><testcase classname="tests.test_models" name="test_job_role_is_given_changed_and_removed" time="0.021" /><testcase classname="tests.test_models" name="test_user_cannot_hold_two_job_roles" time="0.013" /><testcase classname="tests.test_models" name="test_job_role_held_by_an_inactive_user_cannot_be_deleted" time="0.013" /><testcase classname="tests.test_models" name="test_required_skill_cannot_be_deleted" time="0.011" /><testcase classname="tests.test_models" name="test_deleting_a_job_role_removes_its_requirements_only" time="0.017" /><testcase classname="tests.test_models" name="test_password_hashing" time="0.801" /><testcase classname="tests.test_models" name="test_token_round_trip" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[expired]" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[wrong_secret]" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[garbage]" time="0.001" /><testcase classname="tests.test_models" name="test_settings_require_a_secret" time="0.001" /><testcase classname="tests.test_seed" name="test_seed_creates_demo_data" time="0.308" /><testcase classname="tests.test_seed" name="test_seed_is_repeatable" time="0.579" /><testcase classname="tests.test_seed" name="test_demo_employee_has_one_met_skill_and_two_gaps" time="0.327" /><testcase classname="tests.test_seed" name="test_seed_gives_an_existing_account_a_missing_job_role" time="0.581" /><testcase classname="tests.test_seed" name="test_seed_keeps_a_job_role_already_held" time="0.580" /><testcase classname="tests.test_seed" name="test_seed_leaves_an_existing_job_role_unchanged" time="0.579" /><testcase classname="tests.test_seed" name="test_seed_does_not_restore_a_removed_skill_or_assignment" time="0.579" /><testcase classname="tests.test_seed" name="test_seeded_accounts_can_sign_in" time="1.137" /><testcase classname="tests.test_skill_gaps" name="test_person_without_a_job_role_has_nothing_to_compare" time="0.039" /><testcase classname="tests.test_skill_gaps" name="test_job_role_without_requirements_has_nothing_to_compare" time="0.075" /><testcase classname="tests.test_skill_gaps" name="test_missing_skill_is_a_gap_with_suggested_program" time="0.064" /><testcase classname="tests.test_skill_gaps" name="test_level_is_compared_by_order_not_by_text[beginner-False]" time="0.065" /><testcase classname="tests.test_skill_gaps" name="test_level_is_compared_by_order_not_by_text[intermediate-True]" time="0.062" /><testcase classname="tests.test_skill_gaps" name="test_level_is_compared_by_order_not_by_text[expert-True]" time="0.062" /><testcase classname="tests.test_skill_gaps" name="test_suggestions_show_assignment_status_and_skip_inactive_programs" time="0.088" /><testcase classname="tests.test_skill_gaps" name="test_inactive_assigned_program_is_not_suggested" time="0.188" /><testcase classname="tests.test_skill_gaps" name="test_results_follow_current_data_every_time" time="0.077" /><testcase classname="tests.test_skill_gaps" name="test_team_overview_counts_only_compared_active_reports" time="0.068" /><testcase classname="tests.test_skill_gaps" name="test_team_overview_lists_people_who_cannot_be_compared" time="0.037" /><testcase classname="tests.test_skill_gaps" name="test_manager_sees_only_own_team_member_reports" time="0.102" /><testcase classname="tests.test_skill_gaps" name="test_organisation_overview_ranks_common_gaps_and_covers_all_active_users" time="0.111" /><testcase classname="tests.test_skill_gaps" name="test_administrator_can_open_any_active_user_but_not_inactive_or_unknown" time="0.070" /><testcase classname="tests.test_skill_gaps" name="test_overviews_are_restricted_by_access_role[/api/skill-gaps/team-manager]" time="0.068" /><testcase classname="tests.test_skill_gaps" name="test_overviews_are_restricted_by_access_role[/api/skill-gaps/organisation-admin]" time="0.070" /><testcase classname="tests.test_team" name="test_team_lists_only_active_direct_reports" time="0.064" /><testcase classname="tests.test_team" name="test_assign_and_review_a_team_member" time="0.075" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[outsider]" time="0.046" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[manager]" time="0.044" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[unknown]" time="0.043" /><testcase classname="tests.test_team" name="test_program_is_assigned_only_once" time="0.054" /><testcase classname="tests.test_team" name="test_unknown_or_inactive_program_cannot_be_assigned" time="0.065" /><testcase classname="tests.test_team" name="test_assignments_follow_the_employee_to_a_new_manager" time="0.093" /><testcase classname="tests.test_upgrade" name="test_upgrade_adds_job_role_tables_and_keeps_data" time="0.046" /><testcase classname="tests.test_upgrade" name="test_upgraded_database_accepts_job_roles" time="0.036" /></testsuite><testsuite name="src/auth/auth.test.tsx" timestamp="2026-12-30T08:56:55.423Z" hostname="runnervmee2he" tests="7" failures="0" errors="0" skipped="0" time="1.001595226">
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; sends a signed-out visitor to the sign-in page" time="0.110387574">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the API message when sign-in fails" time="0.215762889">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the admin the Employees link and hides Team" time="0.184140375">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the admin the Job roles link and hides Team" time="0.159011824">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the manager the Team link and hides Departments" time="0.163176907">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the manager the Team link and hides Job roles" time="0.154668928">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; returns to sign-in when the stored session has expired" time="0.012919704">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/client.test.ts" timestamp="2026-12-30T08:56:55.426Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.018131875">
+        <testcase classname="src/api/client.test.ts" name="request &gt; sends the token and JSON body to the API path" time="0.010971784">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; accepts an empty 204 response" time="0.000590533">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; raises the API error message and code" time="0.001904669">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; ends the session when the current token is rejected" time="0.001558413">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; does not treat a failed sign-in as an expired session" time="0.000798873">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; reports an unreachable server" time="0.000742717">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/admin.test.tsx" timestamp="2026-12-30T08:56:55.428Z" hostname="runnervmee2he" tests="20" failures="0" errors="0" skipped="0" time="2.581924967">
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; lists departments and shows an empty state" time="0.055861034">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; adds a department" time="0.249337066">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; requires a name" time="0.068987221">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; confirms before deleting and shows the API message when the department is in use" time="0.086938745">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="skills catalog &gt; renames a skill" time="0.13269328">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; lists employees with role, job role, department and manager" time="0.017505501">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; adds an employee" time="0.430530068">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; removes a job role, sending only that change" time="0.153241518">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; validates the form before calling the API" time="0.11827095">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; shows the API message when a change is refused" time="0.135516556">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; confirms before deactivating" time="0.105961783">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; offers delete only for programs without assignments" time="0.028804941">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; adds a program with skills" time="0.187205463">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; makes a program inactive" time="0.162915618">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; lists required levels and offers delete only for unused roles" time="0.050119454">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; shows an empty state" time="0.00900075">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; adds a job role, offering each skill only once" time="0.282674437">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; requires a name and a skill in every row" time="0.148395982">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; removes a required skill from an existing role" time="0.092382095">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="job roles &gt; confirms before deleting and shows the API message when refused" time="0.063142144">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/gaps/gaps.test.tsx" timestamp="2026-12-30T08:56:55.432Z" hostname="runnervmee2he" tests="8" failures="0" errors="0" skipped="0" time="0.441382045">
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="my skill gaps &gt; loads and shows the report" time="0.120231772">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="my skill gaps &gt; shows the API message with a retry when loading fails" time="0.105473637">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; lists gaps before met skills and marks each with text" time="0.056421154">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; shows status for an assigned program and no Assign button for the employee" time="0.022266675">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; offers Assign only for unassigned programs when an assign action is given" time="0.071935251">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; shows the API message beside the program when assigning fails" time="0.055171308">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; explains when there is no job role" time="0.004389433">
+        </testcase>
+        <testcase classname="src/pages/gaps/gaps.test.tsx" name="gap report view &gt; explains when the job role has no required skills" time="0.00324294">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/gaps/overview.test.tsx" timestamp="2026-12-30T08:56:55.434Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.360066765">
+        <testcase classname="src/pages/gaps/overview.test.tsx" name="gap overview view &gt; shows summary, people results and a separate not-compared list" time="0.16734617">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/gaps/overview.test.tsx" name="gap overview view &gt; shows the empty message when there are no people" time="0.003777078">
+        </testcase>
+        <testcase classname="src/pages/gaps/overview.test.tsx" name="gap overview view &gt; says nobody can be compared yet when everyone lacks a job role" time="0.010171161">
+        </testcase>
+        <testcase classname="src/pages/gaps/overview.test.tsx" name="team gaps page &gt; loads the team overview" time="0.042142198">
+        </testcase>
+        <testcase classname="src/pages/gaps/overview.test.tsx" name="team member gaps page &gt; assigns a suggested program and reloads the report" time="0.134485789">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/my/my.test.tsx" timestamp="2026-12-30T08:56:55.435Z" hostname="runnervmee2he" tests="11" failures="0" errors="0" skipped="0" time="0.666841676">
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; lists skills and offers only skills not yet on the profile" time="0.183676749">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; adds a skill and shows a confirmation" time="0.154296984">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; shows the API message when adding fails" time="0.087193741">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; asks before removing a skill" time="0.08797653">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="catalog &gt; shows programs with their skills" time="0.012481606">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="catalog &gt; shows an empty state" time="0.008150101">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my training &gt; updates status" time="0.04650566">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my training &gt; shows the API message when a status change is refused" time="0.043361167">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows totals" time="0.015304268">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows an empty state when nothing is assigned" time="0.011031016">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows an error with retry" time="0.014513143">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/team/team.test.tsx" timestamp="2026-12-30T08:56:55.438Z" hostname="runnervmee2he" tests="7" failures="0" errors="0" skipped="0" time="0.673314304">
+        <testcase classname="src/pages/team/team.test.tsx" name="team list &gt; lists direct reports with links to their pages" time="0.163759683">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team list &gt; shows an empty state without reports" time="0.024144342">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows skills and progress for the member" time="0.074253005">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows the API message when the member is not on the team" time="0.017102141">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; assigns a program" time="0.185270314">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows the API message for a duplicate assignment and keeps the dialog open" time="0.127034787">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; requires choosing a program" time="0.079697277">
+        </testcase>
+    </testsuite>
+</testsuites>

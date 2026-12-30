@@ -1,0 +1,105 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-skill-track-a26744d0",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-skill-track-a26744d0&branch=master",
+  "analysis": {
+    "ce_task_id": "AaLGK7dEXtU7QSe7GNGW",
+    "status": "SUCCESS",
+    "processing_seconds": 0.4,
+    "analysis_id": "e5e22b92-e5e8-445e-9141-bee43b1b1ed6",
+    "executed_at": "2026-12-30T08:58:05+0000"
+  },
+  "summary": {
+    "total_issues": 1,
+    "exported_issues": 1,
+    "by_severity": {
+      "MEDIUM": 1
+    },
+    "must_fix": 0,
+    "verdict": "PASS",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "92.3",
+    "duplicated_lines_density": "0.0",
+    "ncloc": "4527"
+  },
+  "quality_gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "new_reliability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_maintainability_rating",
+        "comparator": "GT",
+        "threshold": "1",
+        "actual": "1",
+        "status": "OK"
+      },
+      {
+        "metric": "new_coverage",
+        "comparator": "LT",
+        "threshold": "80",
+        "actual": "91.4",
+        "status": "OK"
+      },
+      {
+        "metric": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "threshold": "3",
+        "actual": "0.0",
+        "status": "OK"
+      },
+      {
+        "metric": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "threshold": "100",
+        "actual": "100.0",
+        "status": "OK"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "api/app/config.py",
+      "issues": [
+        {
+          "key": "AaLFn8rpUfvcyUP9RXNt",
+          "line": 14,
+          "rule": "python:S2068",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "SECURITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "\"password\" detected here, review this potentially hard-coded credential.",
+          "effort": "30min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "python:S2068": {
+      "name": "Credentials should not be hard-coded",
+      "language": "py",
+      "description": "[how_to_fix]\nCredentials should be stored in a configuration file that is not committed to the code repository, in a database, or managed by your cloud\nprovider\u2019s secrets management service. If a password is exposed in the source code, it must be changed immediately.\n\nCode Examples\n\nNoncompliant code example\n\nusername = 'admin'\npassword = 'admin' # Noncompliant\nusernamePassword = 'user=admin&password=admin' # Noncompliant\n\nCompliant solution\n\nimport os\n\nusername = os.getenv(\"username\") # Compliant\npassword = os.getenv(\"password\") # Compliant\nusernamePassword = 'user=%s&password=%s' % (username, password) # Compliant\n\n[root_cause]\nHard-coding credentials in source code or binaries makes it easy for attackers to extract sensitive information, especially in distributed or\nopen-source applications. This practice exposes your application to significant security risks.\n\nThis rule flags instances of hard-coded credentials used in database and LDAP connections. It looks for hard-coded credentials in connection\nstrings, and for variable names that match any of the patterns from the provided list.\n\nIn the past, it has led to the following vulnerabilities:\n\n  CVE-2019-13466\n\n  CVE-2018-15389\n\n[resources]\nOWASP - Top 10 2021 Category A7 - Identification and\n  Authentication Failures\n\n  OWASP - Top 10 2017 Category A2 - Broken\n  Authentication\n\n  CWE - CWE-798 - Use of Hard-coded Credentials\n\n  CWE - CWE-259 - Use of Hard-coded Password\n\n  Derived from FindSecBugs rule Hard Coded Password"
+    }
+  }
+}
