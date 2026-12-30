@@ -1,0 +1,153 @@
+{
+  "status": "OK",
+  "project_key": "thanuja-ai-dlc_aidlc-skill-track-a26744d0",
+  "organization": "thanuja-ai-dlc",
+  "branch": "master",
+  "dashboard_url": "https://sonarcloud.io/dashboard?id=thanuja-ai-dlc_aidlc-skill-track-a26744d0&branch=master",
+  "analysis": {
+    "ce_task_id": "AaLFn8VjpZo8_JfRGBUV",
+    "status": "SUCCESS",
+    "processing_seconds": 0.3,
+    "analysis_id": "d05e6fc4-9f1d-406e-8ec4-f3e594bacdff",
+    "executed_at": "2026-12-30T06:25:14+0000"
+  },
+  "summary": {
+    "total_issues": 5,
+    "exported_issues": 5,
+    "by_severity": {
+      "MEDIUM": 4,
+      "HIGH": 1
+    },
+    "must_fix": 1,
+    "verdict": "FAIL",
+    "rule": "FAIL when any issue has BLOCKER/HIGH impact (or legacy BLOCKER/CRITICAL severity)"
+  },
+  "measures": {
+    "coverage": "64.7",
+    "duplicated_lines_density": "0.0",
+    "ncloc": "3261"
+  },
+  "quality_gate": {
+    "status": "NONE",
+    "conditions": []
+  },
+  "files": [
+    {
+      "path": "api/app/config.py",
+      "issues": [
+        {
+          "key": "AaLFn8rpUfvcyUP9RXNt",
+          "line": 14,
+          "rule": "python:S2068",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "SECURITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "\"password\" detected here, review this potentially hard-coded credential.",
+          "effort": "30min"
+        }
+      ]
+    },
+    {
+      "path": "api/app/schemas.py",
+      "issues": [
+        {
+          "key": "AaLFn8r6UfvcyUP9RXNu",
+          "line": 22,
+          "rule": "python:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    },
+    {
+      "path": "web/src/api/client.ts",
+      "issues": [
+        {
+          "key": "AaLFn8r_UfvcyUP9RXNv",
+          "line": 1,
+          "rule": "typescript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        },
+        {
+          "key": "AaLFn8r_UfvcyUP9RXNw",
+          "line": 7,
+          "rule": "tssecurity:S8475",
+          "severity": "HIGH",
+          "impacts": [
+            {
+              "quality": "SECURITY",
+              "severity": "HIGH"
+            }
+          ],
+          "must_fix": true,
+          "message": "Browser Storage Poisoning via unsanitized user input",
+          "effort": "20min"
+        }
+      ]
+    },
+    {
+      "path": "web/src/pages/admin/EmployeeDialog.tsx",
+      "issues": [
+        {
+          "key": "AaLFn8sCUfvcyUP9RXNx",
+          "line": 17,
+          "rule": "typescript:S8786",
+          "severity": "MEDIUM",
+          "impacts": [
+            {
+              "quality": "RELIABILITY",
+              "severity": "MEDIUM"
+            }
+          ],
+          "must_fix": false,
+          "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+          "effort": "20min"
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "python:S2068": {
+      "name": "Credentials should not be hard-coded",
+      "language": "py",
+      "description": "[resources]\nOWASP - Top 10 2021 Category A7 - Identification and\n  Authentication Failures\n\n  OWASP - Top 10 2017 Category A2 - Broken\n  Authentication\n\n  CWE - CWE-798 - Use of Hard-coded Credentials\n\n  CWE - CWE-259 - Use of Hard-coded Password\n\n  Derived from FindSecBugs rule Hard Coded Password\n\n[how_to_fix]\nCredentials should be stored in a configuration file that is not committed to the code repository, in a database, or managed by your cloud\nprovider\u2019s secrets management service. If a password is exposed in the source code, it must be changed immediately.\n\nCode Examples\n\nNoncompliant code example\n\nusername = 'admin'\npassword = 'admin' # Noncompliant\nusernamePassword = 'user=admin&password=admin' # Noncompliant\n\nCompliant solution\n\nimport os\n\nusername = os.getenv(\"username\") # Compliant\npassword = os.getenv(\"password\") # Compliant\nusernamePassword = 'user=%s&password=%s' % (username, password) # Compliant\n\n[root_cause]\nHard-coding credentials in source code or binaries makes it easy for attackers to extract sensitive information, especially in distributed or\nopen-source applications. This practice exposes your application to significant security risks.\n\nThis rule flags instances of hard-coded credentials used in database and LDAP connections. It looks for hard-coded credentials in connection\nstrings, and for variable names that match any of the patterns from the provided list.\n\nIn the past, it has led to the following vulnerabilities:\n\n  CVE-2019-13466\n\n  CVE-2018-15389"
+    },
+    "python:S8786": {
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "language": "py",
+      "description": "[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size.\n\n[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., \n  instead of . before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  Use possessive quantifiers and atomic grouping (available since Python 3.11) to prevent the regex engine from keeping backtracking\n  positions.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\nimport re\n\nre.search(r\"a+b\", text)  # Noncompliant - polynomial backtracking when the pattern does not match\n\nimport re\n\nre.search(r\"(a|aa)+\", text)  # Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\nimport re\n\nre.search(r\"^a+b\", text)  # Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\nimport re\n\nre.search(r\"a+\", text)  # Compliant - unambiguous\n\n[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking\n\n[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior."
+    },
+    "tssecurity:S8475": {
+      "name": "Browser storage should not be poisoned",
+      "language": "ts",
+      "description": "[root_cause]\nBrowser storage mechanisms such as localStorage, sessionStorage and IndexedDB persist data across page loads\nand are accessible to any JavaScript code running in the same origin.\n\nData flowing through the application always holds a certain level of trustworthiness, most of the time assumed. Storing unsanitized data in a\ntrusted location breaks the internal data trust model: this is known as storage poisoning.\n\nWhat is the potential impact?\n\nStored values are typically consumed later by other parts of the application,\n\n  In a different context where their untrusted nature is no longer apparent.\n\n  By developers who may assume the data is trustworthy.\n\nThis means other pieces of code that read from browser storage may trust the values implicitly and use them in sensitive operations, such as:\n\n  DOM rendering\n\n  URL construction\n\n  API calls\n\nTherefore, the impact is indirect: an attacker inserting data in such storage is not directly impactful. Instead, the application is exposed to\nother attacks, potentially difficult to detect.\n  \n\n  Below are some real-world scenarios that illustrate the potential impact.\n\nPersistent cross-site scripting\n\nUnlike reflected XSS, poisoned storage values persist across page loads. If another part of the application reads from storage and inserts the\nretrieved value into the DOM, the attacker\u2019s payload is executed every time the page is loaded, making the attack persistent without requiring\nserver-side storage.\n\nSession and authentication poisoning\n\nStoring tainted data alongside legitimate session tokens, user preferences, or feature flags can corrupt the application\u2019s state. An attacker can\nmanipulate how the application behaves for the victim across multiple sessions.\n\nCross-page exploitation\n\nBrowser storage is shared across all pages of the same origin. Tainted data written on one page can be consumed by a completely different page of\nthe application, making the attack surface broader and harder to trace. This is especially relevant for IndexedDB, which is often used to\nstore complex structured data such as cached API responses or offline state, making tainted entries harder to identify and trace.\n\n[resources]\nDocumentation\n\n  OWASP - HTML5 Security Cheat Sheet\n\n  MDN - Web Storage API\n\n  MDN - IndexedDB API\n\nStandards\n\n  OWASP Top 10 2021 - A03:2021 - Injection\n\n  CWE - CWE-79 - Improper Neutralization of Input During Web Page Generation\n\n  CWE - CWE-20 - Improper Input Validation\n\n  CWE - CWE-501 - Trust Boundary Violation\n\n[how_to_fix]\nThe following code is vulnerable because user-controlled data is written directly into localStorage without sanitization.\n\nNoncompliant code example\n\nfunction savePreferences() {\n    const params = new URLSearchParams(window.location.search);\n    const theme = params.get('theme');\n\n    localStorage.setItem('theme', theme); // Noncompliant\n}\n\nCompliant solution\n\nconst ALLOWED_THEMES = ['light', 'dark', 'high-contrast'];\n\nfunction savePreferences() {\n    const params = new URLSearchParams(window.location.search);\n    const theme = params.get('theme');\n\n    if (!ALLOWED_THEMES.includes(theme)) {\n        return;\n    }\n\n    localStorage.setItem('theme', theme);\n}\n\nHow does this work?\n\nInput validation before storage\n\nThe compliant solution validates user input against an allowlist of permitted values before writing it to browser storage. This ensures that only\nexpected and safe data is persisted.\n\nWhen writing data to browser storage:\n\n  Validate input against allowlists of expected values whenever possible.\n\n  Sanitize data before storing it. Do not rely on sanitization at read time, as the reading code may be in a different module or added later.\n\n  Avoid storing raw HTML, URLs, or structured data from untrusted sources without strict validation.\n\n  Consider the full lifecycle of stored data: any code path that reads the value must be able to handle it safely."
+    },
+    "typescript:S8786": {
+      "name": "Regular expressions should not cause non-linear backtracking",
+      "language": "ts",
+      "description": "[introduction]\nRegular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size.\n\n[resources]\nArticles & blog posts\n\n  owasp.org - Regular expression Denial of\n  Service - ReDoS\n\n  regular-expressions.info - Runaway Regular Expressions: Catastrophic\n  Backtracking\n\nRelated rules\n\n  S5852 - Regular expressions should not cause catastrophic backtracking\n\n[root_cause]\nRegular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n\u00b2) or O(n\u00b3)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.\n\nThis rule reports regular expressions that exhibit non-linear backtracking behavior.\n\n[how_to_fix]\nTo fix a regular expression with non-linear backtracking, consider the following strategies:\n\n  Replace . with negated character classes to exclude separators where applicable (e.g., [^,]* instead of\n  .* before ,).\n\n  Use bounded quantifiers such as {1,5} to limit repetitions.\n\n  Restructure alternations and quantifiers to eliminate ambiguity \u2014 avoid patterns where multiple alternatives can match the same character.\n\n  JavaScript does not support possessive quantifiers, but atomic grouping can be emulated using lookahead assertions and backreferences.\n\n  Use a non-backtracking implementation such as node-re2.\n\nThe following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.\n\nNoncompliant code example\n\n/a+b/.test(input); // Noncompliant - polynomial backtracking when the pattern does not match\n\n/(a|aa)+/.test(input); // Noncompliant - ambiguous alternation causes quadratic backtracking\n\nCompliant solution\n\nAdding a start anchor prevents the engine from retrying at every position:\n\n/^a+b/.test(input); // Compliant - anchor eliminates redundant backtracking positions\n\nRestructuring the alternation to eliminate the overlap removes the quadratic behavior:\n\n/a+/.test(input); // Compliant - unambiguous"
+    }
+  }
+}

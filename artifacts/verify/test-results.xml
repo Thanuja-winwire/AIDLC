@@ -1,0 +1,1590 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="70" time="6.704" timestamp="2026-12-30T06:23:51.186289+00:00" hostname="ip-10-0-137-66"><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/departments-name-Engineering]" time="0.302" /><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/skills-name-Python]" time="0.030" /><testcase classname="tests.test_admin_catalog" name="test_names_are_unique_ignoring_case_and_not_blank[/api/admin/programs-title-Python Fundamentals]" time="0.029" /><testcase classname="tests.test_admin_catalog" name="test_department_can_be_recased_and_deleted_when_unused" time="0.043" /><testcase classname="tests.test_admin_catalog" name="test_department_with_an_employee_cannot_be_deleted" time="0.037" /><testcase classname="tests.test_admin_catalog" name="test_skill_used_by_a_program_cannot_be_deleted" time="0.025" /><testcase classname="tests.test_admin_catalog" name="test_create_program_stores_repeated_skills_once" time="0.028" /><testcase classname="tests.test_admin_catalog" name="test_unknown_linked_skill_is_rejected_and_changes_nothing" time="0.036" /><testcase classname="tests.test_admin_catalog" name="test_unassigned_program_can_be_deleted" time="0.035" /><testcase classname="tests.test_admin_catalog" name="test_assigned_program_can_only_be_made_inactive" time="0.065" /><testcase classname="tests.test_auth" name="test_health_is_public" time="0.010" /><testcase classname="tests.test_auth" name="test_sign_in_ignores_email_case_and_returns_a_working_token" time="0.261" /><testcase classname="tests.test_auth" name="test_every_sign_in_failure_looks_the_same" time="0.950" /><testcase classname="tests.test_auth" name="test_protected_routes_need_a_valid_token[headers0]" time="0.013" /><testcase classname="tests.test_auth" name="test_protected_routes_need_a_valid_token[headers1]" time="0.011" /><testcase classname="tests.test_auth" name="test_deactivation_applies_to_the_next_request" time="0.030" /><testcase classname="tests.test_auth" name="test_role_change_applies_to_the_next_request" time="0.032" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[employee-/api/team]" time="0.059" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[admin-/api/team]" time="0.022" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[employee-/api/admin/departments]" time="0.021" /><testcase classname="tests.test_auth" name="test_wrong_role_is_forbidden[manager-/api/admin/departments]" time="0.022" /><testcase classname="tests.test_employees" name="test_create_employee_who_can_then_sign_in" time="0.494" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides0-409-duplicate_email]" time="0.026" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides1-422-invalid_input]" time="0.024" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides2-422-invalid_input]" time="0.022" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides3-422-invalid_input]" time="0.022" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides4-422-invalid_input]" time="0.022" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides5-422-unknown_department]" time="0.025" /><testcase classname="tests.test_employees" name="test_create_rejects_invalid_data[overrides6-422-invalid_manager]" time="0.023" /><testcase classname="tests.test_employees" name="test_manager_must_hold_the_manager_role" time="0.024" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change0]" time="0.024" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change1]" time="0.027" /><testcase classname="tests.test_employees" name="test_manager_with_reports_cannot_be_deactivated_or_change_role[change2]" time="0.025" /><testcase classname="tests.test_employees" name="test_manager_can_change_role_once_reports_are_unassigned" time="0.034" /><testcase classname="tests.test_employees" name="test_administrator_cannot_lock_themself_out[change0-cannot_change_own_role]" time="0.024" /><testcase classname="tests.test_employees" name="test_administrator_cannot_lock_themself_out[change1-cannot_deactivate_self]" time="0.024" /><testcase classname="tests.test_employees" name="test_resending_own_current_role_is_not_a_change" time="0.024" /><testcase classname="tests.test_employees" name="test_null_is_rejected_for_required_fields" time="0.023" /><testcase classname="tests.test_employees" name="test_unknown_employee_is_not_found" time="0.023" /><testcase classname="tests.test_me" name="test_add_change_and_remove_a_skill" time="0.051" /><testcase classname="tests.test_me" name="test_skill_profile_rules" time="0.051" /><testcase classname="tests.test_me" name="test_catalog_lists_active_programs_with_skills" time="0.023" /><testcase classname="tests.test_me" name="test_status_moves_freely_and_keeps_its_time_when_unchanged" time="0.062" /><testcase classname="tests.test_me" name="test_inactive_program_can_still_be_completed" time="0.049" /><testcase classname="tests.test_me" name="test_another_users_assignment_is_not_found" time="0.037" /><testcase classname="tests.test_me" name="test_progress_counts_by_status" time="0.047" /><testcase classname="tests.test_me" name="test_progress_is_all_zero_without_training" time="0.021" /><testcase classname="tests.test_models" name="test_relationships_and_derived_values" time="0.014" /><testcase classname="tests.test_models" name="test_email_is_stored_lowercase_and_unique" time="0.006" /><testcase classname="tests.test_models" name="test_names_are_unique_ignoring_case[Department]" time="0.005" /><testcase classname="tests.test_models" name="test_names_are_unique_ignoring_case[Skill]" time="0.005" /><testcase classname="tests.test_models" name="test_program_is_assigned_only_once" time="0.009" /><testcase classname="tests.test_models" name="test_department_in_use_cannot_be_deleted" time="0.007" /><testcase classname="tests.test_models" name="test_password_hashing" time="0.683" /><testcase classname="tests.test_models" name="test_token_round_trip" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[expired]" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[wrong_secret]" time="0.001" /><testcase classname="tests.test_models" name="test_bad_tokens_are_rejected[garbage]" time="0.001" /><testcase classname="tests.test_models" name="test_settings_require_a_secret" time="0.001" /><testcase classname="tests.test_seed" name="test_seed_creates_demo_data" time="0.300" /><testcase classname="tests.test_seed" name="test_seed_is_repeatable" time="0.481" /><testcase classname="tests.test_seed" name="test_seeded_accounts_can_sign_in" time="0.959" /><testcase classname="tests.test_team" name="test_team_lists_only_active_direct_reports" time="0.047" /><testcase classname="tests.test_team" name="test_assign_and_review_a_team_member" time="0.052" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[outsider]" time="0.030" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[manager]" time="0.028" /><testcase classname="tests.test_team" name="test_people_outside_the_team_get_the_same_response[unknown]" time="0.028" /><testcase classname="tests.test_team" name="test_program_is_assigned_only_once" time="0.036" /><testcase classname="tests.test_team" name="test_unknown_or_inactive_program_cannot_be_assigned" time="0.038" /><testcase classname="tests.test_team" name="test_assignments_follow_the_employee_to_a_new_manager" time="0.057" /></testsuite><testsuite name="src/auth/auth.test.tsx" timestamp="2026-12-30T06:24:19.271Z" hostname="ip-10-0-137-66" tests="5" failures="0" errors="0" skipped="0" time="0.661536268">
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; sends a signed-out visitor to the sign-in page" time="0.067409586">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the API message when sign-in fails" time="0.250721914">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the admin only the navigation for that role" time="0.19585286">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; shows the manager only the navigation for that role" time="0.136791835">
+        </testcase>
+        <testcase classname="src/auth/auth.test.tsx" name="sign-in and role access &gt; returns to sign-in when the stored session has expired" time="0.009781135">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/client.test.ts" timestamp="2026-12-30T06:24:19.273Z" hostname="ip-10-0-137-66" tests="6" failures="0" errors="0" skipped="0" time="0.010233865">
+        <testcase classname="src/api/client.test.ts" name="request &gt; sends the token and JSON body to the API path" time="0.006700896">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; accepts an empty 204 response" time="0.000269291">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; raises the API error message and code" time="0.000945764">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; ends the session when the current token is rejected" time="0.000547704">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; does not treat a failed sign-in as an expired session" time="0.000385335">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="request &gt; reports an unreachable server" time="0.000348296">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/admin/admin.test.tsx" timestamp="2026-12-30T06:24:19.274Z" hostname="ip-10-0-137-66" tests="13" failures="3" errors="0" skipped="0" time="3.940310318">
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; lists departments and shows an empty state" time="1.037061555">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+            <failure message="Found multiple elements with the text: Engineering  Here are the matching elements:  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;font-medium&quot;[39m [36m&gt;[39m   [0mEngineering[0m [36m&lt;/span&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mEngineering[0m [36m&lt;/span&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mEngineering[0m [36m&lt;/span&gt;[39m  (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mDepartments[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mThe departments employees belong to. A department in use cannot be deleted.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd [0m         [0mdepartment[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card &quot;[39m     [36m&gt;[39m       [36m&lt;ul[39m         [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m       [36m&gt;[39m         [36m&lt;li[39m           [33mclass[39m=[32m&quot;flex items-center justify-between gap-4 px-6 py-3&quot;[39m         [36m&gt;[39m           [36m&lt;span[39m             [33mclass[39m=[32m&quot;font-medium&quot;[39m           [36m&gt;[39m             [0mEngineering[0m           [36m&lt;/span&gt;[39m           [36m&lt;span[39m             [33mclass[39m=[32m&quot;flex gap-2&quot;[39m           [36m&gt;[39m             [36m&lt;button[39m               [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m               [33mtype[39m=[32m&quot;button&quot;[39m             [36m&gt;[39m               [0mRename[0m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;sr-only&quot;[39m               [36m&gt;[39m                 [0m [0m                 [0mEngineering[0m               [36m&lt;/span&gt;[39m             [36m&lt;/button&gt;[39m             [36m&lt;button[39m               [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m               [33mtype[39m=[32m&quot;button&quot;[39m             [36m&gt;[39m               [0mDelete[0m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;sr-only&quot;[39m               [36m&gt;[39m                 [0m [0m                 [0mEngineering[0m               [36m&lt;/span&gt;[39m             [36m&lt;/button&gt;[39m           [36m&lt;/span&gt;[39m         [36m&lt;/li&gt;[39m       [36m&lt;/ul&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mDepartments[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mThe departments employees belong to. A department in use cannot be deleted.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd [0m         [0mdepartment[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card &quot;[39m     [36m&gt;[39m       [36m&lt;ul[39m         [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m       [36m&gt;[39m         [36m&lt;li[39m           [33mclass[39m=[32m&quot;flex items-center justify-between gap-4 px-6 py-3&quot;[39m         [36m&gt;[39m           [36m&lt;span[39m             [33mclass[39m=[32m&quot;font-medium&quot;[39m           [36m&gt;[39m             [0mEngineering[0m           [36m&lt;/span&gt;[39m           [36m&lt;span[39m             [33mclass[39m=[32m&quot;flex gap-2&quot;[39m           [36m&gt;[39m             [36m&lt;button[39m               [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m               [33mtype[39m=[32m&quot;button&quot;[39m             [36m&gt;[39m               [0mRename[0m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;sr-only&quot;[39m               [36m&gt;[39m                 [0m [0m                 [0mEngineering[0m               [36m&lt;/span&gt;[39m             [36m&lt;/button&gt;[39m             [36m&lt;button[39m               [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m               [33mtype[39m=[32m&quot;button&quot;[39m             [36m&gt;[39m               [0mDelete[0m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;sr-only&quot;[39m               [36m&gt;[39m                 [0m [0m                 [0mEngineering[0m               [36m&lt;/span&gt;[39m             [36m&lt;/button&gt;[39m           [36m&lt;/span&gt;[39m         [36m&lt;/li&gt;[39m       [36m&lt;/ul&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the text: Engineering
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="font-medium"
+&gt;
+  Engineering
+&lt;/span&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Engineering
+&lt;/span&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Engineering
+&lt;/span&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Departments
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          The departments employees belong to. A department in use cannot be deleted.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add 
+        department
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card "
+    &gt;
+      &lt;ul
+        class="divide-y divide-slate-100"
+      &gt;
+        &lt;li
+          class="flex items-center justify-between gap-4 px-6 py-3"
+        &gt;
+          &lt;span
+            class="font-medium"
+          &gt;
+            Engineering
+          &lt;/span&gt;
+          &lt;span
+            class="flex gap-2"
+          &gt;
+            &lt;button
+              class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+              type="button"
+            &gt;
+              Rename
+              &lt;span
+                class="sr-only"
+              &gt;
+                 
+                Engineering
+              &lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button
+              class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+              type="button"
+            &gt;
+              Delete
+              &lt;span
+                class="sr-only"
+              &gt;
+                 
+                Engineering
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/span&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Departments
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          The departments employees belong to. A department in use cannot be deleted.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add 
+        department
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card "
+    &gt;
+      &lt;ul
+        class="divide-y divide-slate-100"
+      &gt;
+        &lt;li
+          class="flex items-center justify-between gap-4 px-6 py-3"
+        &gt;
+          &lt;span
+            class="font-medium"
+          &gt;
+            Engineering
+          &lt;/span&gt;
+          &lt;span
+            class="flex gap-2"
+          &gt;
+            &lt;button
+              class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+              type="button"
+            &gt;
+              Rename
+              &lt;span
+                class="sr-only"
+              &gt;
+                 
+                Engineering
+              &lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button
+              class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+              type="button"
+            &gt;
+              Delete
+              &lt;span
+                class="sr-only"
+              &gt;
+                 
+                Engineering
+              &lt;/span&gt;
+            &lt;/button&gt;
+          &lt;/span&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/admin/admin.test.tsx:58:25
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; adds a department" time="0.168767589">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; requires a name" time="0.055807869">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="departments &gt; confirms before deleting and shows the API message when the department is in use" time="0.063014636">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="skills catalog &gt; renames a skill" time="0.109012642">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; lists employees with role, department and manager" time="1.005533282">
+            <failure message="Found multiple elements with the text: Erin Employee  Here are the matching elements:  Ignored nodes: comments, script, style [36m&lt;p[39m   [33mclass[39m=[32m&quot;font-medium&quot;[39m [36m&gt;[39m   [0mErin Employee[0m [36m&lt;/p&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mErin Employee[0m [36m&lt;/span&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mErin Employee[0m [36m&lt;/span&gt;[39m  (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mEmployees[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mAdd people, change roles, departments and managers, and deactivate accounts.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd employee[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto&quot;[39m     [36m&gt;[39m       [36m&lt;table[39m         [33mclass[39m=[32m&quot;w-full text-left text-sm&quot;[39m       [36m&gt;[39m         [36m&lt;thead[39m           [33mclass[39m=[32m&quot;border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500&quot;[39m         [36m&gt;[39m           [36m&lt;tr&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mName[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mRole[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mDepartment[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mManager[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mStatus[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 text-right font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mActions[0m             [36m&lt;/th&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/thead&gt;[39m         [36m&lt;tbody[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mMaya Manager[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mmaya@skilltrack.example[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mManager[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEngineering[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0m—[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mMaya Manager[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDeactivate[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mMaya Manager[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mErin Employee[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0merin@skilltrack.example[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEmployee[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEngineering[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mMaya Manager[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mErin Employee[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDeactivate[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mErin Employee[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/tbody&gt;[39m       [36m&lt;/table&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mEmployees[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mAdd people, change roles, departments and managers, and deactivate accounts.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd employee[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto&quot;[39m     [36m&gt;[39m       [36m&lt;table[39m         [33mclass[39m=[32m&quot;w-full text-left text-sm&quot;[39m       [36m&gt;[39m         [36m&lt;thead[39m           [33mclass[39m=[32m&quot;border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500&quot;[39m         [36m&gt;[39m           [36m&lt;tr&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mName[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mRole[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mDepartment[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mManager[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mStatus[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 text-right font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mActions[0m             [36m&lt;/th&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/thead&gt;[39m         [36m&lt;tbody[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mMaya Manager[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mmaya@skilltrack.example[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mManager[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEngineering[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0m—[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mMaya Manager[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDeactivate[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mMaya Manager[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mErin Employee[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0merin@skilltrack.example[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEmployee[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mEngineering[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mMaya Manager[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mErin Employee[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDeactivate[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mErin Employee[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/tbody&gt;[39m       [36m&lt;/table&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the text: Erin Employee
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;p
+  class="font-medium"
+&gt;
+  Erin Employee
+&lt;/p&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Erin Employee
+&lt;/span&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Erin Employee
+&lt;/span&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Employees
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Add people, change roles, departments and managers, and deactivate accounts.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add employee
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto"
+    &gt;
+      &lt;table
+        class="w-full text-left text-sm"
+      &gt;
+        &lt;thead
+          class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500"
+        &gt;
+          &lt;tr&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Name
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Role
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Department
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Manager
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Status
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 text-right font-semibold"
+              scope="col"
+            &gt;
+              Actions
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Maya Manager
+              &lt;/p&gt;
+              &lt;p
+                class="text-xs text-slate-500"
+              &gt;
+                maya@skilltrack.example
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Manager
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Engineering
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              —
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Maya Manager
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Deactivate
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Maya Manager
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Erin Employee
+              &lt;/p&gt;
+              &lt;p
+                class="text-xs text-slate-500"
+              &gt;
+                erin@skilltrack.example
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Employee
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Engineering
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Maya Manager
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Erin Employee
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Deactivate
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Erin Employee
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Employees
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Add people, change roles, departments and managers, and deactivate accounts.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add employee
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto"
+    &gt;
+      &lt;table
+        class="w-full text-left text-sm"
+      &gt;
+        &lt;thead
+          class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500"
+        &gt;
+          &lt;tr&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Name
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Role
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Department
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Manager
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Status
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 text-right font-semibold"
+              scope="col"
+            &gt;
+              Actions
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Maya Manager
+              &lt;/p&gt;
+              &lt;p
+                class="text-xs text-slate-500"
+              &gt;
+                maya@skilltrack.example
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Manager
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Engineering
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              —
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Maya Manager
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Deactivate
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Maya Manager
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Erin Employee
+              &lt;/p&gt;
+              &lt;p
+                class="text-xs text-slate-500"
+              &gt;
+                erin@skilltrack.example
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Employee
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Engineering
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Maya Manager
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Erin Employee
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Deactivate
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Erin Employee
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/admin/admin.test.tsx:131:25
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; adds an employee" time="0.207639">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; validates the form before calling the API" time="0.040634745">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; shows the API message when a change is refused" time="0.064424917">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="employees &gt; confirms before deactivating" time="0.04032648">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; offers delete only for programs without assignments" time="1.005157718">
+            <failure message="Found multiple elements with the text: Cloud Basics  Here are the matching elements:  Ignored nodes: comments, script, style [36m&lt;p[39m   [33mclass[39m=[32m&quot;font-medium&quot;[39m [36m&gt;[39m   [0mCloud Basics[0m [36m&lt;/p&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mCloud Basics[0m [36m&lt;/span&gt;[39m  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;sr-only&quot;[39m [36m&gt;[39m   [0m [0m   [0mCloud Basics[0m [36m&lt;/span&gt;[39m  (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mTraining programs[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mManage the training catalog. A program that has been assigned can only be made inactive.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd program[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto&quot;[39m     [36m&gt;[39m       [36m&lt;table[39m         [33mclass[39m=[32m&quot;w-full text-left text-sm&quot;[39m       [36m&gt;[39m         [36m&lt;thead[39m           [33mclass[39m=[32m&quot;border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500&quot;[39m         [36m&gt;[39m           [36m&lt;tr&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mProgram[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mSkills[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mStatus[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 text-right font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mActions[0m             [36m&lt;/th&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/thead&gt;[39m         [36m&lt;tbody[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mCloud Basics[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;line-clamp-2 text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mIntro[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mPython[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mCloud Basics[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDelete[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mCloud Basics[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mLeadership[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;line-clamp-2 text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mIntro[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mPython[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mLeadership[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/tbody&gt;[39m       [36m&lt;/table&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mTraining programs[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mManage the training catalog. A program that has been assigned can only be made inactive.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m       [36m&lt;button[39m         [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm &quot;[39m         [33mtype[39m=[32m&quot;button&quot;[39m       [36m&gt;[39m         [0mAdd program[0m       [36m&lt;/button&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;section[39m       [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto&quot;[39m     [36m&gt;[39m       [36m&lt;table[39m         [33mclass[39m=[32m&quot;w-full text-left text-sm&quot;[39m       [36m&gt;[39m         [36m&lt;thead[39m           [33mclass[39m=[32m&quot;border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500&quot;[39m         [36m&gt;[39m           [36m&lt;tr&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mProgram[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mSkills[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mStatus[0m             [36m&lt;/th&gt;[39m             [36m&lt;th[39m               [33mclass[39m=[32m&quot;px-6 py-3 text-right font-semibold&quot;[39m               [33mscope[39m=[32m&quot;col&quot;[39m             [36m&gt;[39m               [0mActions[0m             [36m&lt;/th&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/thead&gt;[39m         [36m&lt;tbody[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mCloud Basics[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;line-clamp-2 text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mIntro[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mPython[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mCloud Basics[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mDelete[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mCloud Basics[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m           [36m&lt;tr[39m             [33mclass[39m=[32m&quot;hover:bg-slate-50&quot;[39m           [36m&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mLeadership[0m               [36m&lt;/p&gt;[39m               [36m&lt;p[39m                 [33mclass[39m=[32m&quot;line-clamp-2 text-xs text-slate-500&quot;[39m               [36m&gt;[39m                 [0mIntro[0m               [36m&lt;/p&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4 text-slate-600&quot;[39m             [36m&gt;[39m               [0mPython[0m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200&quot;[39m               [36m&gt;[39m                 [0mActive[0m               [36m&lt;/span&gt;[39m             [36m&lt;/td&gt;[39m             [36m&lt;td[39m               [33mclass[39m=[32m&quot;px-6 py-4&quot;[39m             [36m&gt;[39m               [36m&lt;div[39m                 [33mclass[39m=[32m&quot;flex justify-end gap-2&quot;[39m               [36m&gt;[39m                 [36m&lt;button[39m                   [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs &quot;[39m                   [33mtype[39m=[32m&quot;button&quot;[39m                 [36m&gt;[39m                   [0mEdit[0m                   [36m&lt;span[39m                     [33mclass[39m=[32m&quot;sr-only&quot;[39m                   [36m&gt;[39m                     [0m [0m                     [0mLeadership[0m                   [36m&lt;/span&gt;[39m                 [36m&lt;/button&gt;[39m               [36m&lt;/div&gt;[39m             [36m&lt;/td&gt;[39m           [36m&lt;/tr&gt;[39m         [36m&lt;/tbody&gt;[39m       [36m&lt;/table&gt;[39m     [36m&lt;/section&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the text: Cloud Basics
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;p
+  class="font-medium"
+&gt;
+  Cloud Basics
+&lt;/p&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Cloud Basics
+&lt;/span&gt;
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="sr-only"
+&gt;
+   
+  Cloud Basics
+&lt;/span&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Training programs
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Manage the training catalog. A program that has been assigned can only be made inactive.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add program
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto"
+    &gt;
+      &lt;table
+        class="w-full text-left text-sm"
+      &gt;
+        &lt;thead
+          class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500"
+        &gt;
+          &lt;tr&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Program
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Skills
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Status
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 text-right font-semibold"
+              scope="col"
+            &gt;
+              Actions
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Cloud Basics
+              &lt;/p&gt;
+              &lt;p
+                class="line-clamp-2 text-xs text-slate-500"
+              &gt;
+                Intro
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Python
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Cloud Basics
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Delete
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Cloud Basics
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Leadership
+              &lt;/p&gt;
+              &lt;p
+                class="line-clamp-2 text-xs text-slate-500"
+              &gt;
+                Intro
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Python
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Leadership
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          Training programs
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Manage the training catalog. A program that has been assigned can only be made inactive.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button
+        class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm "
+        type="button"
+      &gt;
+        Add program
+      &lt;/button&gt;
+    &lt;/header&gt;
+    &lt;section
+      class="rounded-xl border border-slate-200 bg-white shadow-card overflow-x-auto"
+    &gt;
+      &lt;table
+        class="w-full text-left text-sm"
+      &gt;
+        &lt;thead
+          class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500"
+        &gt;
+          &lt;tr&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Program
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Skills
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 font-semibold"
+              scope="col"
+            &gt;
+              Status
+            &lt;/th&gt;
+            &lt;th
+              class="px-6 py-3 text-right font-semibold"
+              scope="col"
+            &gt;
+              Actions
+            &lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Cloud Basics
+              &lt;/p&gt;
+              &lt;p
+                class="line-clamp-2 text-xs text-slate-500"
+              &gt;
+                Intro
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Python
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Cloud Basics
+                  &lt;/span&gt;
+                &lt;/button&gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Delete
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Cloud Basics
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr
+            class="hover:bg-slate-50"
+          &gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;p
+                class="font-medium"
+              &gt;
+                Leadership
+              &lt;/p&gt;
+              &lt;p
+                class="line-clamp-2 text-xs text-slate-500"
+              &gt;
+                Intro
+              &lt;/p&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4 text-slate-600"
+            &gt;
+              Python
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-emerald-50 text-emerald-700 ring-emerald-200"
+              &gt;
+                Active
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td
+              class="px-6 py-4"
+            &gt;
+              &lt;div
+                class="flex justify-end gap-2"
+              &gt;
+                &lt;button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 px-3 py-1.5 text-xs "
+                  type="button"
+                &gt;
+                  Edit
+                  &lt;span
+                    class="sr-only"
+                  &gt;
+                     
+                    Leadership
+                  &lt;/span&gt;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/admin/admin.test.tsx:224:18
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; adds a program with skills" time="0.085680688">
+        </testcase>
+        <testcase classname="src/pages/admin/admin.test.tsx" name="programs &gt; makes a program inactive" time="0.054241579">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/my/my.test.tsx" timestamp="2026-12-30T06:24:19.280Z" hostname="ip-10-0-137-66" tests="11" failures="1" errors="0" skipped="0" time="1.382479273">
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; lists skills and offers only skills not yet on the profile" time="1.032230506">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+            <failure message="Found multiple elements with the text: Advanced  Here are the matching elements:  Ignored nodes: comments, script, style [36m&lt;span[39m   [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200&quot;[39m [36m&gt;[39m   [0mAdvanced[0m [36m&lt;/span&gt;[39m  Ignored nodes: comments, script, style [36m&lt;option[39m   [33mvalue[39m=[32m&quot;advanced&quot;[39m [36m&gt;[39m   [0mAdvanced[0m [36m&lt;/option&gt;[39m  Ignored nodes: comments, script, style [36m&lt;option[39m   [33mvalue[39m=[32m&quot;advanced&quot;[39m [36m&gt;[39m   [0mAdvanced[0m [36m&lt;/option&gt;[39m  (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mMy skills[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mKeep your skills and proficiency levels up to date.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;div[39m       [33mclass[39m=[32m&quot;grid gap-6 lg:grid-cols-3&quot;[39m     [36m&gt;[39m       [36m&lt;section[39m         [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card lg:col-span-2&quot;[39m       [36m&gt;[39m         [36m&lt;ul[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;li[39m             [33mclass[39m=[32m&quot;flex flex-wrap items-center justify-between gap-3 px-6 py-4&quot;[39m           [36m&gt;[39m             [36m&lt;div[39m               [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mPython[0m               [36m&lt;/span&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200&quot;[39m               [36m&gt;[39m                 [0mAdvanced[0m               [36m&lt;/span&gt;[39m             [36m&lt;/div&gt;[39m             [36m&lt;div[39m               [33mclass[39m=[32m&quot;flex items-center gap-2&quot;[39m             [36m&gt;[39m               [36m&lt;select[39m                 [33maria-label[39m=[32m&quot;Level for Python&quot;[39m                 [33mclass[39m=[32m&quot;input !w-auto&quot;[39m               [36m&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;beginner&quot;[39m                 [36m&gt;[39m                   [0mBeginner[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;intermediate&quot;[39m                 [36m&gt;[39m                   [0mIntermediate[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;advanced&quot;[39m                 [36m&gt;[39m                   [0mAdvanced[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;expert&quot;[39m                 [36m&gt;[39m                   [0mExpert[0m                 [36m&lt;/option&gt;[39m               [36m&lt;/select&gt;[39m               [36m&lt;button[39m                 [33maria-label[39m=[32m&quot;Remove Python&quot;[39m                 [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                 [33mtype[39m=[32m&quot;button&quot;[39m               [36m&gt;[39m                 [0mRemove[0m               [36m&lt;/button&gt;[39m             [36m&lt;/div&gt;[39m           [36m&lt;/li&gt;[39m         [36m&lt;/ul&gt;[39m       [36m&lt;/section&gt;[39m       [36m&lt;section[39m         [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card h-fit p-6&quot;[39m       [36m&gt;[39m         [36m&lt;h2[39m           [33mclass[39m=[32m&quot;mb-4 text-base font-semibold&quot;[39m         [36m&gt;[39m           [0mAdd a skill[0m         [36m&lt;/h2&gt;[39m         [36m&lt;form[39m           [33mclass[39m=[32m&quot;space-y-4&quot;[39m           [33mnovalidate[39m=[32m&quot;&quot;[39m         [36m&gt;[39m           [36m&lt;div&gt;[39m             [36m&lt;label[39m               [33mclass[39m=[32m&quot;mb-1.5 block text-sm font-medium text-slate-700&quot;[39m               [33mfor[39m=[32m&quot;:r0:&quot;[39m             [36m&gt;[39m               [0mSkill[0m             [36m&lt;/label&gt;[39m             [36m&lt;select[39m               [33maria-invalid[39m=[32m&quot;false&quot;[39m               [33mclass[39m=[32m&quot;input&quot;[39m               [33mid[39m=[32m&quot;:r0:&quot;[39m             [36m&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;&quot;[39m               [36m&gt;[39m                 [0mChoose a skill…[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;2&quot;[39m               [36m&gt;[39m                 [0mSQL[0m               [36m&lt;/option&gt;[39m             [36m&lt;/select&gt;[39m           [36m&lt;/div&gt;[39m           [36m&lt;div&gt;[39m             [36m&lt;label[39m               [33mclass[39m=[32m&quot;mb-1.5 block text-sm font-medium text-slate-700&quot;[39m               [33mfor[39m=[32m&quot;:r1:&quot;[39m             [36m&gt;[39m               [0mLevel[0m             [36m&lt;/label&gt;[39m             [36m&lt;select[39m               [33maria-invalid[39m=[32m&quot;false&quot;[39m               [33mclass[39m=[32m&quot;input&quot;[39m               [33mid[39m=[32m&quot;:r1:&quot;[39m             [36m&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;beginner&quot;[39m               [36m&gt;[39m                 [0mBeginner[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;intermediate&quot;[39m               [36m&gt;[39m                 [0mIntermediate[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;advanced&quot;[39m               [36m&gt;[39m                 [0mAdvanced[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;expert&quot;[39m               [36m&gt;[39m                 [0mExpert[0m               [36m&lt;/option&gt;[39m             [36m&lt;/select&gt;[39m           [36m&lt;/div&gt;[39m           [36m&lt;button[39m             [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm w-full&quot;[39m             [33mtype[39m=[32m&quot;submit&quot;[39m           [36m&gt;[39m             [0mAdd skill[0m           [36m&lt;/button&gt;[39m         [36m&lt;/form&gt;[39m       [36m&lt;/section&gt;[39m     [36m&lt;/div&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m  Ignored nodes: comments, script, style [36m&lt;body&gt;[39m   [36m&lt;div&gt;[39m     [36m&lt;header[39m       [33mclass[39m=[32m&quot;mb-6 flex flex-wrap items-end justify-between gap-4&quot;[39m     [36m&gt;[39m       [36m&lt;div&gt;[39m         [36m&lt;h1[39m           [33mclass[39m=[32m&quot;text-2xl font-bold tracking-tight&quot;[39m         [36m&gt;[39m           [0mMy skills[0m         [36m&lt;/h1&gt;[39m         [36m&lt;p[39m           [33mclass[39m=[32m&quot;mt-1 text-sm text-slate-500&quot;[39m         [36m&gt;[39m           [0mKeep your skills and proficiency levels up to date.[0m         [36m&lt;/p&gt;[39m       [36m&lt;/div&gt;[39m     [36m&lt;/header&gt;[39m     [36m&lt;div[39m       [33mclass[39m=[32m&quot;grid gap-6 lg:grid-cols-3&quot;[39m     [36m&gt;[39m       [36m&lt;section[39m         [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card lg:col-span-2&quot;[39m       [36m&gt;[39m         [36m&lt;ul[39m           [33mclass[39m=[32m&quot;divide-y divide-slate-100&quot;[39m         [36m&gt;[39m           [36m&lt;li[39m             [33mclass[39m=[32m&quot;flex flex-wrap items-center justify-between gap-3 px-6 py-4&quot;[39m           [36m&gt;[39m             [36m&lt;div[39m               [33mclass[39m=[32m&quot;flex items-center gap-3&quot;[39m             [36m&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;font-medium&quot;[39m               [36m&gt;[39m                 [0mPython[0m               [36m&lt;/span&gt;[39m               [36m&lt;span[39m                 [33mclass[39m=[32m&quot;inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200&quot;[39m               [36m&gt;[39m                 [0mAdvanced[0m               [36m&lt;/span&gt;[39m             [36m&lt;/div&gt;[39m             [36m&lt;div[39m               [33mclass[39m=[32m&quot;flex items-center gap-2&quot;[39m             [36m&gt;[39m               [36m&lt;select[39m                 [33maria-label[39m=[32m&quot;Level for Python&quot;[39m                 [33mclass[39m=[32m&quot;input !w-auto&quot;[39m               [36m&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;beginner&quot;[39m                 [36m&gt;[39m                   [0mBeginner[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;intermediate&quot;[39m                 [36m&gt;[39m                   [0mIntermediate[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;advanced&quot;[39m                 [36m&gt;[39m                   [0mAdvanced[0m                 [36m&lt;/option&gt;[39m                 [36m&lt;option[39m                   [33mvalue[39m=[32m&quot;expert&quot;[39m                 [36m&gt;[39m                   [0mExpert[0m                 [36m&lt;/option&gt;[39m               [36m&lt;/select&gt;[39m               [36m&lt;button[39m                 [33maria-label[39m=[32m&quot;Remove Python&quot;[39m                 [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs &quot;[39m                 [33mtype[39m=[32m&quot;button&quot;[39m               [36m&gt;[39m                 [0mRemove[0m               [36m&lt;/button&gt;[39m             [36m&lt;/div&gt;[39m           [36m&lt;/li&gt;[39m         [36m&lt;/ul&gt;[39m       [36m&lt;/section&gt;[39m       [36m&lt;section[39m         [33mclass[39m=[32m&quot;rounded-xl border border-slate-200 bg-white shadow-card h-fit p-6&quot;[39m       [36m&gt;[39m         [36m&lt;h2[39m           [33mclass[39m=[32m&quot;mb-4 text-base font-semibold&quot;[39m         [36m&gt;[39m           [0mAdd a skill[0m         [36m&lt;/h2&gt;[39m         [36m&lt;form[39m           [33mclass[39m=[32m&quot;space-y-4&quot;[39m           [33mnovalidate[39m=[32m&quot;&quot;[39m         [36m&gt;[39m           [36m&lt;div&gt;[39m             [36m&lt;label[39m               [33mclass[39m=[32m&quot;mb-1.5 block text-sm font-medium text-slate-700&quot;[39m               [33mfor[39m=[32m&quot;:r0:&quot;[39m             [36m&gt;[39m               [0mSkill[0m             [36m&lt;/label&gt;[39m             [36m&lt;select[39m               [33maria-invalid[39m=[32m&quot;false&quot;[39m               [33mclass[39m=[32m&quot;input&quot;[39m               [33mid[39m=[32m&quot;:r0:&quot;[39m             [36m&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;&quot;[39m               [36m&gt;[39m                 [0mChoose a skill…[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;2&quot;[39m               [36m&gt;[39m                 [0mSQL[0m               [36m&lt;/option&gt;[39m             [36m&lt;/select&gt;[39m           [36m&lt;/div&gt;[39m           [36m&lt;div&gt;[39m             [36m&lt;label[39m               [33mclass[39m=[32m&quot;mb-1.5 block text-sm font-medium text-slate-700&quot;[39m               [33mfor[39m=[32m&quot;:r1:&quot;[39m             [36m&gt;[39m               [0mLevel[0m             [36m&lt;/label&gt;[39m             [36m&lt;select[39m               [33maria-invalid[39m=[32m&quot;false&quot;[39m               [33mclass[39m=[32m&quot;input&quot;[39m               [33mid[39m=[32m&quot;:r1:&quot;[39m             [36m&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;beginner&quot;[39m               [36m&gt;[39m                 [0mBeginner[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;intermediate&quot;[39m               [36m&gt;[39m                 [0mIntermediate[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;advanced&quot;[39m               [36m&gt;[39m                 [0mAdvanced[0m               [36m&lt;/option&gt;[39m               [36m&lt;option[39m                 [33mvalue[39m=[32m&quot;expert&quot;[39m               [36m&gt;[39m                 [0mExpert[0m               [36m&lt;/option&gt;[39m             [36m&lt;/select&gt;[39m           [36m&lt;/div&gt;[39m           [36m&lt;button[39m             [33mclass[39m=[32m&quot;inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm w-full&quot;[39m             [33mtype[39m=[32m&quot;submit&quot;[39m           [36m&gt;[39m             [0mAdd skill[0m           [36m&lt;/button&gt;[39m         [36m&lt;/form&gt;[39m       [36m&lt;/section&gt;[39m     [36m&lt;/div&gt;[39m     [36m&lt;div[39m       [33maria-live[39m=[32m&quot;polite&quot;[39m       [33mclass[39m=[32m&quot;pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4&quot;[39m     [36m/&gt;[39m   [36m&lt;/div&gt;[39m [36m&lt;/body&gt;[39m" type="TestingLibraryElementError">
+TestingLibraryElementError: Found multiple elements with the text: Advanced
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+&lt;span
+  class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200"
+&gt;
+  Advanced
+&lt;/span&gt;
+
+Ignored nodes: comments, script, style
+&lt;option
+  value="advanced"
+&gt;
+  Advanced
+&lt;/option&gt;
+
+Ignored nodes: comments, script, style
+&lt;option
+  value="advanced"
+&gt;
+  Advanced
+&lt;/option&gt;
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          My skills
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Keep your skills and proficiency levels up to date.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div
+      class="grid gap-6 lg:grid-cols-3"
+    &gt;
+      &lt;section
+        class="rounded-xl border border-slate-200 bg-white shadow-card lg:col-span-2"
+      &gt;
+        &lt;ul
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;li
+            class="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
+          &gt;
+            &lt;div
+              class="flex items-center gap-3"
+            &gt;
+              &lt;span
+                class="font-medium"
+              &gt;
+                Python
+              &lt;/span&gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200"
+              &gt;
+                Advanced
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class="flex items-center gap-2"
+            &gt;
+              &lt;select
+                aria-label="Level for Python"
+                class="input !w-auto"
+              &gt;
+                &lt;option
+                  value="beginner"
+                &gt;
+                  Beginner
+                &lt;/option&gt;
+                &lt;option
+                  value="intermediate"
+                &gt;
+                  Intermediate
+                &lt;/option&gt;
+                &lt;option
+                  value="advanced"
+                &gt;
+                  Advanced
+                &lt;/option&gt;
+                &lt;option
+                  value="expert"
+                &gt;
+                  Expert
+                &lt;/option&gt;
+              &lt;/select&gt;
+              &lt;button
+                aria-label="Remove Python"
+                class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                type="button"
+              &gt;
+                Remove
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;section
+        class="rounded-xl border border-slate-200 bg-white shadow-card h-fit p-6"
+      &gt;
+        &lt;h2
+          class="mb-4 text-base font-semibold"
+        &gt;
+          Add a skill
+        &lt;/h2&gt;
+        &lt;form
+          class="space-y-4"
+          novalidate=""
+        &gt;
+          &lt;div&gt;
+            &lt;label
+              class="mb-1.5 block text-sm font-medium text-slate-700"
+              for=":r0:"
+            &gt;
+              Skill
+            &lt;/label&gt;
+            &lt;select
+              aria-invalid="false"
+              class="input"
+              id=":r0:"
+            &gt;
+              &lt;option
+                value=""
+              &gt;
+                Choose a skill…
+              &lt;/option&gt;
+              &lt;option
+                value="2"
+              &gt;
+                SQL
+              &lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;label
+              class="mb-1.5 block text-sm font-medium text-slate-700"
+              for=":r1:"
+            &gt;
+              Level
+            &lt;/label&gt;
+            &lt;select
+              aria-invalid="false"
+              class="input"
+              id=":r1:"
+            &gt;
+              &lt;option
+                value="beginner"
+              &gt;
+                Beginner
+              &lt;/option&gt;
+              &lt;option
+                value="intermediate"
+              &gt;
+                Intermediate
+              &lt;/option&gt;
+              &lt;option
+                value="advanced"
+              &gt;
+                Advanced
+              &lt;/option&gt;
+              &lt;option
+                value="expert"
+              &gt;
+                Expert
+              &lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;button
+            class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm w-full"
+            type="submit"
+          &gt;
+            Add skill
+          &lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;header
+      class="mb-6 flex flex-wrap items-end justify-between gap-4"
+    &gt;
+      &lt;div&gt;
+        &lt;h1
+          class="text-2xl font-bold tracking-tight"
+        &gt;
+          My skills
+        &lt;/h1&gt;
+        &lt;p
+          class="mt-1 text-sm text-slate-500"
+        &gt;
+          Keep your skills and proficiency levels up to date.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;div
+      class="grid gap-6 lg:grid-cols-3"
+    &gt;
+      &lt;section
+        class="rounded-xl border border-slate-200 bg-white shadow-card lg:col-span-2"
+      &gt;
+        &lt;ul
+          class="divide-y divide-slate-100"
+        &gt;
+          &lt;li
+            class="flex flex-wrap items-center justify-between gap-3 px-6 py-4"
+          &gt;
+            &lt;div
+              class="flex items-center gap-3"
+            &gt;
+              &lt;span
+                class="font-medium"
+              &gt;
+                Python
+              &lt;/span&gt;
+              &lt;span
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 text-indigo-700 ring-indigo-200"
+              &gt;
+                Advanced
+              &lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div
+              class="flex items-center gap-2"
+            &gt;
+              &lt;select
+                aria-label="Level for Python"
+                class="input !w-auto"
+              &gt;
+                &lt;option
+                  value="beginner"
+                &gt;
+                  Beginner
+                &lt;/option&gt;
+                &lt;option
+                  value="intermediate"
+                &gt;
+                  Intermediate
+                &lt;/option&gt;
+                &lt;option
+                  value="advanced"
+                &gt;
+                  Advanced
+                &lt;/option&gt;
+                &lt;option
+                  value="expert"
+                &gt;
+                  Expert
+                &lt;/option&gt;
+              &lt;/select&gt;
+              &lt;button
+                aria-label="Remove Python"
+                class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 px-3 py-1.5 text-xs "
+                type="button"
+              &gt;
+                Remove
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;section
+        class="rounded-xl border border-slate-200 bg-white shadow-card h-fit p-6"
+      &gt;
+        &lt;h2
+          class="mb-4 text-base font-semibold"
+        &gt;
+          Add a skill
+        &lt;/h2&gt;
+        &lt;form
+          class="space-y-4"
+          novalidate=""
+        &gt;
+          &lt;div&gt;
+            &lt;label
+              class="mb-1.5 block text-sm font-medium text-slate-700"
+              for=":r0:"
+            &gt;
+              Skill
+            &lt;/label&gt;
+            &lt;select
+              aria-invalid="false"
+              class="input"
+              id=":r0:"
+            &gt;
+              &lt;option
+                value=""
+              &gt;
+                Choose a skill…
+              &lt;/option&gt;
+              &lt;option
+                value="2"
+              &gt;
+                SQL
+              &lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;label
+              class="mb-1.5 block text-sm font-medium text-slate-700"
+              for=":r1:"
+            &gt;
+              Level
+            &lt;/label&gt;
+            &lt;select
+              aria-invalid="false"
+              class="input"
+              id=":r1:"
+            &gt;
+              &lt;option
+                value="beginner"
+              &gt;
+                Beginner
+              &lt;/option&gt;
+              &lt;option
+                value="intermediate"
+              &gt;
+                Intermediate
+              &lt;/option&gt;
+              &lt;option
+                value="advanced"
+              &gt;
+                Advanced
+              &lt;/option&gt;
+              &lt;option
+                value="expert"
+              &gt;
+                Expert
+              &lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;button
+            class="inline-flex items-center justify-center gap-2 rounded-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 bg-indigo-600 text-white shadow-sm hover:bg-indigo-700 active:bg-indigo-800 px-4 py-2 text-sm w-full"
+            type="submit"
+          &gt;
+            Add skill
+          &lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+    &lt;div
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
+    /&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/pages/my/my.test.tsx:50:25
+            </failure>
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; adds a skill and shows a confirmation" time="0.116781209">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; shows the API message when adding fails" time="0.057141174">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my skills &gt; asks before removing a skill" time="0.071044667">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="catalog &gt; shows programs with their skills" time="0.012195376">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="catalog &gt; shows an empty state" time="0.007358867">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my training &gt; updates status" time="0.028795127">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="my training &gt; shows the API message when a status change is refused" time="0.031700497">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows totals" time="0.010093006">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows an empty state when nothing is assigned" time="0.005181457">
+        </testcase>
+        <testcase classname="src/pages/my/my.test.tsx" name="progress &gt; shows an error with retry" time="0.008264937">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/pages/team/team.test.tsx" timestamp="2026-12-30T06:24:19.282Z" hostname="ip-10-0-137-66" tests="7" failures="0" errors="0" skipped="0" time="0.314681982">
+        <testcase classname="src/pages/team/team.test.tsx" name="team list &gt; lists direct reports with links to their pages" time="0.080849231">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team list &gt; shows an empty state without reports" time="0.00612076">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows skills and progress for the member" time="0.02594345">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows the API message when the member is not on the team" time="0.009729681">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; assigns a program" time="0.091487681">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; shows the API message for a duplicate assignment and keeps the dialog open" time="0.058819459">
+        </testcase>
+        <testcase classname="src/pages/team/team.test.tsx" name="team member review &gt; requires choosing a program" time="0.040392744">
+        </testcase>
+    </testsuite>
+</testsuites>
