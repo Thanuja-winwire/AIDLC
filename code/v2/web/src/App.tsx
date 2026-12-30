@@ -9,7 +9,11 @@ import { JobRolesPage } from './pages/admin/JobRolesPage';
 import { ProgramsPage } from './pages/admin/ProgramsPage';
 import { AdminSkillsPage } from './pages/admin/SkillsPage';
 import { MyGapsPage } from './pages/gaps/MyGapsPage';
+import { OrganisationGapsPage } from './pages/gaps/OrganisationGapsPage';
+import { OrganisationMemberGapsPage } from './pages/gaps/OrganisationMemberGapsPage';
 import { SkillGapsLayout } from './pages/gaps/SkillGapsLayout';
+import { TeamGapsPage } from './pages/gaps/TeamGapsPage';
+import { TeamMemberGapsPage } from './pages/gaps/TeamMemberGapsPage';
 import { CatalogPage } from './pages/my/CatalogPage';
 import { ProgressPage } from './pages/my/ProgressPage';
 import { SkillsPage } from './pages/my/SkillsPage';
@@ -46,6 +50,14 @@ export function App() {
               <Route path="gaps" element={<SkillGapsLayout />}>
                 <Route index element={<GapsHome />} />
                 <Route path="me" element={<MyGapsPage />} />
+                <Route element={<RequireRole roles={['manager']} />}>
+                  <Route path="team" element={<TeamGapsPage />} />
+                  <Route path="team/:id" element={<TeamMemberGapsPage />} />
+                </Route>
+                <Route element={<RequireRole roles={['admin']} />}>
+                  <Route path="organisation" element={<OrganisationGapsPage />} />
+                  <Route path="organisation/:userId" element={<OrganisationMemberGapsPage />} />
+                </Route>
               </Route>
               <Route element={<RequireRole roles={['manager']} />}>
                 <Route path="team" element={<TeamPage />} />

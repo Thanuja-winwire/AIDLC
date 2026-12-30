@@ -19,7 +19,7 @@ This plan is the single source of truth for generating the web app. It is genera
 
 - [x] **Step 1: Job roles.** API types and functions for job roles, the Job roles page and dialog, the job role in the employee form and list, the menu link and route, and tests.
 - [x] **Step 2: My skill gaps.** API types and functions for gaps, the "Skill gaps" menu item and view tabs, the My gaps page, the shared person report, and tests.
-- [ ] **Step 3: Team and organisation gaps, and documentation.** The overview and person pages for managers and administrators, assigning a suggested program, routes, tests, and the unit summary (`artifacts/build/skilltrack-web/docs/summary-2.md`).
+- [x] **Step 3: Team and organisation gaps, and documentation.** The overview and person pages for managers and administrators, assigning a suggested program, routes, tests, and the unit summary (`artifacts/build/skilltrack-web/docs/summary-2.md`).
 
 The setup README is updated by the API plan.
 
@@ -45,15 +45,15 @@ Built in version 1:
 New in version 2:
 
 - [x] US-13: View my skill gaps (FR-13)
-- [ ] US-14: Review my team's skill gaps (FR-14)
-- [ ] US-15: Assign a suggested program (FR-15)
+- [x] US-14: Review my team's skill gaps (FR-14)
+- [x] US-15: Assign a suggested program (FR-15)
 - [x] US-16: Manage job roles and requirements (FR-16)
 - [x] US-17: Assign job roles to employees (FR-17)
-- [ ] US-18: Review skill gaps across the organisation (FR-18)
+- [x] US-18: Review skill gaps across the organisation (FR-18)
 
 ## File to User Story Map
 
-56 files: 11 new, 8 changed and 37 unchanged. For new and changed files, the stories listed are those the version 2 work serves.
+58 files: 12 new, 8 changed and 38 unchanged. For new and changed files, the stories listed are those the version 2 work serves.
 
 ### New in version 2
 
@@ -70,6 +70,7 @@ New in version 2:
 | code/v2/web/src/pages/gaps/OrganisationGapsPage.tsx | US-18 |
 | code/v2/web/src/pages/gaps/OrganisationMemberGapsPage.tsx | US-18 |
 | code/v2/web/src/pages/gaps/gaps.test.tsx | US-13; US-14; US-15; US-18 |
+| code/v2/web/src/pages/gaps/overview.test.tsx | US-14; US-15; US-18 |
 
 ### Changed in version 2
 
@@ -86,4 +87,4 @@ New in version 2:
 
 ### Unchanged from version 1
 
-Foundation, sign-in, employee, manager and administrator screens listed in the version 1 plan are unchanged (37 files, including `package.json`, configuration, `client.ts`, `AuthContext.tsx`, the `ui/` components, the `my/`, `team/` and remaining `admin/` pages and tests, and `code/v2/README.md`).
+Foundation, sign-in, employee, manager and administrator screens listed in the version 1 plan are unchanged (38 files, including `package.json`, configuration, `client.ts`, `AuthContext.tsx`, the `ui/` components, the `my/`, `team/` and remaining `admin/` pages and tests, and `code/v2/README.md`).
