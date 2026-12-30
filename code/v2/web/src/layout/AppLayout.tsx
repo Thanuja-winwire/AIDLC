@@ -20,6 +20,7 @@ const SECTIONS: NavSection[] = [
       { to: '/training', label: 'My Training' },
     ],
   },
+  { heading: 'Analysis', links: [{ to: '/gaps', label: 'Skill gaps' }] },
   { heading: 'Manage team', roles: ['manager'], links: [{ to: '/team', label: 'Team' }] },
   {
     heading: 'Administration',

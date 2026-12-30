@@ -5,6 +5,8 @@ import type {
   Department,
   EmployeeCreate,
   EmployeeUpdate,
+  GapOverview,
+  GapReport,
   JobRole,
   JobRoleCreate,
   JobRoleUpdate,
@@ -50,6 +52,15 @@ export const teamApi = {
   member: (employeeId: number) => request<MemberOverview>('GET', `/team/${employeeId}`),
   assign: (employeeId: number, program_id: number) =>
     request<Assignment>('POST', `/team/${employeeId}/assignments`, { program_id }),
+};
+
+export const gapsApi = {
+  mine: () => request<GapReport>('GET', '/skill-gaps/me'),
+  team: () => request<GapOverview>('GET', '/skill-gaps/team'),
+  teamMember: (employeeId: number) => request<GapReport>('GET', `/skill-gaps/team/${employeeId}`),
+  organisation: () => request<GapOverview>('GET', '/skill-gaps/organisation'),
+  organisationMember: (userId: number) =>
+    request<GapReport>('GET', `/skill-gaps/organisation/${userId}`),
 };
 
 export const adminApi = {

@@ -145,3 +145,54 @@ export interface JobRoleCreate {
 
 /** A skills list, when sent, replaces all of the role's required skills. */
 export type JobRoleUpdate = Partial<JobRoleCreate>;
+
+// Skill gaps. The API decides whether a skill is met; the web app only displays it.
+
+export type GapState = 'compared' | 'no_job_role' | 'no_required_skills';
+
+export interface SuggestedProgram {
+  id: number;
+  title: string;
+  assignment_status: Status | null;
+}
+
+export interface SkillGap {
+  skill_id: number;
+  skill_name: string;
+  required_level: Level;
+  current_level: Level | null;
+  met: boolean;
+  programs: SuggestedProgram[];
+}
+
+export interface GapReport {
+  employee: User;
+  state: GapState;
+  skills: SkillGap[];
+}
+
+export interface PersonGapRow {
+  user_id: number;
+  full_name: string;
+  job_role_name: string | null;
+  state: GapState;
+  required_count: number;
+  gap_count: number;
+}
+
+export interface CommonGap {
+  skill_id: number;
+  skill_name: string;
+  people_short: number;
+}
+
+export interface GapSummary {
+  people_compared: number;
+  meeting_all: number;
+  common_gaps: CommonGap[];
+}
+
+export interface GapOverview {
+  summary: GapSummary;
+  people: PersonGapRow[];
+}
