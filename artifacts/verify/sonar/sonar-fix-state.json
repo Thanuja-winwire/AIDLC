@@ -1,5 +1,10 @@
 {
-  "attempts": {},
+  "attempts": {
+    "SQ-390e35e4": 1,
+    "SQ-4fb6970a": 1,
+    "SQ-64bf1946": 1,
+    "SQ-710054b1": 1
+  },
   "baseline": {
     "analysis_id": "f933e22e-990d-4144-8513-421541f701bc",
     "executed_at": "2026-12-30T06:32:56+0000",
@@ -56,7 +61,11 @@
       }
     ]
   },
-  "files": [],
+  "files": [
+    "code/api/app/schemas.py",
+    "code/web/src/api/client.ts",
+    "code/web/src/pages/admin/EmployeeDialog.tsx"
+  ],
   "history": [],
   "requirement_version": 1,
   "round": 1,
@@ -69,5 +78,5 @@
     "SQ-64bf1946"
   ],
   "started_at": "2026-12-30T06:35:35.809108+00:00",
-  "status": "fixing"
+  "status": "awaiting_review"
 }
