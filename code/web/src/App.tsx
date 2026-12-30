@@ -3,6 +3,12 @@ import { AuthProvider, useAuth } from './auth/AuthContext';
 import { homeFor, RequireRole } from './auth/RequireRole';
 import { AppLayout } from './layout/AppLayout';
 import { LoginPage } from './pages/LoginPage';
+import { CatalogPage } from './pages/my/CatalogPage';
+import { ProgressPage } from './pages/my/ProgressPage';
+import { SkillsPage } from './pages/my/SkillsPage';
+import { TrainingPage } from './pages/my/TrainingPage';
+import { TeamMemberPage } from './pages/team/TeamMemberPage';
+import { TeamPage } from './pages/team/TeamPage';
 import { EmptyState, ToastProvider } from './ui/States';
 
 function Home() {
@@ -19,6 +25,14 @@ export function App() {
           <Route element={<RequireRole />}>
             <Route element={<AppLayout />}>
               <Route index element={<Home />} />
+              <Route path="progress" element={<ProgressPage />} />
+              <Route path="skills" element={<SkillsPage />} />
+              <Route path="catalog" element={<CatalogPage />} />
+              <Route path="training" element={<TrainingPage />} />
+              <Route element={<RequireRole roles={['manager']} />}>
+                <Route path="team" element={<TeamPage />} />
+                <Route path="team/:id" element={<TeamMemberPage />} />
+              </Route>
               <Route
                 path="*"
                 element={<EmptyState title="Page not found" message="Choose a page from the menu to continue." />}
