@@ -6,14 +6,14 @@ Screen behaviour, client-side rules and view data for the web app, covering its 
 
 ## Steps
 
-- [ ] Define view data and screen state
-- [ ] Define screens, navigation and user flows for each role
-- [ ] Define the Skill gaps views: My gaps, Team and Organisation
-- [ ] Define job role administration and job role selection
-- [ ] Define form validation and error handling
-- [ ] Define loading, empty, confirmation and success behaviour
-- [ ] Define the visual approach and responsive layout
-- [ ] Check every web story is covered
+- [x] Define view data and screen state
+- [x] Define screens, navigation and user flows for each role
+- [x] Define the Skill gaps views: My gaps, Team and Organisation
+- [x] Define job role administration and job role selection
+- [x] Define form validation and error handling
+- [x] Define loading, empty, confirmation and success behaviour
+- [x] Define the visual approach and responsive layout
+- [x] Check every web story is covered
 
 ## Decisions carried from earlier versions
 
