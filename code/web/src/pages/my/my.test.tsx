@@ -47,7 +47,8 @@ describe('my skills', () => {
     });
     show(<SkillsPage />);
 
-    expect(await screen.findByText('Advanced')).toBeInTheDocument();
+    // "Advanced" is also an option in the level lists, so look for the badge.
+    expect(await screen.findByText('Advanced', { selector: 'span' })).toBeInTheDocument();
     const options = within(screen.getByLabelText('Skill')).getAllByRole('option').map((o) => o.textContent);
     expect(options).toEqual(['Choose a skill…', 'SQL']);
   });

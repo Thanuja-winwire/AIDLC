@@ -55,7 +55,8 @@ describe('departments', () => {
   it('lists departments and shows an empty state', async () => {
     stub((_m, url) => (url === '/api/admin/departments' ? json(departments) : undefined));
     show(<DepartmentsPage />);
-    expect(await screen.findByText('Engineering')).toBeInTheDocument();
+    // The name also appears in the hidden labels of the row's buttons.
+    expect(await screen.findByText('Engineering', { selector: 'span.font-medium' })).toBeInTheDocument();
   });
 
   it('adds a department', async () => {
@@ -128,7 +129,7 @@ describe('employees', () => {
   it('lists employees with role, department and manager', async () => {
     stub(lists);
     show(<EmployeesPage />);
-    expect(await screen.findByText('Erin Employee')).toBeInTheDocument();
+    expect(await screen.findByText('Erin Employee', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getAllByText('Active').length).toBe(2);
   });
 
@@ -221,7 +222,7 @@ describe('programs', () => {
   it('offers delete only for programs without assignments', async () => {
     stub(lists);
     show(<ProgramsPage />);
-    await screen.findByText('Cloud Basics');
+    await screen.findByText('Cloud Basics', { selector: 'p' });
     expect(screen.getAllByRole('button', { name: /Delete/ })).toHaveLength(1);
     expect(screen.getAllByRole('button', { name: /Edit/ })).toHaveLength(2);
   });
