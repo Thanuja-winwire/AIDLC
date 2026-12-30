@@ -21,25 +21,25 @@ This plan is the single source of truth for generating the API. It is built firs
 ## Steps
 
 - [x] **Step 1: Foundation.** Project setup, configuration, database session, error format, models, password and token helpers, and their tests.
-- [ ] **Step 2: Business logic and API.** Schemas, access guards, services, routes, application entry point, and API tests.
+- [x] **Step 2: Business logic and API.** Schemas, access guards, services, routes, application entry point, and API tests.
 - [ ] **Step 3: Demo data and documentation.** Repeatable seed command, its test, setup instructions, and the unit summary (`artifacts/build/skilltrack-api/docs/summary.md`).
 
 Installing, running and testing the code happen in Build and Test and in Verify.
 
 ## Story checklist
 
-- [ ] US-01: Sign in to SkillTrack (FR-1)
-- [ ] US-02: Maintain my skills profile (FR-2)
-- [ ] US-03: Browse the training catalog (FR-3)
-- [ ] US-04: Update progress on assigned training (FR-4)
-- [ ] US-05: See my development progress (FR-5)
-- [ ] US-06: View my team (FR-6)
-- [ ] US-07: Assign training to a team member (FR-7)
-- [ ] US-08: Review a team member's skills and progress (FR-8)
-- [ ] US-09: Manage departments (FR-10)
-- [ ] US-10: Manage employees (FR-9)
-- [ ] US-11: Manage the skills catalog (FR-11)
-- [ ] US-12: Manage training programs (FR-12)
+- [x] US-01: Sign in to SkillTrack (FR-1)
+- [x] US-02: Maintain my skills profile (FR-2)
+- [x] US-03: Browse the training catalog (FR-3)
+- [x] US-04: Update progress on assigned training (FR-4)
+- [x] US-05: See my development progress (FR-5)
+- [x] US-06: View my team (FR-6)
+- [x] US-07: Assign training to a team member (FR-7)
+- [x] US-08: Review a team member's skills and progress (FR-8)
+- [x] US-09: Manage departments (FR-10)
+- [x] US-10: Manage employees (FR-9)
+- [x] US-11: Manage the skills catalog (FR-11)
+- [x] US-12: Manage training programs (FR-12)
 
 ## File to User Story Map
 
