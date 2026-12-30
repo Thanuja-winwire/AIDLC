@@ -19,7 +19,8 @@ from app.security import MAX_PASSWORD_BYTES
 # Largest id SQLite can hold; anything bigger is rejected instead of crashing.
 MAX_ID = 2**63 - 1
 MIN_PASSWORD_LENGTH = 8
-_EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+# The domain stops at its first usable dot, so there is only one way to match.
+_EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s][^@\s.]*\.[^@\s]+$")
 
 
 def _check_email(value: str) -> str:

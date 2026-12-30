@@ -14,7 +14,7 @@ interface EmployeeDialogProps {
   onSaved: (message: string) => void;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/;
 
 export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogProps) {
   const loadLists = useCallback(async () => {
