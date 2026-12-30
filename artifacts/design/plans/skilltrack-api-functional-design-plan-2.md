@@ -6,15 +6,15 @@ Business logic, data entities and rules for the API, covering its part of US-01 
 
 ## Steps
 
-- [ ] Define domain entities, relationships and constraints, including job roles, required skills and the user's job role
-- [ ] Define business logic for sign-in and access checks
-- [ ] Define business logic for employees, departments, skills and programs
-- [ ] Define business logic for skill profiles, assignments, progress and team views
-- [ ] Define business logic for job roles and job role assignment
-- [ ] Define the gap calculation, program suggestions and summaries
-- [ ] Define validation rules, deletion and deactivation guards, and error cases
-- [ ] Define demo seed data, including sample job roles
-- [ ] Check every API story is covered
+- [x] Define domain entities, relationships and constraints, including job roles, required skills and the user's job role
+- [x] Define business logic for sign-in and access checks
+- [x] Define business logic for employees, departments, skills and programs
+- [x] Define business logic for skill profiles, assignments, progress and team views
+- [x] Define business logic for job roles and job role assignment
+- [x] Define the gap calculation, program suggestions and summaries
+- [x] Define validation rules, deletion and deactivation guards, and error cases
+- [x] Define demo seed data, including sample job roles
+- [x] Check every API story is covered
 
 ## Assumption
 
