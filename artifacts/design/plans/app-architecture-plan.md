@@ -6,13 +6,13 @@ Component-level design for `skilltrack-api` (FastAPI) and `skilltrack-web` (Reac
 
 ## Plan
 
-- [ ] Confirm the design decisions below
-- [ ] Generate `components.md` with component definitions, responsibilities and interfaces
-- [ ] Generate `component-methods.md` with method signatures and input/output types
-- [ ] Generate `services.md` with service definitions and orchestration
-- [ ] Generate `component-dependency.md` with the dependency matrix, communication patterns and data flow
-- [ ] Generate `app-architecture.md`, consolidating the four documents above
-- [ ] Validate design completeness and consistency against all 12 stories
+- [x] Confirm the design decisions below
+- [x] Generate `components.md` with component definitions, responsibilities and interfaces
+- [x] Generate `component-methods.md` with method signatures and input/output types
+- [x] Generate `services.md` with service definitions and orchestration
+- [x] Generate `component-dependency.md` with the dependency matrix, communication patterns and data flow
+- [x] Generate `app-architecture.md`, consolidating the four documents above
+- [x] Validate design completeness and consistency against all 12 stories
 
 ## Questions
 
