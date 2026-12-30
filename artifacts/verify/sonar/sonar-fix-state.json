@@ -1,0 +1,73 @@
+{
+  "attempts": {},
+  "baseline": {
+    "analysis_id": "f933e22e-990d-4144-8513-421541f701bc",
+    "executed_at": "2026-12-30T06:32:56+0000",
+    "issues": [
+      {
+        "id": "SQ-390e35e4",
+        "key": "AaLFn8r_UfvcyUP9RXNw",
+        "line": 7,
+        "message": "Browser Storage Poisoning via unsanitized user input",
+        "must_fix": true,
+        "path": "web/src/api/client.ts",
+        "rule": "tssecurity:S8475",
+        "severity": "HIGH"
+      },
+      {
+        "id": "SQ-a577f9b9",
+        "key": "AaLFn8rpUfvcyUP9RXNt",
+        "line": 14,
+        "message": "\"password\" detected here, review this potentially hard-coded credential.",
+        "must_fix": false,
+        "path": "api/app/config.py",
+        "rule": "python:S2068",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-4fb6970a",
+        "key": "AaLFn8r6UfvcyUP9RXNu",
+        "line": 22,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "must_fix": false,
+        "path": "api/app/schemas.py",
+        "rule": "python:S8786",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-710054b1",
+        "key": "AaLFn8r_UfvcyUP9RXNv",
+        "line": 1,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "must_fix": false,
+        "path": "web/src/api/client.ts",
+        "rule": "typescript:S8786",
+        "severity": "MEDIUM"
+      },
+      {
+        "id": "SQ-64bf1946",
+        "key": "AaLFn8sCUfvcyUP9RXNx",
+        "line": 17,
+        "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+        "must_fix": false,
+        "path": "web/src/pages/admin/EmployeeDialog.tsx",
+        "rule": "typescript:S8786",
+        "severity": "MEDIUM"
+      }
+    ]
+  },
+  "files": [],
+  "history": [],
+  "requirement_version": 1,
+  "round": 1,
+  "scope": "all",
+  "selected": [
+    "SQ-390e35e4",
+    "SQ-a577f9b9",
+    "SQ-4fb6970a",
+    "SQ-710054b1",
+    "SQ-64bf1946"
+  ],
+  "started_at": "2026-12-30T06:35:35.809108+00:00",
+  "status": "fixing"
+}
