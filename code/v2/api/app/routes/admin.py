@@ -8,6 +8,9 @@ from app.schemas import (
     DepartmentOut,
     EmployeeCreate,
     EmployeeUpdate,
+    JobRoleCreate,
+    JobRoleOut,
+    JobRoleUpdate,
     NameIn,
     ProgramCreate,
     ProgramOut,
@@ -15,7 +18,7 @@ from app.schemas import (
     SkillOut,
     UserOut,
 )
-from app.services import departments, employees, programs, skills
+from app.services import departments, employees, job_roles, programs, skills
 
 router = APIRouter(
     prefix="/admin",
@@ -114,3 +117,26 @@ def update_program(program_id: PathId, data: ProgramUpdate, db: DbSession):
 @router.delete("/programs/{program_id}", status_code=NO_CONTENT)
 def delete_program(program_id: PathId, db: DbSession) -> None:
     programs.delete_program(db, program_id)
+
+
+# Job roles
+
+
+@router.get("/job-roles", response_model=list[JobRoleOut])
+def list_job_roles(db: DbSession):
+    return job_roles.list_job_roles(db)
+
+
+@router.post("/job-roles", response_model=JobRoleOut, status_code=CREATED)
+def create_job_role(data: JobRoleCreate, db: DbSession):
+    return job_roles.create_job_role(db, data)
+
+
+@router.patch("/job-roles/{job_role_id}", response_model=JobRoleOut)
+def update_job_role(job_role_id: PathId, data: JobRoleUpdate, db: DbSession):
+    return job_roles.update_job_role(db, job_role_id, data)
+
+
+@router.delete("/job-roles/{job_role_id}", status_code=NO_CONTENT)
+def delete_job_role(job_role_id: PathId, db: DbSession) -> None:
+    job_roles.delete_job_role(db, job_role_id)

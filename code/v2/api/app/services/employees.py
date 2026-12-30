@@ -1,10 +1,10 @@
-"""Employee accounts (BR-08 to BR-15)."""
+"""Employee accounts (BR-08 to BR-15, BR-38, BR-39)."""
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.errors import AppError, not_found
-from app.models import Department, Role, User
+from app.models import Department, JobRole, Role, User
 from app.schemas import EmployeeCreate, EmployeeUpdate
 from app.security import hash_password
 
@@ -26,6 +26,7 @@ def create_employee(db: Session, data: EmployeeCreate) -> User:
         _check_department(db, data.department_id)
     if data.manager_id is not None:
         _check_manager(db, data.manager_id)
+    job_role = _get_job_role(db, data.job_role_id) if data.job_role_id is not None else None
 
     user = User(
         full_name=data.full_name,
@@ -36,6 +37,8 @@ def create_employee(db: Session, data: EmployeeCreate) -> User:
         manager_id=data.manager_id,
         is_active=True,
     )
+    if job_role is not None:
+        user.set_job_role(job_role)
     db.add(user)
     db.commit()
     return user
@@ -68,11 +71,26 @@ def update_employee(db: Session, actor: User, user_id: int, data: EmployeeUpdate
         _check_department(db, changes["department_id"])
     if changes.get("manager_id") is not None:
         _check_manager(db, changes["manager_id"], employee_id=user.id)
+    # Validated before anything is applied, so a rejected change alters nothing.
+    new_job_role = None
+    if changes.get("job_role_id") is not None:
+        new_job_role = _get_job_role(db, changes["job_role_id"])
 
+    job_role_changed = "job_role_id" in changes
+    changes.pop("job_role_id", None)
     for field, value in changes.items():
         setattr(user, field, value)
+    if job_role_changed:
+        user.set_job_role(new_job_role)
     db.commit()
     return user
+
+
+def _get_job_role(db: Session, job_role_id: int) -> JobRole:
+    job_role = db.get(JobRole, job_role_id)
+    if job_role is None:
+        raise AppError(422, "unknown_job_role", "That job role does not exist.")
+    return job_role
 
 
 def _check_email_free(db: Session, email: str) -> None:

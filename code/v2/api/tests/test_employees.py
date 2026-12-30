@@ -1,4 +1,4 @@
-"""US-10: employee management (BR-08 to BR-15)."""
+"""US-10, US-17: employee management (BR-08 to BR-15, BR-38, BR-39)."""
 
 import pytest
 
@@ -26,12 +26,22 @@ def test_create_employee_who_can_then_sign_in(client, world, auth):
     body = response.json()
     assert body["department_name"] == "Engineering"
     assert body["manager_name"] == "Manager"
+    assert body["job_role_id"] is None
     assert "password" not in body
     login = client.post(
         "/api/auth/login",
         json={"email": "new.person@skilltrack.example", "password": "LongEnough1"},
     )
     assert login.status_code == 200
+
+
+def test_create_employee_with_a_job_role(client, world, job_role, auth):
+    response = client.post(
+        URL, headers=auth(world.admin), json=new_employee(job_role_id=job_role)
+    )
+
+    assert response.status_code == 201
+    assert response.json()["job_role_name"] == "Developer"
 
 
 @pytest.mark.parametrize(
@@ -44,6 +54,7 @@ def test_create_employee_who_can_then_sign_in(client, world, auth):
         ({"full_name": "   "}, 422, "invalid_input"),
         ({"department_id": 999}, 422, "unknown_department"),
         ({"manager_id": 999}, 422, "invalid_manager"),
+        ({"job_role_id": 999}, 422, "unknown_job_role"),
     ],
 )
 def test_create_rejects_invalid_data(client, world, auth, overrides, status, code):
@@ -51,6 +62,50 @@ def test_create_rejects_invalid_data(client, world, auth, overrides, status, cod
 
     assert response.status_code == status
     assert response.json()["code"] == code
+
+
+def test_job_role_can_be_set_changed_and_removed_without_touching_anything_else(
+    client, world, job_role, auth
+):
+    headers = auth(world.admin)
+    url = f"{URL}/{world.employee}"
+    other = client.post(
+        "/api/admin/job-roles", headers=headers, json={"name": "Tester"}
+    ).json()["id"]
+
+    given = client.patch(url, headers=headers, json={"job_role_id": job_role}).json()
+    changed = client.patch(url, headers=headers, json={"job_role_id": other}).json()
+    removed = client.patch(url, headers=headers, json={"job_role_id": None}).json()
+
+    assert given["job_role_name"] == "Developer"
+    assert changed["job_role_name"] == "Tester"
+    assert removed["job_role_id"] is None
+    assert removed["manager_id"] == world.manager
+    assert removed["role"] == "employee"
+
+
+def test_unknown_job_role_is_rejected_and_changes_nothing(client, world, job_role, auth):
+    headers = auth(world.admin)
+    url = f"{URL}/{world.employee}"
+    client.patch(url, headers=headers, json={"job_role_id": job_role})
+
+    response = client.patch(
+        url, headers=headers, json={"full_name": "Renamed", "job_role_id": 999}
+    )
+
+    assert response.json()["code"] == "unknown_job_role"
+    current = client.get(url, headers=headers).json()
+    assert current["full_name"] == "Employee"
+    assert current["job_role_name"] == "Developer"
+
+
+def test_administrator_may_set_their_own_job_role(client, world, job_role, auth):
+    response = client.patch(
+        f"{URL}/{world.admin}", headers=auth(world.admin), json={"job_role_id": job_role}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["job_role_id"] == job_role
 
 
 def test_manager_must_hold_the_manager_role(client, world, auth):

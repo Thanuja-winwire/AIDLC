@@ -1,5 +1,6 @@
 """Request and response shapes. These are the contract with the web app."""
 
+import enum
 import re
 from datetime import datetime
 from typing import Annotated, Any, ClassVar, Self
@@ -10,6 +11,7 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    field_validator,
     model_validator,
 )
 
@@ -89,6 +91,8 @@ class UserOut(OrmModel):
     department_name: str | None
     manager_id: int | None
     manager_name: str | None
+    job_role_id: int | None
+    job_role_name: str | None
 
 
 class TokenResponse(BaseModel):
@@ -107,16 +111,20 @@ class EmployeeCreate(BaseModel):
     role: Role
     department_id: RecordId | None = None
     manager_id: RecordId | None = None
+    job_role_id: RecordId | None = None
 
 
 class EmployeeUpdate(PatchModel):
-    clearable: ClassVar[frozenset[str]] = frozenset({"department_id", "manager_id"})
+    clearable: ClassVar[frozenset[str]] = frozenset(
+        {"department_id", "manager_id", "job_role_id"}
+    )
 
     full_name: Name | None = None
     email: Email | None = None
     role: Role | None = None
     department_id: RecordId | None = None
     manager_id: RecordId | None = None
+    job_role_id: RecordId | None = None
     is_active: bool | None = None
 
 
@@ -212,3 +220,107 @@ class MemberOverview(OrmModel):
     skills: list[UserSkillOut]
     assignments: list[AssignmentOut]
     summary: ProgressSummary
+
+
+# Job roles
+
+
+class RequiredSkillIn(BaseModel):
+    skill_id: RecordId
+    minimum_level: Level
+
+
+class RequiredSkillOut(OrmModel):
+    skill_id: int
+    skill_name: str
+    minimum_level: Level
+
+
+def _check_unique_skills(skills: list[RequiredSkillIn] | None) -> list[RequiredSkillIn] | None:
+    if skills is not None:
+        ids = [item.skill_id for item in skills]
+        if len(ids) != len(set(ids)):
+            raise ValueError("A skill can be listed only once.")
+    return skills
+
+
+class JobRoleCreate(BaseModel):
+    name: Name
+    skills: list[RequiredSkillIn] = Field(default_factory=list)
+
+    _unique_skills = field_validator("skills")(_check_unique_skills)
+
+
+class JobRoleUpdate(PatchModel):
+    name: Name | None = None
+    skills: list[RequiredSkillIn] | None = None
+
+    _unique_skills = field_validator("skills")(_check_unique_skills)
+
+
+class JobRoleOut(OrmModel):
+    id: int
+    name: str
+    skills: list[RequiredSkillOut]
+    has_users: bool
+
+    @field_validator("skills")
+    @classmethod
+    def _sort_skills(cls, skills: list[RequiredSkillOut]) -> list[RequiredSkillOut]:
+        return sorted(skills, key=lambda item: (item.skill_name.casefold(), item.skill_id))
+
+
+# Skill gaps
+
+
+class GapState(str, enum.Enum):
+    COMPARED = "compared"
+    NO_JOB_ROLE = "no_job_role"
+    NO_REQUIRED_SKILLS = "no_required_skills"
+
+
+class SuggestedProgram(BaseModel):
+    id: int
+    title: str
+    assignment_status: Status | None
+
+
+class SkillGapOut(BaseModel):
+    skill_id: int
+    skill_name: str
+    required_level: Level
+    current_level: Level | None
+    met: bool
+    programs: list[SuggestedProgram]
+
+
+class GapReport(BaseModel):
+    employee: UserOut
+    state: GapState
+    skills: list[SkillGapOut]
+
+
+class PersonGapRow(BaseModel):
+    user_id: int
+    full_name: str
+    job_role_name: str | None
+    state: GapState
+    required_count: int
+    gap_count: int
+
+
+class CommonGap(BaseModel):
+    skill_id: int
+    skill_name: str
+    people_short: int
+
+
+class GapSummary(BaseModel):
+    people_compared: int
+    meeting_all: int
+    common_gaps: list[CommonGap]
+
+
+class GapOverview(BaseModel):
+    summary: GapSummary
+    people: list[PersonGapRow]

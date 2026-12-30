@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.errors import AppError, not_found
-from app.models import Skill, UserSkill, program_skills
+from app.models import JobRoleSkill, Skill, UserSkill, program_skills
 from app.schemas import NameIn
 
 
@@ -38,8 +38,13 @@ def delete_skill(db: Session, skill_id: int) -> None:
         .where(program_skills.c.skill_id == skill.id)
         .limit(1)
     )
-    if on_profile is not None or on_program is not None:
-        raise AppError(409, "in_use", "This skill is used by a profile or a program.")
+    on_job_role = db.scalar(
+        select(JobRoleSkill.job_role_id).where(JobRoleSkill.skill_id == skill.id).limit(1)
+    )
+    if on_profile is not None or on_program is not None or on_job_role is not None:
+        raise AppError(
+            409, "in_use", "This skill is used by a profile, a program or a job role."
+        )
     db.delete(skill)
     db.commit()
 

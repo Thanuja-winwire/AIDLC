@@ -55,6 +55,28 @@ def test_skill_used_by_a_program_cannot_be_deleted(client, world, admin):
     assert response.json()["code"] == "in_use"
 
 
+def test_skill_required_by_a_job_role_cannot_be_deleted(client, admin):
+    skill = client.post("/api/admin/skills", headers=admin, json={"name": "SQL"}).json()["id"]
+    client.post(
+        "/api/admin/job-roles",
+        headers=admin,
+        json={"name": "DBA", "skills": [{"skill_id": skill, "minimum_level": "advanced"}]},
+    )
+
+    blocked = client.delete(f"/api/admin/skills/{skill}", headers=admin)
+
+    assert blocked.status_code == 409
+    assert blocked.json()["code"] == "in_use"
+    role = client.get("/api/admin/job-roles", headers=admin).json()[0]
+    assert [item["skill_name"] for item in role["skills"]] == ["SQL"]
+
+
+def test_unused_skill_can_be_deleted(client, admin):
+    skill = client.post("/api/admin/skills", headers=admin, json={"name": "SQL"}).json()["id"]
+
+    assert client.delete(f"/api/admin/skills/{skill}", headers=admin).status_code == 204
+
+
 def test_create_program_stores_repeated_skills_once(client, world, admin):
     response = client.post(
         "/api/admin/programs",

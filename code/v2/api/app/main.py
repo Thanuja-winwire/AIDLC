@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import Settings, get_settings
 from app.database import init_db
 from app.errors import register_error_handlers
-from app.routes import admin, auth, catalog, me, team
+from app.routes import admin, auth, catalog, me, skill_gaps, team
 
 API_PREFIX = "/api"
 
@@ -34,7 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     register_error_handlers(app)
 
-    for module in (auth, catalog, me, team, admin):
+    for module in (auth, catalog, me, team, skill_gaps, admin):
         app.include_router(module.router, prefix=API_PREFIX)
 
     @app.get(f"{API_PREFIX}/health", tags=["health"])

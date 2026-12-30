@@ -12,7 +12,16 @@ from sqlalchemy.pool import StaticPool
 from app.config import Settings, get_settings
 from app.database import get_db, init_db, make_engine
 from app.main import create_app
-from app.models import Department, Role, Skill, TrainingProgram, User
+from app.models import (
+    Department,
+    JobRole,
+    JobRoleSkill,
+    Level,
+    Role,
+    Skill,
+    TrainingProgram,
+    User,
+)
 from app.security import create_access_token, hash_password
 
 PASSWORD = "Password123!"
@@ -113,6 +122,17 @@ def world(engine: Engine, password_hash: str) -> World:
             skill=skill.id,
             program=program.id,
         )
+
+
+@pytest.fixture
+def job_role(engine: Engine, world: World) -> int:
+    """A "Developer" job role that requires Python at Intermediate."""
+    with Session(engine) as session:
+        role = JobRole(name="Developer")
+        role.skills = [JobRoleSkill(skill_id=world.skill, minimum_level=Level.INTERMEDIATE)]
+        session.add(role)
+        session.commit()
+        return role.id
 
 
 @pytest.fixture
