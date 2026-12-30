@@ -17,7 +17,7 @@ This plan is the single source of truth for generating the web app. It is genera
 
 ## Version 2 steps
 
-- [ ] **Step 1: Job roles.** API types and functions for job roles, the Job roles page and dialog, the job role in the employee form and list, the menu link and route, and tests.
+- [x] **Step 1: Job roles.** API types and functions for job roles, the Job roles page and dialog, the job role in the employee form and list, the menu link and route, and tests.
 - [ ] **Step 2: My skill gaps.** API types and functions for gaps, the "Skill gaps" menu item and view tabs, the My gaps page, the shared person report, and tests.
 - [ ] **Step 3: Team and organisation gaps, and documentation.** The overview and person pages for managers and administrators, assigning a suggested program, routes, tests, and the unit summary (`artifacts/build/skilltrack-web/docs/summary-2.md`).
 
@@ -47,8 +47,8 @@ New in version 2:
 - [ ] US-13: View my skill gaps (FR-13)
 - [ ] US-14: Review my team's skill gaps (FR-14)
 - [ ] US-15: Assign a suggested program (FR-15)
-- [ ] US-16: Manage job roles and requirements (FR-16)
-- [ ] US-17: Assign job roles to employees (FR-17)
+- [x] US-16: Manage job roles and requirements (FR-16)
+- [x] US-17: Assign job roles to employees (FR-17)
 - [ ] US-18: Review skill gaps across the organisation (FR-18)
 
 ## File to User Story Map
