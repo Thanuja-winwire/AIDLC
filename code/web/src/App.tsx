@@ -3,6 +3,10 @@ import { AuthProvider, useAuth } from './auth/AuthContext';
 import { homeFor, RequireRole } from './auth/RequireRole';
 import { AppLayout } from './layout/AppLayout';
 import { LoginPage } from './pages/LoginPage';
+import { DepartmentsPage } from './pages/admin/DepartmentsPage';
+import { EmployeesPage } from './pages/admin/EmployeesPage';
+import { ProgramsPage } from './pages/admin/ProgramsPage';
+import { AdminSkillsPage } from './pages/admin/SkillsPage';
 import { CatalogPage } from './pages/my/CatalogPage';
 import { ProgressPage } from './pages/my/ProgressPage';
 import { SkillsPage } from './pages/my/SkillsPage';
@@ -32,6 +36,12 @@ export function App() {
               <Route element={<RequireRole roles={['manager']} />}>
                 <Route path="team" element={<TeamPage />} />
                 <Route path="team/:id" element={<TeamMemberPage />} />
+              </Route>
+              <Route element={<RequireRole roles={['admin']} />}>
+                <Route path="admin/employees" element={<EmployeesPage />} />
+                <Route path="admin/departments" element={<DepartmentsPage />} />
+                <Route path="admin/skills" element={<AdminSkillsPage />} />
+                <Route path="admin/programs" element={<ProgramsPage />} />
               </Route>
               <Route
                 path="*"
