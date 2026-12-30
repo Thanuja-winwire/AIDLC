@@ -6,13 +6,13 @@ Business logic, data entities and rules for the API, covering its part of US-01 
 
 ## Steps
 
-- [ ] Define domain entities, relationships and constraints
-- [ ] Define business logic for sign-in and access checks
-- [ ] Define business logic for employees, departments, skills and programs
-- [ ] Define business logic for skill profiles, assignments, progress and team views
-- [ ] Define validation rules, deletion and deactivation guards, and error cases
-- [ ] Define demo seed data
-- [ ] Check every API story is covered
+- [x] Define domain entities, relationships and constraints
+- [x] Define business logic for sign-in and access checks
+- [x] Define business logic for employees, departments, skills and programs
+- [x] Define business logic for skill profiles, assignments, progress and team views
+- [x] Define validation rules, deletion and deactivation guards, and error cases
+- [x] Define demo seed data
+- [x] Check every API story is covered
 
 ## Assumption
 
