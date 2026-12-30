@@ -28,10 +28,17 @@ class Role(str, enum.Enum):
 
 
 class Level(str, enum.Enum):
+    """Skill levels, declared from lowest to highest."""
+
     BEGINNER = "beginner"
     INTERMEDIATE = "intermediate"
     ADVANCED = "advanced"
     EXPERT = "expert"
+
+    @property
+    def rank(self) -> int:
+        """Position in the level order. Compare ranks, never the text values."""
+        return list(Level).index(self)
 
 
 class Status(str, enum.Enum):
@@ -98,6 +105,50 @@ class Skill(Base):
         return value
 
 
+class JobRole(Base):
+    """A job position with required skills. It grants no permissions (see Role)."""
+
+    __tablename__ = "job_roles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    name_key: Mapped[str] = mapped_column(String(300), unique=True)
+
+    skills: Mapped[list["JobRoleSkill"]] = relationship(cascade="all, delete-orphan")
+
+    @validates("name")
+    def _set_name_key(self, _key: str, value: str) -> str:
+        self.name_key = value.casefold()
+        return value
+
+
+class JobRoleSkill(Base):
+    __tablename__ = "job_role_skills"
+
+    job_role_id: Mapped[int] = mapped_column(
+        ForeignKey("job_roles.id", ondelete="CASCADE"), primary_key=True
+    )
+    skill_id: Mapped[int] = mapped_column(ForeignKey("skills.id"), primary_key=True)
+    minimum_level: Mapped[Level] = mapped_column(_enum_column(Level))
+
+    skill: Mapped[Skill] = relationship()
+
+    @property
+    def skill_name(self) -> str:
+        return self.skill.name
+
+
+class UserJobRole(Base):
+    """The one job role of a user. A separate table, so `users` stays as in version 1."""
+
+    __tablename__ = "user_job_roles"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    job_role_id: Mapped[int] = mapped_column(ForeignKey("job_roles.id"), index=True)
+
+    job_role: Mapped[JobRole] = relationship()
+
+
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (
@@ -118,10 +169,21 @@ class User(Base):
     skills: Mapped[list["UserSkill"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
+    job_role_link: Mapped[UserJobRole | None] = relationship(cascade="all, delete-orphan")
 
     @validates("email")
     def _normalise_email(self, _key: str, value: str) -> str:
         return value.strip().lower()
+
+    def set_job_role(self, job_role: JobRole | None) -> None:
+        """Give, change or (with None) remove the job role."""
+        if job_role is None:
+            self.job_role_link = None
+        elif self.job_role_link is None:
+            self.job_role_link = UserJobRole(job_role=job_role)
+        else:
+            # Update the existing row; a second row would break the primary key.
+            self.job_role_link.job_role = job_role
 
     @property
     def department_name(self) -> str | None:
@@ -130,6 +192,14 @@ class User(Base):
     @property
     def manager_name(self) -> str | None:
         return self.manager.full_name if self.manager else None
+
+    @property
+    def job_role_id(self) -> int | None:
+        return self.job_role_link.job_role.id if self.job_role_link else None
+
+    @property
+    def job_role_name(self) -> str | None:
+        return self.job_role_link.job_role.name if self.job_role_link else None
 
 
 class UserSkill(Base):
@@ -203,4 +273,11 @@ TrainingProgram.has_assignments = column_property(
     exists()
     .where(Assignment.program_id == TrainingProgram.id)
     .correlate_except(Assignment)
+)
+
+# Counts every holder, active or not: any of them blocks deleting the job role.
+JobRole.has_users = column_property(
+    exists()
+    .where(UserJobRole.job_role_id == JobRole.id)
+    .correlate_except(UserJobRole)
 )

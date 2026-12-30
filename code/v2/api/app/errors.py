@@ -30,6 +30,7 @@ _UNIQUE_CONFLICTS = (
     ("users.email", "duplicate_email", "That email address is already in use."),
     ("departments.name_key", "duplicate_name", "That name is already in use."),
     ("skills.name_key", "duplicate_name", "That name is already in use."),
+    ("job_roles.name_key", "duplicate_name", "That name is already in use."),
     ("training_programs.title_key", "duplicate_name", "That title is already in use."),
     ("user_skills.user_id", "duplicate_skill", "That skill is already on the profile."),
     ("assignments.user_id", "already_assigned", "That program is already assigned."),
