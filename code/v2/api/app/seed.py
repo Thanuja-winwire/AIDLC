@@ -1,7 +1,11 @@
-"""Repeatable demo data. Run from code/api with: python -m app.seed
+"""Repeatable demo data. Run from code/v2/api with: python -m app.seed
 
 Safe to run many times: anything that already exists (matched by email, name or
-title) is left exactly as it is.
+title) is left as it is. The one exception: an existing demo account without a
+job role is given its sample one.
+
+The demo employee's sample skill and assignment are added only when the seed
+creates that account, so removing them later is not undone.
 """
 
 from sqlalchemy import select
@@ -12,6 +16,8 @@ from app.database import get_engine, init_db
 from app.models import (
     Assignment,
     Department,
+    JobRole,
+    JobRoleSkill,
     Level,
     Role,
     Skill,
@@ -30,6 +36,18 @@ PROGRAMS = [
     ("Leading Teams", "Coaching and leadership basics.", ["Leadership", "Project Management"]),
     ("Data Analysis Basics", "Spreadsheets and simple analysis.", ["Data Analysis"]),
 ]
+JOB_ROLES = {
+    "Software Developer": [
+        ("Python", Level.INTERMEDIATE),
+        ("Communication", Level.INTERMEDIATE),
+        ("Data Analysis", Level.BEGINNER),
+    ],
+    "Engineering Manager": [
+        ("Leadership", Level.ADVANCED),
+        ("Communication", Level.ADVANCED),
+        ("Project Management", Level.INTERMEDIATE),
+    ],
+}
 
 ADMIN_EMAIL = "admin@skilltrack.example"
 MANAGER_EMAIL = "manager@skilltrack.example"
@@ -64,48 +82,60 @@ def seed(db: Session, settings: Settings) -> None:
         programs[title] = program
     db.flush()
 
+    job_roles: dict[str, JobRole] = {}
+    for name, required in JOB_ROLES.items():
+        job_role = _by_key(db, JobRole, "name_key", name)
+        if job_role is None:
+            job_role = JobRole(name=name)
+            job_role.skills = [
+                JobRoleSkill(skill_id=skills[skill_name].id, minimum_level=level)
+                for skill_name, level in required
+            ]
+            db.add(job_role)
+        job_roles[name] = job_role
+    db.flush()
+
     password_hash = hash_password(settings.demo_password)
 
     def get_or_create_user(
         email: str, name: str, role: Role, department: Department, manager: User | None = None
-    ) -> User:
+    ) -> tuple[User, bool]:
+        """Return the account and whether this run created it."""
         user = db.scalar(select(User).where(User.email == email))
-        if user is None:
-            user = User(
-                full_name=name,
-                email=email,
-                password_hash=password_hash,
-                role=role,
-                department_id=department.id,
-                manager_id=manager.id if manager else None,
-            )
-            db.add(user)
-            db.flush()
-        return user
+        if user is not None:
+            return user, False
+        user = User(
+            full_name=name,
+            email=email,
+            password_hash=password_hash,
+            role=role,
+            department_id=department.id,
+            manager_id=manager.id if manager else None,
+        )
+        db.add(user)
+        db.flush()
+        return user, True
 
     get_or_create_user(
         ADMIN_EMAIL, "Alex Admin", Role.ADMIN, departments["People Operations"]
     )
-    manager = get_or_create_user(
+    manager, _ = get_or_create_user(
         MANAGER_EMAIL, "Morgan Manager", Role.MANAGER, departments["Engineering"]
     )
-    employee = get_or_create_user(
+    employee, employee_created = get_or_create_user(
         EMPLOYEE_EMAIL, "Erin Employee", Role.EMPLOYEE, departments["Engineering"], manager
     )
 
-    if db.get(UserSkill, (employee.id, skills["Python"].id)) is None:
-        db.add(UserSkill(user_id=employee.id, skill_id=skills["Python"].id, level=Level.INTERMEDIATE))
+    for user, job_role_name in ((manager, "Engineering Manager"), (employee, "Software Developer")):
+        if user.job_role_link is None:
+            user.set_job_role(job_roles[job_role_name])
 
-    python_program = programs["Python Fundamentals"]
-    if db.scalar(
-        select(Assignment).where(
-            Assignment.user_id == employee.id, Assignment.program_id == python_program.id
-        )
-    ) is None:
+    if employee_created:
+        db.add(UserSkill(user_id=employee.id, skill_id=skills["Python"].id, level=Level.INTERMEDIATE))
         db.add(
             Assignment(
                 user_id=employee.id,
-                program_id=python_program.id,
+                program_id=programs["Python Fundamentals"].id,
                 assigned_by_id=manager.id,
                 status=Status.IN_PROGRESS,
             )
