@@ -5,6 +5,9 @@ import type {
   Department,
   EmployeeCreate,
   EmployeeUpdate,
+  JobRole,
+  JobRoleCreate,
+  JobRoleUpdate,
   Level,
   MemberOverview,
   Program,
@@ -71,4 +74,10 @@ export const adminApi = {
   updateProgram: (id: number, data: ProgramUpdate) =>
     request<Program>('PATCH', `/admin/programs/${id}`, data),
   deleteProgram: (id: number) => request<void>('DELETE', `/admin/programs/${id}`),
+
+  jobRoles: () => request<JobRole[]>('GET', '/admin/job-roles'),
+  createJobRole: (data: JobRoleCreate) => request<JobRole>('POST', '/admin/job-roles', data),
+  updateJobRole: (id: number, data: JobRoleUpdate) =>
+    request<JobRole>('PATCH', `/admin/job-roles/${id}`, data),
+  deleteJobRole: (id: number) => request<void>('DELETE', `/admin/job-roles/${id}`),
 };

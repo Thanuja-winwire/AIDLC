@@ -17,6 +17,8 @@ function user(role: Role): User {
     department_name: null,
     manager_id: null,
     manager_name: null,
+    job_role_id: null,
+    job_role_name: null,
   };
 }
 
@@ -62,8 +64,10 @@ describe('sign-in and role access', () => {
 
   it.each([
     ['admin', 'Employees', 'Team'],
+    ['admin', 'Job roles', 'Team'],
     ['manager', 'Team', 'Departments'],
-  ] as const)('shows the %s only the navigation for that role', async (role, visible, hidden) => {
+    ['manager', 'Team', 'Job roles'],
+  ] as const)('shows the %s the %s link and hides %s', async (role, visible, hidden) => {
     stubApi(() => json({ access_token: 'abc', token_type: 'bearer', user: user(role) }));
     renderApp('/login');
 

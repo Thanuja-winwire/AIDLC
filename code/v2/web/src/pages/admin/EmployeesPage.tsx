@@ -37,7 +37,7 @@ export function EmployeesPage() {
     <>
       <PageHeader
         title="Employees"
-        description="Add people, change roles, departments and managers, and deactivate accounts."
+        description="Add people, change roles, job roles, departments and managers, and deactivate accounts."
         action={<Button onClick={() => setEditing({ mode: 'add' })}>Add employee</Button>}
       />
       {loading && <Loading />}
@@ -54,6 +54,7 @@ export function EmployeesPage() {
                 <tr>
                   <th scope="col" className="px-6 py-3 font-semibold">Name</th>
                   <th scope="col" className="px-6 py-3 font-semibold">Role</th>
+                  <th scope="col" className="px-6 py-3 font-semibold">Job role</th>
                   <th scope="col" className="px-6 py-3 font-semibold">Department</th>
                   <th scope="col" className="px-6 py-3 font-semibold">Manager</th>
                   <th scope="col" className="px-6 py-3 font-semibold">Status</th>
@@ -68,6 +69,7 @@ export function EmployeesPage() {
                       <p className="text-xs text-slate-500">{user.email}</p>
                     </td>
                     <td className="px-6 py-4 text-slate-600">{ROLE_LABELS[user.role]}</td>
+                    <td className="px-6 py-4 text-slate-600">{user.job_role_name ?? '—'}</td>
                     <td className="px-6 py-4 text-slate-600">{user.department_name ?? '—'}</td>
                     <td className="px-6 py-4 text-slate-600">{user.manager_name ?? '—'}</td>
                     <td className="px-6 py-4">

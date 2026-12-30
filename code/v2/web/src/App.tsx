@@ -5,6 +5,7 @@ import { AppLayout } from './layout/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { DepartmentsPage } from './pages/admin/DepartmentsPage';
 import { EmployeesPage } from './pages/admin/EmployeesPage';
+import { JobRolesPage } from './pages/admin/JobRolesPage';
 import { ProgramsPage } from './pages/admin/ProgramsPage';
 import { AdminSkillsPage } from './pages/admin/SkillsPage';
 import { CatalogPage } from './pages/my/CatalogPage';
@@ -42,6 +43,7 @@ export function App() {
                 <Route path="admin/departments" element={<DepartmentsPage />} />
                 <Route path="admin/skills" element={<AdminSkillsPage />} />
                 <Route path="admin/programs" element={<ProgramsPage />} />
+                <Route path="admin/job-roles" element={<JobRolesPage />} />
               </Route>
               <Route
                 path="*"

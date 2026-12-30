@@ -18,8 +18,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/;
 
 export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogProps) {
   const loadLists = useCallback(async () => {
-    const [departments, employees] = await Promise.all([adminApi.departments(), adminApi.employees()]);
-    return { departments, employees };
+    const [departments, employees, jobRoles] = await Promise.all([
+      adminApi.departments(),
+      adminApi.employees(),
+      adminApi.jobRoles(),
+    ]);
+    return { departments, employees, jobRoles };
   }, []);
   const { data, error: loadError, loading } = useLoad(loadLists);
 
@@ -27,6 +31,7 @@ export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogPro
   const [email, setEmail] = useState(employee?.email ?? '');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<Role>(employee?.role ?? 'employee');
+  const [jobRoleId, setJobRoleId] = useState(employee?.job_role_id?.toString() ?? '');
   const [departmentId, setDepartmentId] = useState(employee?.department_id?.toString() ?? '');
   const [managerId, setManagerId] = useState(employee?.manager_id?.toString() ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -44,6 +49,7 @@ export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogPro
 
     const department = departmentId ? Number(departmentId) : null;
     const manager = managerId ? Number(managerId) : null;
+    const jobRole = jobRoleId ? Number(jobRoleId) : null;
     setBusy(true);
     setError(null);
     try {
@@ -55,6 +61,7 @@ export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogPro
           role,
           department_id: department,
           manager_id: manager,
+          job_role_id: jobRole,
         });
         onSaved(`${fullName.trim()} added`);
       } else {
@@ -64,6 +71,7 @@ export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogPro
         if (role !== employee.role) changes.role = role;
         if (department !== employee.department_id) changes.department_id = department;
         if (manager !== employee.manager_id) changes.manager_id = manager;
+        if (jobRole !== employee.job_role_id) changes.job_role_id = jobRole;
         if (Object.keys(changes).length > 0) await adminApi.updateEmployee(employee.id, changes);
         onSaved(`${fullName.trim()} updated`);
       }
@@ -98,6 +106,14 @@ export function EmployeeDialog({ employee, onClose, onSaved }: EmployeeDialogPro
             {(Object.keys(ROLE_LABELS) as Role[]).map((r) => (
               <option key={r} value={r}>
                 {ROLE_LABELS[r]}
+              </option>
+            ))}
+          </SelectField>
+          <SelectField label="Job role" value={jobRoleId} onChange={(e) => setJobRoleId(e.target.value)}>
+            <option value="">No job role</option>
+            {data.jobRoles.map((j) => (
+              <option key={j.id} value={j.id}>
+                {j.name}
               </option>
             ))}
           </SelectField>

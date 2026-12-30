@@ -29,6 +29,7 @@ const SECTIONS: NavSection[] = [
       { to: '/admin/departments', label: 'Departments' },
       { to: '/admin/skills', label: 'Skills catalog' },
       { to: '/admin/programs', label: 'Programs' },
+      { to: '/admin/job-roles', label: 'Job roles' },
     ],
   },
 ];

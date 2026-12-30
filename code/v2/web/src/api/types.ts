@@ -33,6 +33,8 @@ export interface User {
   department_name: string | null;
   manager_id: number | null;
   manager_name: string | null;
+  job_role_id: number | null;
+  job_role_name: string | null;
 }
 
 export interface TokenResponse {
@@ -48,15 +50,17 @@ export interface EmployeeCreate {
   role: Role;
   department_id?: number | null;
   manager_id?: number | null;
+  job_role_id?: number | null;
 }
 
-/** Send only changed fields. Null is accepted for department_id and manager_id alone. */
+/** Send only changed fields. Null is accepted for department_id, manager_id and job_role_id alone. */
 export interface EmployeeUpdate {
   full_name?: string;
   email?: string;
   role?: Role;
   department_id?: number | null;
   manager_id?: number | null;
+  job_role_id?: number | null;
   is_active?: boolean;
 }
 
@@ -120,3 +124,24 @@ export interface MemberOverview {
   assignments: Assignment[];
   summary: ProgressSummary;
 }
+
+export interface RequiredSkill {
+  skill_id: number;
+  skill_name: string;
+  minimum_level: Level;
+}
+
+export interface JobRole {
+  id: number;
+  name: string;
+  skills: RequiredSkill[];
+  has_users: boolean;
+}
+
+export interface JobRoleCreate {
+  name: string;
+  skills: { skill_id: number; minimum_level: Level }[];
+}
+
+/** A skills list, when sent, replaces all of the role's required skills. */
+export type JobRoleUpdate = Partial<JobRoleCreate>;
