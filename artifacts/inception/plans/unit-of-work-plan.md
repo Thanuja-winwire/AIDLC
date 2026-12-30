@@ -13,12 +13,12 @@ All 12 user stories need both units: the API enforces the rules and the web app 
 
 ## Generation steps
 
-- [ ] Generate the unit definitions and responsibilities (`unit-of-work.md`)
-- [ ] Document the code organization in `unit-of-work.md`
-- [ ] Generate the dependency matrix (`unit-of-work-dependency.md`)
-- [ ] Map all 12 stories to units (`unit-of-work-story-map.md`)
-- [ ] Validate unit boundaries and dependencies
-- [ ] Confirm every story is assigned
+- [x] Generate the unit definitions and responsibilities (`unit-of-work.md`)
+- [x] Document the code organization in `unit-of-work.md`
+- [x] Generate the dependency matrix (`unit-of-work-dependency.md`)
+- [x] Map all 12 stories to units (`unit-of-work-story-map.md`)
+- [x] Validate unit boundaries and dependencies
+- [x] Confirm every story is assigned
 
 ## Decisions already settled
 
