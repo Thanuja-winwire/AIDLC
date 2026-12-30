@@ -27,7 +27,7 @@ This plan is the single source of truth for generating the API. It is built befo
 
 - [x] **Step 1: Job role data.** The three new models, the job role on a user, the duplicate-name error for job roles, and tests, including an upgrade of a version 1 database that keeps its data.
 - [x] **Step 2: Business logic and API.** Job role management, job role on employees, the skill in-use guard, gap calculation and summaries, the nine new endpoints, and their tests.
-- [ ] **Step 3: Demo data and documentation.** Sample job roles in the seed, its tests, upgrade instructions in the setup README, and the unit summary (`artifacts/build/skilltrack-api/docs/summary-2.md`).
+- [x] **Step 3: Demo data and documentation.** Sample job roles in the seed, its tests, upgrade instructions in the setup README, and the unit summary (`artifacts/build/skilltrack-api/docs/summary-2.md`).
 
 Installing, running and testing the code happen in Build and Test and in Verify.
 
