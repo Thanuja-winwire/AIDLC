@@ -8,13 +8,13 @@ In this plan, "role" is the access role (Employee, Manager, Administrator). "Job
 
 ## Plan
 
-- [ ] Confirm the new design decisions below
-- [ ] Update the component definitions with job roles, skill gap analysis and the new screens
-- [ ] Update the method signatures, API endpoints and shared types
-- [ ] Update the service definitions and orchestration
-- [ ] Update the dependency matrix, communication patterns and data flow
-- [ ] Update the consolidated application architecture, including how a version 1 database is upgraded
-- [ ] Validate design completeness and consistency against all 18 stories
+- [x] Confirm the new design decisions below
+- [x] Update the component definitions with job roles, skill gap analysis and the new screens
+- [x] Update the method signatures, API endpoints and shared types
+- [x] Update the service definitions and orchestration
+- [x] Update the dependency matrix, communication patterns and data flow
+- [x] Update the consolidated application architecture, including how a version 1 database is upgraded
+- [x] Validate design completeness and consistency against all 18 stories
 
 ## Decisions carried from earlier versions
 
