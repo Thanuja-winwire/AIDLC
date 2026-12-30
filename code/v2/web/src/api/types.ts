@@ -1,0 +1,122 @@
+// Mirrors code/api/app/schemas.py.
+
+export type Role = 'employee' | 'manager' | 'admin';
+export type Level = 'beginner' | 'intermediate' | 'advanced' | 'expert';
+export type Status = 'not_started' | 'in_progress' | 'completed';
+
+export const ROLE_LABELS: Record<Role, string> = {
+  employee: 'Employee',
+  manager: 'Manager',
+  admin: 'Administrator',
+};
+
+export const LEVEL_LABELS: Record<Level, string> = {
+  beginner: 'Beginner',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
+  expert: 'Expert',
+};
+
+export const STATUS_LABELS: Record<Status, string> = {
+  not_started: 'Not started',
+  in_progress: 'In progress',
+  completed: 'Completed',
+};
+
+export interface User {
+  id: number;
+  full_name: string;
+  email: string;
+  role: Role;
+  is_active: boolean;
+  department_id: number | null;
+  department_name: string | null;
+  manager_id: number | null;
+  manager_name: string | null;
+}
+
+export interface TokenResponse {
+  access_token: string;
+  token_type: string;
+  user: User;
+}
+
+export interface EmployeeCreate {
+  full_name: string;
+  email: string;
+  password: string;
+  role: Role;
+  department_id?: number | null;
+  manager_id?: number | null;
+}
+
+/** Send only changed fields. Null is accepted for department_id and manager_id alone. */
+export interface EmployeeUpdate {
+  full_name?: string;
+  email?: string;
+  role?: Role;
+  department_id?: number | null;
+  manager_id?: number | null;
+  is_active?: boolean;
+}
+
+export interface Department {
+  id: number;
+  name: string;
+}
+
+export interface Skill {
+  id: number;
+  name: string;
+}
+
+export interface UserSkill {
+  skill_id: number;
+  skill_name: string;
+  level: Level;
+}
+
+export interface Program {
+  id: number;
+  title: string;
+  description: string;
+  is_active: boolean;
+  skills: Skill[];
+  has_assignments: boolean;
+}
+
+export interface ProgramCreate {
+  title: string;
+  description: string;
+  skill_ids: number[];
+}
+
+export interface ProgramUpdate {
+  title?: string;
+  description?: string;
+  skill_ids?: number[];
+  is_active?: boolean;
+}
+
+export interface Assignment {
+  id: number;
+  program: Program;
+  status: Status;
+  assigned_by_name: string;
+  assigned_at: string;
+  updated_at: string;
+}
+
+export interface ProgressSummary {
+  total: number;
+  not_started: number;
+  in_progress: number;
+  completed: number;
+}
+
+export interface MemberOverview {
+  employee: User;
+  skills: UserSkill[];
+  assignments: Assignment[];
+  summary: ProgressSummary;
+}

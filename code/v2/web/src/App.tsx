@@ -1,0 +1,56 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './auth/AuthContext';
+import { homeFor, RequireRole } from './auth/RequireRole';
+import { AppLayout } from './layout/AppLayout';
+import { LoginPage } from './pages/LoginPage';
+import { DepartmentsPage } from './pages/admin/DepartmentsPage';
+import { EmployeesPage } from './pages/admin/EmployeesPage';
+import { ProgramsPage } from './pages/admin/ProgramsPage';
+import { AdminSkillsPage } from './pages/admin/SkillsPage';
+import { CatalogPage } from './pages/my/CatalogPage';
+import { ProgressPage } from './pages/my/ProgressPage';
+import { SkillsPage } from './pages/my/SkillsPage';
+import { TrainingPage } from './pages/my/TrainingPage';
+import { TeamMemberPage } from './pages/team/TeamMemberPage';
+import { TeamPage } from './pages/team/TeamPage';
+import { EmptyState, ToastProvider } from './ui/States';
+
+function Home() {
+  const { user } = useAuth();
+  return <Navigate to={user ? homeFor(user.role) : '/login'} replace />;
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<RequireRole />}>
+            <Route element={<AppLayout />}>
+              <Route index element={<Home />} />
+              <Route path="progress" element={<ProgressPage />} />
+              <Route path="skills" element={<SkillsPage />} />
+              <Route path="catalog" element={<CatalogPage />} />
+              <Route path="training" element={<TrainingPage />} />
+              <Route element={<RequireRole roles={['manager']} />}>
+                <Route path="team" element={<TeamPage />} />
+                <Route path="team/:id" element={<TeamMemberPage />} />
+              </Route>
+              <Route element={<RequireRole roles={['admin']} />}>
+                <Route path="admin/employees" element={<EmployeesPage />} />
+                <Route path="admin/departments" element={<DepartmentsPage />} />
+                <Route path="admin/skills" element={<AdminSkillsPage />} />
+                <Route path="admin/programs" element={<ProgramsPage />} />
+              </Route>
+              <Route
+                path="*"
+                element={<EmptyState title="Page not found" message="Choose a page from the menu to continue." />}
+              />
+            </Route>
+          </Route>
+        </Routes>
+      </ToastProvider>
+    </AuthProvider>
+  );
+}
