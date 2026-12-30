@@ -27,7 +27,7 @@ No separate Functional Design documents exist for the web app. This section reco
 
 - [x] **Step 1: Foundation and sign-in.** Project setup, API client, session, route guards, layout, shared UI components, sign-in page, and tests.
 - [x] **Step 2: Employee and manager screens.** Skills, catalog, training, progress, team list, member review, assignment dialog, and tests.
-- [ ] **Step 3: Administrator screens and documentation.** Employees, departments, skills, programs, tests, web setup instructions, and the unit summary (`artifacts/build/skilltrack-web/docs/summary.md`).
+- [x] **Step 3: Administrator screens and documentation.** Employees, departments, skills, programs, tests, web setup instructions, and the unit summary (`artifacts/build/skilltrack-web/docs/summary.md`).
 
 Steps 2 and 3 add their routes to `App.tsx`, and step 3 adds the web section to the README.
 
@@ -43,10 +43,10 @@ Screens cannot be rendered during Code Generation, so their appearance will not 
 - [x] US-06: View my team (FR-6)
 - [x] US-07: Assign training to a team member (FR-7)
 - [x] US-08: Review a team member's skills and progress (FR-8)
-- [ ] US-09: Manage departments (FR-10)
-- [ ] US-10: Manage employees (FR-9)
-- [ ] US-11: Manage the skills catalog (FR-11)
-- [ ] US-12: Manage training programs (FR-12)
+- [x] US-09: Manage departments (FR-10)
+- [x] US-10: Manage employees (FR-9)
+- [x] US-11: Manage the skills catalog (FR-11)
+- [x] US-12: Manage training programs (FR-12)
 
 ## File to User Story Map
 
