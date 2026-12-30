@@ -25,7 +25,7 @@ No separate Functional Design documents exist for the web app. This section reco
 
 ## Steps
 
-- [ ] **Step 1: Foundation and sign-in.** Project setup, API client, session, route guards, layout, shared UI components, sign-in page, and tests.
+- [x] **Step 1: Foundation and sign-in.** Project setup, API client, session, route guards, layout, shared UI components, sign-in page, and tests.
 - [ ] **Step 2: Employee and manager screens.** Skills, catalog, training, progress, team list, member review, assignment dialog, and tests.
 - [ ] **Step 3: Administrator screens and documentation.** Employees, departments, skills, programs, tests, web setup instructions, and the unit summary (`artifacts/build/skilltrack-web/docs/summary.md`).
 
@@ -35,7 +35,7 @@ Screens cannot be rendered during Code Generation, so their appearance will not 
 
 ## Story checklist
 
-- [ ] US-01: Sign in to SkillTrack (FR-1)
+- [x] US-01: Sign in to SkillTrack (FR-1)
 - [ ] US-02: Maintain my skills profile (FR-2)
 - [ ] US-03: Browse the training catalog (FR-3)
 - [ ] US-04: Update progress on assigned training (FR-4)
