@@ -6,22 +6,22 @@ Convert approved SkillTrack requirements into personas and user stories for a **
 
 ## Execution Checklist
 
-### Planning (current)
+### Planning
 
 - [x] Confirm execution plan includes User Stories (EXECUTE)
 - [x] Complete user-stories-assessment.md
 - [x] Embed planning questions below
-- [ ] Collect and analyze answers
-- [ ] Resolve ambiguities (if any)
-- [ ] Obtain approval of this plan
+- [x] Collect and analyze answers
+- [x] Resolve ambiguities (none found)
+- [x] Obtain approval of this plan
 
-### Generation (after plan approval)
+### Generation
 
-- [ ] Draft personas.md (Employee, Manager, Administrator)
-- [ ] Draft stories.md with INVEST stories and acceptance criteria
-- [ ] Map each story to primary persona and requirement area
-- [ ] Validate story count covers MVP without out-of-scope items
-- [ ] Mark all generation steps complete in this plan
+- [x] Draft personas.md (Employee, Manager, Administrator)
+- [x] Draft stories.md with INVEST stories and acceptance criteria
+- [x] Map each story to primary persona and requirement area
+- [x] Validate story count covers MVP without out-of-scope items
+- [x] Mark all generation steps complete in this plan
 
 ## Proposed Story Organization
 
@@ -43,7 +43,7 @@ C) Detailed — 20+ stories with finer splits (e.g. separate list vs edit for ea
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: A) Compact — about 8–12 stories total, one story per major capability per role
+[Answer]: B) Moderate — about 13–18 stories, splitting read vs update flows where helpful
 
 ## Question 2
 
@@ -71,4 +71,4 @@ C) Comprehensive — include empty states and common errors for every story
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: B) Happy path plus key denials (wrong role, unauthorized action, invalid input)
+[Answer]: A) Happy path only for MVP — keep criteria short
