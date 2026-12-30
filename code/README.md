@@ -2,8 +2,8 @@
 
 Employee skill management for Employees, Managers and Administrators.
 
-- `api/` — FastAPI + SQLAlchemy + SQLite REST API (this section)
-- `web/` — React web app (added by the web unit)
+- `api/` — FastAPI + SQLAlchemy + SQLite REST API
+- `web/` — React + TypeScript + Vite + Tailwind web app
 
 ## API setup
 
@@ -22,6 +22,25 @@ The API listens on http://localhost:8000/api (health check: `/api/health`,
 interactive docs: `/docs`). The web app is expected at http://localhost:5173
 (`CORS_ORIGINS` in `.env`).
 
+## Web setup
+
+Requires Node.js 18+. From `code/web`, with the API running:
+
+```bash
+npm install
+cp .env.example .env               # optional; the defaults work locally
+npm run dev                        # http://localhost:5173
+```
+
+In development the web app proxies `/api` to `http://localhost:8000`, so no extra
+configuration is needed. To point it at a different API, set `VITE_API_BASE_URL` in
+`.env` and add the web address to the API's `CORS_ORIGINS`.
+
+Other commands: `npm run build` (typecheck and production build), `npm test`.
+
+Sign in as a demo user below. Employees land on Progress, managers on Team and
+administrators on Employees.
+
 ## Demo accounts
 
 | Role | Email |
@@ -35,4 +54,5 @@ before any shared deployment.
 
 ## Tests
 
-From `code/api`: `pytest`
+- API: from `code/api`, `pytest`
+- Web: from `code/web`, `npm test`
