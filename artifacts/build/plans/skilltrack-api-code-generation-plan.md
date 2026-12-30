@@ -20,7 +20,7 @@ This plan is the single source of truth for generating the API. It is built firs
 
 ## Steps
 
-- [ ] **Step 1: Foundation.** Project setup, configuration, database session, error format, models, password and token helpers, and their tests.
+- [x] **Step 1: Foundation.** Project setup, configuration, database session, error format, models, password and token helpers, and their tests.
 - [ ] **Step 2: Business logic and API.** Schemas, access guards, services, routes, application entry point, and API tests.
 - [ ] **Step 3: Demo data and documentation.** Repeatable seed command, its test, setup instructions, and the unit summary (`artifacts/build/skilltrack-api/docs/summary.md`).
 
